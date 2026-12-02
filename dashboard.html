@@ -1,1834 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>TallyBuck — Dashboard</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    :root{
-      --green:#079447;
-      --green-dark:#063f2d;
-      --green-soft:#eaf8f1;
-      --bg:#f5f7f6;
-      --card:#ffffff;
-      --text:#15231d;
-      --muted:#718078;
-      --border:#e5ebe8;
-      --danger:#dc3545;
-      --warning:#d97706;
-      --shadow:0 8px 25px rgba(6,63,45,.06);
-    }
-
-    *{
-      box-sizing:border-box;
-      margin:0;
-      padding:0;
-    }
-
-    body{
-      font-family:Inter,Arial,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      min-height:100vh;
-    }
-
-    body.dark{
-      --bg:#0c1210;
-      --card:#121a17;
-      --text:#f1f6f3;
-      --muted:#94a39b;
-      --border:#24332d;
-      --green-soft:#142d22;
-      --shadow:0 8px 25px rgba(0,0,0,.2);
-    }
-
-    a{
-      color:inherit;
-      text-decoration:none;
-    }
-
-    button{
-      font-family:inherit;
-    }
-
-    .app{
-      max-width:760px;
-      margin:0 auto;
-      min-height:100vh;
-      padding-bottom:90px;
-    }
-
-    /* HEADER */
-    .topbar{
-      position:sticky;
-      top:0;
-      z-index:100;
-      height:68px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 18px;
-      background:var(--card);
-      border-bottom:1px solid var(--border);
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-size:20px;
-      font-weight:800;
-      color:var(--green);
-    }
-
-    .brand-mark{
-      width:34px;
-      height:34px;
-      border-radius:10px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:var(--green);
-      color:#fff;
-      font-weight:900;
-    }
-
-    .header-actions{
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .icon-btn{
-      width:40px;
-      height:40px;
-      border:1px solid var(--border);
-      border-radius:12px;
-      background:var(--card);
-      color:var(--text);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      cursor:pointer;
-      position:relative;
-    }
-
-    .icon-btn svg{
-      width:20px;
-      height:20px;
-    }
-
-    .notification-dot{
-      position:absolute;
-      top:7px;
-      right:7px;
-      width:7px;
-      height:7px;
-      background:#ef4444;
-      border-radius:50%;
-      border:2px solid var(--card);
-    }
-
-    /* CONTENT */
-    .content{
-      padding:18px;
-    }
-
-    .welcome{
-      margin-bottom:18px;
-    }
-
-    .welcome h1{
-      font-size:24px;
-      margin-bottom:5px;
-    }
-
-    .welcome p{
-      color:var(--muted);
-      font-size:14px;
-    }
-
-    /* WALLET */
-    .wallet-card{
-      background:linear-gradient(135deg,#079447,#063f2d);
-      color:#fff;
-      border-radius:22px;
-      padding:22px;
-      box-shadow:var(--shadow);
-      margin-bottom:16px;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .wallet-card::after{
-      content:"";
-      position:absolute;
-      width:180px;
-      height:180px;
-      right:-80px;
-      top:-80px;
-      border-radius:50%;
-      background:rgba(255,255,255,.08);
-    }
-
-    .wallet-label{
-      font-size:13px;
-      opacity:.8;
-      margin-bottom:8px;
-    }
-
-    .wallet-balance{
-      font-size:36px;
-      font-weight:800;
-      letter-spacing:-1px;
-      margin-bottom:18px;
-    }
-
-    .wallet-actions{
-      display:flex;
-      gap:10px;
-    }
-
-    .wallet-action{
-      flex:1;
-      border:0;
-      border-radius:12px;
-      padding:12px;
-      background:rgba(255,255,255,.14);
-      color:#fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:7px;
-      cursor:pointer;
-      font-weight:700;
-    }
-
-    .wallet-action svg{
-      width:17px;
-      height:17px;
-    }
-
-    /* STATS */
-    .stats{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-      margin-bottom:18px;
-    }
-
-    .stat-card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:17px;
-      padding:17px;
-      box-shadow:var(--shadow);
-    }
-
-    .stat-icon{
-      width:38px;
-      height:38px;
-      border-radius:11px;
-      background:var(--green-soft);
-      color:var(--green);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin-bottom:12px;
-    }
-
-    .stat-icon svg{
-      width:19px;
-      height:19px;
-    }
-
-    .stat-value{
-      font-size:21px;
-      font-weight:800;
-      margin-bottom:4px;
-    }
-
-    .stat-label{
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    /* SECTION */
-    .section{
-      margin-top:20px;
-    }
-
-    .section-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:11px;
-    }
-
-    .section-title{
-      font-size:17px;
-      font-weight:800;
-    }
-
-    .section-link{
-      color:var(--green);
-      font-size:13px;
-      font-weight:700;
-    }
-
-    /* EARNING OPTIONS */
-    .earning-card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:17px;
-      padding:16px;
-      display:flex;
-      align-items:center;
-      gap:13px;
-      margin-bottom:10px;
-      box-shadow:var(--shadow);
-    }
-
-    .earning-icon{
-      width:44px;
-      height:44px;
-      border-radius:13px;
-      background:var(--green-soft);
-      color:var(--green);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex:none;
-    }
-
-    .earning-icon svg{
-      width:21px;
-      height:21px;
-    }
-
-    .earning-info{
-      flex:1;
-    }
-
-    .earning-info strong{
-      display:block;
-      font-size:14px;
-      margin-bottom:3px;
-    }
-
-    .earning-info span{
-      display:block;
-      font-size:12px;
-      color:var(--muted);
-    }
-
-    .open-btn{
-      border:1px solid var(--border);
-      background:var(--card);
-      color:var(--green);
-      padding:8px 12px;
-      border-radius:9px;
-      font-size:12px;
-      font-weight:700;
-    }
-
-    /* ACTIVITY */
-    .activity-list{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:17px;
-      overflow:hidden;
-      box-shadow:var(--shadow);
-    }
-
-    .activity-item{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      padding:15px;
-      border-bottom:1px solid var(--border);
-    }
-
-    .activity-item:last-child{
-      border-bottom:0;
-    }
-
-    .activity-icon{
-      width:40px;
-      height:40px;
-      border-radius:12px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex:none;
-    }
-
-    .activity-icon svg{
-      width:19px;
-      height:19px;
-    }
-
-    .activity-icon.green{
-      background:var(--green-soft);
-      color:var(--green);
-    }
-
-    .activity-icon.orange{
-      background:#fff7ed;
-      color:#d97706;
-    }
-
-    body.dark .activity-icon.orange{
-      background:#2b2114;
-      color:#f59e0b;
-    }
-
-    .activity-info{
-      flex:1;
-      min-width:0;
-    }
-
-    .activity-name{
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:3px;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-
-    .activity-date{
-      font-size:11px;
-      color:var(--muted);
-    }
-
-    .activity-amount{
-      font-size:13px;
-      font-weight:800;
-      white-space:nowrap;
-    }
-
-    .activity-amount.positive{
-      color:var(--green);
-    }
-
-    .activity-amount.negative{
-      color:var(--warning);
-    }
-
-    .empty{
-      padding:28px 18px;
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    /* BOTTOM NAV */
-    .bottom-nav{
-      position:fixed;
-      z-index:90;
-      left:50%;
-      transform:translateX(-50%);
-      bottom:0;
-      width:100%;
-      max-width:760px;
-      height:72px;
-      background:var(--card);
-      border-top:1px solid var(--border);
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      padding:7px 8px;
-    }
-
-    .nav-item{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:4px;
-      color:var(--muted);
-      font-size:10px;
-      font-weight:600;
-    }
-
-    .nav-item svg{
-      width:20px;
-      height:20px;
-    }
-
-    .nav-item.active{
-      color:var(--green);
-    }
-
-    /* LOADING */
-    .loading{
-      color:var(--muted);
-      text-align:center;
-      padding:25px;
-      font-size:13px;
-    }
-
-    /* MENU */
-    .menu-overlay{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.4);
-      z-index:200;
-    }
-
-    .menu-overlay.show{
-      display:block;
-    }
-
-    .side-menu{
-      position:fixed;
-      z-index:201;
-      top:0;
-      right:-310px;
-      width:290px;
-      max-width:85%;
-      height:100vh;
-      background:var(--card);
-      transition:right .25s ease;
-      padding:20px;
-      overflow-y:auto;
-    }
-
-    .side-menu.show{
-      right:0;
-    }
-
-    .menu-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:22px;
-    }
-
-    .menu-header strong{
-      font-size:18px;
-    }
-
-    .menu-item{
-      width:100%;
-      border:0;
-      background:none;
-      color:var(--text);
-      display:flex;
-      align-items:center;
-      gap:12px;
-      padding:13px 8px;
-      border-radius:10px;
-      cursor:pointer;
-      text-align:left;
-      font-size:14px;
-    }
-
-    .menu-item:hover{
-      background:var(--green-soft);
-    }
-
-    .menu-item svg{
-      width:19px;
-      height:19px;
-      color:var(--green);
-    }
-
-    @media(max-width:420px){
-      .content{
-        padding:15px;
-      }
-
-      .wallet-balance{
-        font-size:32px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f6">
+<title>TallyBuck</title>
+<link rel="stylesheet" href="tb.css">
+<style>
+.balance{display:flex;align-items:center;gap:14px;position:relative}
+.balance-icon{width:62px;height:62px;flex:none;border-radius:50%;background:var(--mint-2);display:flex;align-items:center;justify-content:center}
+.balance-icon svg{width:34px;height:34px}
+.balance-label{font-size:15px;font-weight:600;opacity:.8}
+.balance-amount{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.15}
+.level{position:absolute;top:-6px;right:-6px;border:1.5px solid var(--ink);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700;background:rgba(255,255,255,.55)}
+.xp-row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:16px 0 8px}
+.xp-track{height:8px;border-radius:99px;background:rgba(11,74,42,.18);overflow:hidden}
+.xp-fill{height:100%;width:6%;border-radius:99px;background:var(--ink);transition:width .6s ease}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--green);background:#fff;color:var(--ink);border-radius:99px;padding:10px 20px;font-size:16px;font-weight:700}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between}
+.see-all{font-size:16px;font-weight:600;color:var(--green-2);margin-top:14px}
+.offer{display:flex;align-items:center;gap:13px;padding:13px;margin-bottom:12px}
+.offer-img{width:64px;height:64px;flex:none;border-radius:15px;overflow:hidden;background:var(--mint-2);color:var(--green);display:flex;align-items:center;justify-content:center}
+.offer-img img{width:100%;height:100%;object-fit:cover}
+.offer-img svg{width:36px;height:36px}
+.offer-info{flex:1;min-width:0}
+.offer-name{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-earn{font-size:15px;font-weight:700;color:var(--green-2);margin-top:2px}
+.offer-meta{font-size:13px;color:var(--muted);margin-top:3px}
+.play{flex:none;background:var(--green-2);color:#fff;border-radius:13px;padding:14px 20px;font-size:17px;font-weight:700}
+.survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.survey{display:flex;gap:10px;align-items:center;padding:13px 12px;min-width:0}
+.survey svg{width:32px;height:32px;flex:none;color:var(--green)}
+.survey b{display:block;font-size:15px;line-height:1.25}
+.survey span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+</style>
 </head>
-
 <body>
 
-<div class="app">
+<div class="tb-app">
+<main>
 
-  <!-- HEADER -->
-  <header class="topbar">
-    <a href="dashboard.html" class="brand">
-      <span class="brand-mark">T</span>
-      <span>TallyBuck</span>
-    </a>
-
-    <div class="header-actions">
-
-      <a href="notifications.html" class="icon-btn" aria-label="Notifications">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-        <span id="notificationDot" class="notification-dot" style="display:none;"></span>
-      </a>
-
-      <button class="icon-btn" id="menuBtn" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
-        </svg>
-      </button>
-
+<section class="tb-mint">
+  <div class="balance">
+    <div class="balance-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b4a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7a2 2 0 0 1 2-2h12v3"></path>
+        <path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"></path>
+        <circle cx="16" cy="14" r="1.2" fill="#0b4a2a"></circle>
+      </svg>
     </div>
-  </header>
+    <div>
+      <div class="balance-label">Balance</div>
+      <div class="balance-amount" id="balance">0 Bucks</div>
+    </div>
+    <div class="level" id="levelBadge">Level 1 Beginner &#9733;</div>
+  </div>
+  <div class="xp-row">
+    <span id="levelLabel">Progress to Level 2</span>
+    <span id="levelText">0% &bull; 0/500 XP</span>
+  </div>
+  <div class="xp-track"><div class="xp-fill" id="levelFill"></div></div>
+</section>
 
-  <main class="content">
-
-    <!-- WELCOME -->
-    <section class="welcome">
-      <h1 id="welcomeName">Welcome back</h1>
-      <p>Manage your earnings and discover new opportunities.</p>
-    </section>
-
-    <!-- WALLET -->
-    <section class="wallet-card">
-
-      <div class="wallet-label">Available Balance</div>
-
-      <div class="wallet-balance" id="balance">
-        $0.00
-      </div>
-
-      <div class="wallet-actions">
-
-        <a href="withdraw.html" class="wallet-action">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v14"></path>
-            <path d="m7 12 5 5 5-5"></path>
-            <path d="M5 21h14"></path>
-          </svg>
-          Withdraw
-        </a>
-
-        <a href="tasks.html" class="wallet-action">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M8 12h8"></path>
-            <path d="M12 8v8"></path>
-          </svg>
-          Earn
-        </a>
-
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats">
-
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20"></path>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-        </div>
-
-        <div class="stat-value" id="totalEarned">
-          $0.00
-        </div>
-
-        <div class="stat-label">
-          Total Earned
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 7h-9"></path>
-            <path d="M20 17h-9"></path>
-            <path d="M4 12h16"></path>
-            <path d="m7 9-3 3 3 3"></path>
-          </svg>
-        </div>
-
-        <div class="stat-value" id="referralEarned">
-          $0.00
-        </div>
-
-        <div class="stat-label">
-          Referral Earnings
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-
-        <div class="stat-value" id="referralCount">
-          0
-        </div>
-
-        <div class="stat-label">
-          Referrals
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-        </div>
-
-        <div class="stat-value" id="completedTasks">
-          0
-        </div>
-
-        <div class="stat-label">
-          Completed Tasks
-        </div>
-      </div>
-
-    </section>
-
-    <!-- EARNING OPTIONS -->
-    <section class="section">
-
-      <div class="section-header">
-        <div class="section-title">Earning Options</div>
-        <a href="tasks.html" class="section-link">View all</a>
-      </div>
-
-      <a href="tasks.html" class="earning-card">
-
-        <div class="earning-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16v16H4z"></path>
-            <path d="M8 8h8"></path>
-            <path d="M8 12h8"></path>
-            <path d="M8 16h5"></path>
-          </svg>
-        </div>
-
-        <div class="earning-info">
-          <strong>Earn Tasks</strong>
-          <span>Complete available tasks and receive verified rewards.</span>
-        </div>
-
-        <span class="open-btn">Open</span>
-
-      </a>
-
-      <a href="tasks.html" class="earning-card">
-
-        <div class="earning-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="m9 9 6 6"></path>
-            <path d="m15 9-6 6"></path>
-          </svg>
-        </div>
-
-        <div class="earning-info">
-          <strong>Offers</strong>
-          <span>Explore available offers and earning opportunities.</span>
-        </div>
-
-        <span class="open-btn">Open</span>
-
-      </a>
-
-      <a href="referrals.html" class="earning-card">
-
-        <div class="earning-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M3 21v-2a6 6 0 0 1 12 0v2"></path>
-            <path d="M16 11a4 4 0 1 0 0-8"></path>
-            <path d="M21 21v-2a6 6 0 0 0-4-5.65"></path>
-          </svg>
-        </div>
-
-        <div class="earning-info">
-          <strong>Refer & Earn</strong>
-          <span>Invite others and earn eligible referral rewards.</span>
-        </div>
-
-        <span class="open-btn">Open</span>
-
-      </a>
-
-    </section>
-
-    <!-- RECENT ACTIVITY -->
-    <section class="section">
-
-      <div class="section-header">
-        <div class="section-title">Recent Activity</div>
-        <a href="history.html" class="section-link">View history</a>
-      </div>
-
-      <div class="activity-list" id="activityList">
-        <div class="loading">
-          Loading activity...
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav">
-
-    <a href="dashboard.html" class="nav-item active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="m3 11 9-8 9 8"></path>
-        <path d="M5 10v10h14V10"></path>
-      </svg>
-      Home
-    </a>
-
-    <a href="tasks.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M4 4h16v16H4z"></path>
-        <path d="M8 8h8"></path>
-        <path d="M8 12h8"></path>
-        <path d="M8 16h5"></path>
-      </svg>
-      Earn
-    </a>
-
-    <a href="referrals.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="9" cy="7" r="4"></circle>
-        <path d="M3 21v-2a6 6 0 0 1 12 0v2"></path>
-        <path d="M16 11a4 4 0 1 0 0-8"></path>
-        <path d="M21 21v-2a6 6 0 0 0-4-5.65"></path>
-      </svg>
-      Referrals
-    </a>
-
-    <a href="profile.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="8" r="4"></circle>
-        <path d="M4 21a8 8 0 0 1 16 0"></path>
-      </svg>
-      Profile
-    </a>
-
-  </nav>
-
+<div class="chips" id="chips">
+  <button class="chip active" data-filter="all">All Offers</button>
+  <button class="chip" data-filter="survey">Surveys</button>
+  <button class="chip" data-filter="game">Games</button>
+  <button class="chip" data-filter="app">Apps</button>
 </div>
 
-<!-- SIDE MENU -->
-<div class="menu-overlay" id="menuOverlay"></div>
+<div class="head">
+  <h2 class="tb-h2">Featured Offers</h2>
+  <a href="survey" class="see-all">See all &rsaquo;</a>
+</div>
+<div id="featuredList"><div class="tb-empty">Loading offers...</div></div>
 
-<aside class="side-menu" id="sideMenu">
+<div class="head">
+  <h2 class="tb-h2">Top Surveys</h2>
+  <a href="survey" class="see-all">See all &rsaquo;</a>
+</div>
+<div class="survey-grid" id="surveyList"></div>
 
-  <div class="menu-header">
-    <strong>TallyBuck</strong>
+</main>
+</div>
 
-    <button class="icon-btn" id="closeMenu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-
-  <button class="menu-item" onclick="location.href='dashboard.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="m3 11 9-8 9 8"></path>
-      <path d="M5 10v10h14V10"></path>
-    </svg>
-    Dashboard
-  </button>
-
-  <button class="menu-item" onclick="location.href='tasks.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 4h16v16H4z"></path>
-      <path d="M8 8h8"></path>
-      <path d="M8 12h8"></path>
-      <path d="M8 16h5"></path>
-    </svg>
-    Earn Tasks
-  </button>
-
-  <button class="menu-item" onclick="location.href='referrals.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="9" cy="7" r="4"></circle>
-      <path d="M3 21v-2a6 6 0 0 1 12 0v2"></path>
-      <path d="M16 11a4 4 0 1 0 0-8"></path>
-      <path d="M21 21v-2a6 6 0 0 0-4-5.65"></path>
-    </svg>
-    Referrals
-  </button>
-
-  <button class="menu-item" onclick="location.href='withdraw.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 3v14"></path>
-      <path d="m7 12 5 5 5-5"></path>
-      <path d="M5 21h14"></path>
-    </svg>
-    Withdraw
-  </button>
-
-  <button class="menu-item" onclick="location.href='history.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-      <path d="M3 4v5h5"></path>
-      <path d="M12 7v5l3 2"></path>
-    </svg>
-    History
-  </button>
-
-  <button class="menu-item" onclick="location.href='notifications.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-    </svg>
-    Notifications
-  </button>
-
-  <button class="menu-item" onclick="location.href='profile.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="8" r="4"></circle>
-      <path d="M4 21a8 8 0 0 1 16 0"></path>
-    </svg>
-    Profile
-  </button>
-
-  <button class="menu-item" id="themeBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2"></path>
-      <path d="M12 20v2"></path>
-      <path d="m4.93 4.93 1.41 1.41"></path>
-      <path d="m17.66 17.66 1.41 1.41"></path>
-      <path d="M2 12h2"></path>
-      <path d="M20 12h2"></path>
-      <path d="m6.34 17.66-1.41 1.41"></path>
-      <path d="m19.07 4.93-1.41 1.41"></path>
-    </svg>
-    Toggle Theme
-  </button>
-
-  <button class="menu-item" id="logoutBtn">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M10 17l5-5-5-5"></path>
-      <path d="M15 12H3"></path>
-      <path d="M21 19V5a2 2 0 0 0-2-2h-6"></path>
-    </svg>
-    Sign Out
-  </button>
-
-</aside>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="tb.js"></script>
 <script>
-/* =========================================================
-   SUPABASE
-========================================================= */
+const { db, $, esc, pick, toBucks, fmt, usd } = TB;
 
-const SUPABASE_URL =
-  "https://cetsxdkoauucxwsbdktl.supabase.co";
+const XP_PER_LEVEL = 500;
+const LEVEL_NAMES = ["Beginner","Explorer","Earner","Pro","Elite"];
 
-const SUPABASE_KEY =
-  "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
+function renderBalance(wallet){
+  const balanceBucks = toBucks(wallet?.balance);
+  const earnedBucks = toBucks(wallet?.total_earned);
 
-const db =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+  $("balance").innerHTML =
+    fmt(balanceBucks) + " Bucks" +
+    '<div style="font-size:17px;font-weight:700;opacity:.85">= ' +
+    usd(wallet?.balance) + " USD</div>";
 
+  const level = Math.floor(earnedBucks / XP_PER_LEVEL) + 1;
+  const xp = earnedBucks % XP_PER_LEVEL;
+  const percent = Math.round((xp / XP_PER_LEVEL) * 100);
+  const name = LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)];
 
-/* =========================================================
-   HELPERS
-========================================================= */
-
-function $(id){
-  return document.getElementById(id);
+  $("levelBadge").innerHTML = "Level " + level + " " + name + " &#9733;";
+  $("levelLabel").textContent = "Progress to Level " + (level + 1);
+  $("levelText").textContent = percent + "% • " + xp + "/" + XP_PER_LEVEL + " XP";
+  $("levelFill").style.width = Math.max(percent, 6) + "%";
 }
 
-function money(value){
-  return "$" + Number(value || 0).toFixed(2);
+let allItems = [];
+let activeFilter = "all";
+
+async function readTable(name){
+  let result = await db.from(name).select("*")
+    .order("created_at",{ascending:false}).limit(40);
+  if(result.error){
+    result = await db.from(name).select("*").limit(40);
+  }
+  if(result.error){
+    console.error(name + " error:", result.error);
+    return [];
+  }
+  return result.data || [];
 }
 
-function formatDate(value){
-  if(!value){
-    return "";
-  }
+function normalize(row, source){
+  const status = String(pick(row,["status"]) || "").toLowerCase();
+  if(
+    row.is_active === false || row.active === false ||
+    ["inactive","paused","disabled","ended","expired","draft"].includes(status)
+  ){ return null; }
 
-  const date = new Date(value);
+  const title = pick(row,["title","name","offer_name","task_name"]);
+  if(!title){ return null; }
 
-  if(Number.isNaN(date.getTime())){
-    return "";
-  }
+  const category = String(
+    pick(row,["category","type","kind","offer_type"]) || source
+  ).toLowerCase();
 
-  return date.toLocaleDateString(
-    undefined,
-    {
-      month:"short",
-      day:"numeric",
-      year:"numeric"
-    }
-  );
+  let group = "app";
+  if(/survey/.test(category)){ group = "survey"; }
+  else if(/game|play/.test(category)){ group = "game"; }
+
+  const image = pick(row,[
+    "image_url","image","icon_url","icon","logo_url","logo","thumbnail"
+  ]);
+
+  return {
+    id: row.id,
+    title: String(title),
+    group: group,
+    reward: Number(pick(row,["reward","reward_amount","amount","payout","price"]) || 0),
+    image: image && /^https?:\/\//i.test(String(image)) ? String(image) : "",
+    steps: pick(row,["steps","total_steps"]),
+    level: pick(row,["level","required_level","min_level"]),
+    minutes: pick(row,["duration","minutes","estimated_time","time"])
+  };
 }
 
-
-/* =========================================================
-   ACTIVITY HELPERS
-========================================================= */
-
-function activityIcon(type){
-
-  const value =
-    String(type || "").toLowerCase();
-
-  if(value === "offer_reward"){
-    return `
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2">
-        <path d="M4 4h16v16H4z"></path>
-        <path d="M8 8h8"></path>
-        <path d="M8 12h8"></path>
-        <path d="M8 16h5"></path>
-      </svg>
-    `;
-  }
-
-  if(value === "task_reward"){
-    return `
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2">
-        <path d="M9 11l3 3L22 4"></path>
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-      </svg>
-    `;
-  }
-
-  if(value === "referral_reward"){
-    return `
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2">
-        <circle cx="9" cy="7" r="4"></circle>
-        <path d="M3 21v-2a6 6 0 0 1 12 0v2"></path>
-        <path d="M16 11a4 4 0 1 0 0-8"></path>
-      </svg>
-    `;
-  }
-
-  if(value.startsWith("withdrawal")){
-    return `
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2">
-        <path d="M12 3v14"></path>
-        <path d="m7 12 5 5 5-5"></path>
-        <path d="M5 21h14"></path>
-      </svg>
-    `;
-  }
-
-  return `
-    <svg viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" stroke-width="2">
-      <path d="M12 3v18"></path>
-      <path d="M7 8l5-5 5 5"></path>
-      <path d="M7 16l5 5 5-5"></path>
-    </svg>
-  `;
+async function loadOffers(){
+  const offerRows = await readTable("offers");
+  const taskRows = await readTable("tasks");
+  allItems = [
+    ...offerRows.map(r => normalize(r,"offer")),
+    ...taskRows.map(r => normalize(r,"task"))
+  ].filter(Boolean);
+  renderOffers();
 }
 
+const CLIP = TB.icon.clip;
 
-function activityClass(type){
-
-  const value =
-    String(type || "").toLowerCase();
-
-  if(value.startsWith("withdrawal")){
-    return "orange";
-  }
-
-  return "green";
+function metaLine(item){
+  const parts = [];
+  if(item.level){ parts.push("Reach Level " + esc(item.level)); }
+  if(item.steps){ parts.push(esc(item.steps) + " Steps"); }
+  if(item.minutes){ parts.push(esc(item.minutes) + " min"); }
+  return parts.length ? "• " + parts.join(" • ") : "Tap Play to start";
 }
 
-
-function activityName(row){
-
-  const value =
-    String(row.type || "").toLowerCase();
-
-  /*
-    Withdrawal activity comes from the
-    withdrawals table.
-  */
-
-  if(value.startsWith("withdrawal")){
-
-    const status =
-      String(
-        row.withdrawal_status ||
-        ""
-      ).toLowerCase();
-
-    if(
-      status === "paid" ||
-      status === "success" ||
-      status === "successful" ||
-      status === "approved" ||
-      status === "completed"
-    ){
-      return "Withdrawal completed";
-    }
-
-    if(
-      status === "cancelled" ||
-      status === "canceled" ||
-      status === "rejected"
-    ){
-      return "Withdrawal cancelled";
-    }
-
-    if(status === "failed"){
-      return "Withdrawal failed";
-    }
-
-    return "Withdrawal request";
+function earnLine(item){
+  const bucks = fmt(toBucks(item.reward));
+  if(item.group === "survey"){
+    return bucks + " Bucks = " + usd(item.reward);
   }
-
-  if(row.description){
-    return row.description;
-  }
-
-  if(value === "offer_reward"){
-    return "Offer reward";
-  }
-
-  if(value === "task_reward"){
-    return "Task reward";
-  }
-
-  if(value === "referral_reward"){
-    return "Referral reward";
-  }
-
-  return "Wallet transaction";
+  return "Earn up to " + bucks + " Bucks = " + usd(item.reward);
 }
 
-
-function activityAmount(row){
-
-  const value =
-    Number(row.amount || 0);
-
-  if(row.withdrawal_record){
-    return "-$" + Math.abs(value).toFixed(2);
-  }
-
-  if(value >= 0){
-    return "+$" + value.toFixed(2);
-  }
-
-  return "-$" + Math.abs(value).toFixed(2);
-}
-
-
-/* =========================================================
-   LOAD ACTIVITY
-========================================================= */
-
-async function loadActivity(user){
-
-  const activityList =
-    $("activityList");
-
-  /*
-    Load normal wallet activity.
-    Withdrawal wallet transactions are
-    intentionally excluded because the
-    withdrawals table is the source of
-    truth for withdrawal requests.
-  */
-
-  const {
-    data:walletActivity,
-    error:activityError
-  } =
-    await db
-      .from("wallet_transactions")
-      .select(`
-        id,
-        type,
-        amount,
-        reference_type,
-        reference_id,
-        description,
-        created_at
-      `)
-      .eq(
-        "user_id",
-        user.id
-      )
-      .order(
-        "created_at",
-        {
-          ascending:false
-        }
-      )
-      .limit(30);
-
-
-  if(activityError){
-    console.error(
-      "Wallet activity error:",
-      activityError
-    );
-  }
-
-
-  /*
-    Load actual withdrawal records.
-    The normal user RLS policy allows
-    each user to view their own withdrawals.
-  */
-
-  const {
-    data:withdrawals,
-    error:withdrawalActivityError
-  } =
-    await db
-      .from("withdrawals")
-      .select(`
-        id,
-        amount,
-        fee,
-        net_amount,
-        method,
-        status,
-        created_at,
-        processed_at
-      `)
-      .eq(
-        "user_id",
-        user.id
-      )
-      .order(
-        "created_at",
-        {
-          ascending:false
-        }
-      )
-      .limit(20);
-
-
-  if(withdrawalActivityError){
-    console.error(
-      "Withdrawal activity error:",
-      withdrawalActivityError
-    );
-  }
-
-
-  /*
-    Keep earning transactions only.
-    Withdrawal transactions are handled
-    separately below.
-  */
-
-  const earningActivity =
-    (walletActivity || [])
-      .filter(function(row){
-
-        const type =
-          String(
-            row.type || ""
-          ).toLowerCase();
-
-        return !type.startsWith(
-          "withdrawal"
-        );
-      });
-
-
-  /*
-    Convert withdrawal records into the
-    same activity format used by the UI.
-  */
-
-  const withdrawalActivity =
-    (withdrawals || [])
-      .map(function(row){
-
-        return {
-          id:
-            "withdrawal-" +
-            String(row.id),
-
-          type:
-            "withdrawal_" +
-            String(
-              row.status ||
-              "pending"
-            ).toLowerCase(),
-
-          amount:
-            -Math.abs(
-              Number(
-                row.amount || 0
-              )
-            ),
-
-          reference_type:
-            "withdrawal",
-
-          reference_id:
-            row.id,
-
-          description:
-            "",
-
-          created_at:
-            row.created_at,
-
-          withdrawal_status:
-            row.status,
-
-          method:
-            row.method,
-
-          withdrawal_record:
-            true
-        };
-
-      });
-
-
-  /*
-    Merge both sources and sort by newest.
-  */
-
-  const activity = [
-    ...earningActivity,
-    ...withdrawalActivity
-  ]
-    .sort(function(a,b){
-
-      return (
-        new Date(b.created_at) -
-        new Date(a.created_at)
-      );
-
-    })
+function renderOffers(){
+  const featured = allItems
+    .filter(i => activeFilter === "all" || i.group === activeFilter)
     .slice(0,6);
 
-
-  /*
-    Empty state.
-  */
-
-  if(activity.length === 0){
-
-    activityList.innerHTML = `
-      <div class="empty">
-        No recent activity yet.
-      </div>
-    `;
-
-    return;
-  }
-
-
-  /*
-    Render activity.
-  */
-
-  activityList.innerHTML =
-    activity.map(function(row){
-
-      const type =
-        String(
-          row.type || ""
-        ).toLowerCase();
-
-      const amount =
-        Number(
-          row.amount || 0
-        );
-
-      const amountClass =
-        amount < 0
-          ? "negative"
-          : "positive";
-
-      return `
-        <div class="activity-item">
-
-          <div class="activity-icon ${activityClass(type)}">
-            ${activityIcon(type)}
-          </div>
-
-          <div class="activity-info">
-
-            <div class="activity-name">
-              ${activityName(row)}
-            </div>
-
-            <div class="activity-date">
-              ${formatDate(row.created_at)}
-              ${
-                row.method
-                  ? " · " + row.method
-                  : ""
-              }
-            </div>
-
-          </div>
-
-          <div class="activity-amount ${amountClass}">
-            ${activityAmount(row)}
-          </div>
-
+  $("featuredList").innerHTML = featured.length === 0
+    ? '<div class="tb-empty">No offers here yet. Check back soon.</div>'
+    : featured.map(item => `
+      <div class="offer tb-card">
+        <div class="offer-img">
+          ${item.image ? `<img src="${esc(item.image)}" alt="">` : CLIP}
         </div>
-      `;
+        <div class="offer-info">
+          <div class="offer-name">${esc(item.title)}</div>
+          <div class="offer-earn">${earnLine(item)}</div>
+          <div class="offer-meta">${metaLine(item)}</div>
+        </div>
+        <a href="survey" class="play">Play</a>
+      </div>`).join("");
 
-    })
-    .join("");
+  const surveys = allItems.filter(i => i.group === "survey").slice(0,4);
+
+  $("surveyList").innerHTML = surveys.length === 0
+    ? '<div class="tb-empty" style="grid-column:1/-1">No surveys available right now.</div>'
+    : surveys.map(item => `
+      <a href="survey" class="survey tb-card">
+        ${CLIP}
+        <div>
+          <b>${esc(item.title)}</b>
+          <span>${fmt(toBucks(item.reward))} Bucks = ${usd(item.reward)}${item.minutes ? " • " + esc(item.minutes) + " min" : ""}</span>
+        </div>
+      </a>`).join("");
 }
 
-
-/* =========================================================
-   LOAD DASHBOARD
-========================================================= */
-
-async function loadDashboard(){
-
-  const {
-    data:{
-      user
-    },
-    error:authError
-  } =
-    await db.auth.getUser();
-
-
-  if(authError || !user){
-
-    window.location.href =
-      "login.html";
-
-    return;
-  }
-
-
-  /*
-    Profile
-  */
-
-  const {
-    data:profile
-  } =
-    await db
-      .from("profiles")
-      .select(`
-        full_name
-      `)
-      .eq(
-        "id",
-        user.id
-      )
-      .maybeSingle();
-
-
-  if(profile){
-
-    const name =
-      profile.full_name ||
-      "there";
-
-    $("welcomeName").textContent =
-      "Welcome back, " +
-      name.split(" ")[0];
-  }
-
-
-  /*
-    Wallet
-  */
-
-  const {
-    data:wallet,
-    error:walletError
-  } =
-    await db
-      .from("wallets")
-      .select(`
-        balance,
-        total_earned
-      `)
-      .eq(
-        "user_id",
-        user.id
-      )
-      .maybeSingle();
-
-
-  if(walletError){
-    console.error(
-      "Wallet error:",
-      walletError
-    );
-  }
-
-
-  $("balance").textContent =
-    money(
-      wallet?.balance || 0
-    );
-
-  $("totalEarned").textContent =
-    money(
-      wallet?.total_earned || 0
-    );
-
-
-  /*
-    Referral earnings
-  */
-
-  const {
-    data:referralRows,
-    error:referralError
-  } =
-    await db
-      .from("wallet_transactions")
-      .select(`
-        amount
-      `)
-      .eq(
-        "user_id",
-        user.id
-      )
-      .eq(
-        "type",
-        "referral_reward"
-      );
-
-
-  if(referralError){
-    console.error(
-      "Referral earnings error:",
-      referralError
-    );
-  }
-
-
-  const referralEarned =
-    (referralRows || [])
-      .reduce(
-        function(total,row){
-          return total +
-            Number(
-              row.amount || 0
-            );
-        },
-        0
-      );
-
-
-  $("referralEarned").textContent =
-    money(referralEarned);
-
-
-  /*
-    Referral count
-  */
-
-  const {
-    count:referralCount,
-    error:referralCountError
-  } =
-    await db
-      .from("referrals")
-      .select(
-        "id",
-        {
-          count:"exact",
-          head:true
-        }
-      )
-      .eq(
-        "referrer_id",
-        user.id
-      );
-
-
-  if(referralCountError){
-    console.error(
-      "Referral count error:",
-      referralCountError
-    );
-  }
-
-
-  $("referralCount").textContent =
-    String(
-      referralCount || 0
-    );
-
-
-  /*
-    Completed manual tasks.
-    This remains based on approved
-    task submissions.
-  */
-
-  const {
-    count:completed,
-    error:completedError
-  } =
-    await db
-      .from("task_submissions")
-      .select(
-        "id",
-        {
-          count:"exact",
-          head:true
-        }
-      )
-      .eq(
-        "user_id",
-        user.id
-      )
-      .eq(
-        "status",
-        "approved"
-      );
-
-
-  if(completedError){
-    console.error(
-      "Completed tasks error:",
-      completedError
-    );
-  }
-
-
-  $("completedTasks").textContent =
-    String(
-      completed || 0
-    );
-
-
-  /*
-    Recent activity.
-  */
-
-  await loadActivity(user);
-
-
-  /*
-    Notification badge.
-  */
-
-  const {
-    count:unreadCount,
-    error:notificationError
-  } =
-    await db
-      .from("notifications")
-      .select(
-        "id",
-        {
-          count:"exact",
-          head:true
-        }
-      )
-      .eq(
-        "user_id",
-        user.id
-      )
-      .eq(
-        "is_read",
-        false
-      );
-
-
-  if(notificationError){
-    console.error(
-      "Notification count error:",
-      notificationError
-    );
-  }
-
-
-  if(
-    unreadCount &&
-    unreadCount > 0
-  ){
-    $("notificationDot").style.display =
-      "block";
-  }else{
-    $("notificationDot").style.display =
-      "none";
-  }
-
-}
-
-
-/* =========================================================
-   THEME
-========================================================= */
-
-function applyTheme(){
-
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    );
-
-  if(saved === "dark"){
-
-    document.body.classList.add(
-      "dark"
-    );
-
-  }else if(saved === "light"){
-
-    document.body.classList.remove(
-      "dark"
-    );
-
-  }else{
-
-    const dark =
-      window.matchMedia &&
-      window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-    document.body.classList.toggle(
-      "dark",
-      dark
-    );
-  }
-}
-
-
-function toggleTheme(){
-
-  const isDark =
-    document.body.classList.contains(
-      "dark"
-    );
-
-  document.body.classList.toggle(
-    "dark",
-    !isDark
-  );
-
-  localStorage.setItem(
-    "tallybuck-theme",
-    !isDark
-      ? "dark"
-      : "light"
-  );
-}
-
-
-/* =========================================================
-   MENU
-========================================================= */
-
-function openMenu(){
-
-  $("sideMenu")
-    .classList
-    .add("show");
-
-  $("menuOverlay")
-    .classList
-    .add("show");
-}
-
-
-function closeMenu(){
-
-  $("sideMenu")
-    .classList
-    .remove("show");
-
-  $("menuOverlay")
-    .classList
-    .remove("show");
-}
-
-
-/* =========================================================
-   EVENTS
-========================================================= */
-
-$("menuBtn")
-  .addEventListener(
-    "click",
-    openMenu
-  );
-
-$("closeMenu")
-  .addEventListener(
-    "click",
-    closeMenu
-  );
-
-$("menuOverlay")
-  .addEventListener(
-    "click",
-    closeMenu
-  );
-
-$("themeBtn")
-  .addEventListener(
-    "click",
-    function(){
-
-      toggleTheme();
-
-    }
-  );
-
-
-$("logoutBtn")
-  .addEventListener(
-    "click",
-    async function(){
-
-      await db.auth.signOut();
-
-      window.location.href =
-        "login.html";
-
-    }
-  );
-
-
-/* =========================================================
-   START
-========================================================= */
-
-applyTheme();
-
-loadDashboard();
-
+$("chips").addEventListener("click", function(event){
+  const chip = event.target.closest(".chip");
+  if(!chip){ return; }
+  activeFilter = chip.dataset.filter;
+  document.querySelectorAll(".chip").forEach(el => {
+    el.classList.toggle("active", el === chip);
+  });
+  renderOffers();
+});
+
+(async function start(){
+  TB.shell("TallyBuck","dashboard");
+  const user = await TB.requireUser();
+  if(!user){ return; }
+  TB.initNotifications(user);
+
+  const { data:wallet, error } = await db.from("wallets")
+    .select("balance,total_earned").eq("user_id", user.id).maybeSingle();
+  if(error){ console.error("Wallet error:", error); }
+
+  renderBalance(wallet);
+  loadOffers();
+})();
 </script>
-
 </body>
 </html>
