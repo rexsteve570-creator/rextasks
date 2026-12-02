@@ -15,7 +15,7 @@
 .level{position:absolute;top:-6px;right:-6px;border:1.5px solid var(--ink);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700;background:rgba(255,255,255,.55)}
 .xp-row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:16px 0 8px}
 .xp-track{height:8px;border-radius:99px;background:rgba(11,74,42,.18);overflow:hidden}
-.xp-fill{height:100%;width:6%;border-radius:99px;background:var(--ink);transition:width .6s ease}
+.xp-fill{height:100%;width:0%;border-radius:99px;background:var(--ink);transition:width .8s ease}
 .chips{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--green);background:#fff;color:var(--ink);border-radius:99px;padding:10px 20px;font-size:16px;font-weight:700}
@@ -112,7 +112,11 @@ function renderBalance(wallet){
   $("levelBadge").innerHTML = "Level " + level + " " + name + " &#9733;";
   $("levelLabel").textContent = "Progress to Level " + (level + 1);
   $("levelText").textContent = percent + "% • " + xp + "/" + XP_PER_LEVEL + " XP";
-  $("levelFill").style.width = Math.max(percent, 6) + "%";
+
+  $("levelFill").style.width = "0%";
+  setTimeout(function(){
+    $("levelFill").style.width = percent + "%";
+  }, 60);
 }
 
 let allItems = [];
