@@ -3,1956 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>TallyBuck — Notifications</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#f6f7f6">
+<title>TallyBuck Notifications</title>
+<link rel="stylesheet" href="tb.css">
 <style>
-:root{
-  --bg:#f5faf7;
-  --card:#ffffff;
-  --text:#15231d;
-  --muted:#718078;
-  --border:#e3ebe7;
-  --green:#079447;
-  --darkgreen:#063f2d;
-  --lightgreen:#e9f8ef;
-  --danger:#d64545;
-  --shadow:0 4px 18px rgba(6,63,45,.07);
-}
-
-html.dark{
-  --bg:#06130d;
-  --card:#0b2117;
-  --text:#effaf4;
-  --muted:#91aa9e;
-  --border:#1b3a2c;
-  --green:#59e696;
-  --darkgreen:#052d20;
-  --lightgreen:#123a29;
-  --danger:#ff7272;
-  --shadow:0 5px 20px rgba(0,0,0,.28);
-}
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  min-height:100%;
-}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  padding-bottom:20px;
-}
-
-body.menu-open{
-  overflow:hidden;
-}
-
-button,
-a{
-  -webkit-tap-highlight-color:transparent;
-}
-
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-/* =========================
-   APP
-========================= */
-
-.app{
-  width:100%;
-  max-width:760px;
-  min-height:100vh;
-  margin:0 auto;
-  background:var(--bg);
-  position:relative;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.header{
-  height:68px;
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  font-size:19px;
-}
-
-.logo{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--green);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
-  font-weight:900;
-}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.icon-btn{
-  width:42px;
-  height:42px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  position:relative;
-}
-
-.icon{
-  width:20px;
-  height:20px;
-  display:block;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.notification-count{
-  position:absolute;
-  top:-4px;
-  right:-4px;
-  min-width:18px;
-  height:18px;
-  padding:0 5px;
-  border-radius:20px;
-  background:var(--danger);
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  border:2px solid var(--card);
-}
-
-/* =========================
-   SIDE MENU OVERLAY
-========================= */
-
-.menu-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.38);
-  opacity:0;
-  visibility:hidden;
-  transition:.22s ease;
-  z-index:190;
-}
-
-.menu-overlay.show{
-  opacity:1;
-  visibility:visible;
-}
-
-/* =========================
-   RIGHT SIDE MENU
-========================= */
-
-.side-menu{
-  position:fixed;
-  top:0;
-  right:0;
-  width:min(310px,86vw);
-  height:100vh;
-  background:var(--card);
-  border-left:1px solid var(--border);
-  padding:20px 14px;
-  z-index:200;
-  overflow-y:auto;
-  transform:translateX(105%);
-  transition:transform .24s ease;
-  box-shadow:-10px 0 30px rgba(0,0,0,.12);
-}
-
-.side-menu.open{
-  transform:translateX(0);
-}
-
-.menu-head{
-  height:48px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 4px 0 10px;
-  margin-bottom:8px;
-}
-
-.menu-title{
-  font-size:11px;
-  font-weight:800;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-
-.close-menu{
-  width:38px;
-  height:38px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:11px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-}
-
-.close-menu svg{
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.menu-link{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px 14px;
-  border-radius:12px;
-  margin-bottom:4px;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:700;
-}
-
-.menu-link:hover,
-.menu-link.active{
-  background:var(--lightgreen);
-  color:var(--green);
-}
-
-.menu-icon{
-  width:21px;
-  height:21px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 0 21px;
-}
-
-.menu-icon svg{
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.menu-divider{
-  height:1px;
-  background:var(--border);
-  margin:12px 10px;
-}
-
-.theme-row{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-family:inherit;
-  text-align:left;
-  cursor:pointer;
-}
-
-/* =========================
-   MAIN
-========================= */
-
-.main{
-  padding:24px 18px 30px;
-}
-
-.page-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:20px;
-}
-
-.page-title{
-  font-size:25px;
-  font-weight:850;
-  margin-bottom:6px;
-}
-
-.page-subtitle{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.mark-all{
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--green);
-  padding:10px 13px;
-  border-radius:11px;
-  font-weight:800;
-  font-size:12px;
-  cursor:pointer;
-  white-space:nowrap;
-}
-
-.mark-all:hover{
-  background:var(--lightgreen);
-}
-
-/* =========================
-   NOTIFICATIONS CARD
-========================= */
-
-.notifications-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-
-.notification{
-  display:flex;
-  gap:13px;
-  padding:17px 16px;
-  border-bottom:1px solid var(--border);
-  position:relative;
-}
-
-.notification:last-child{
-  border-bottom:0;
-}
-
-.notification.unread{
-  background:var(--lightgreen);
-}
-
-.notification.unread::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  width:3px;
-  background:var(--green);
-}
-
-.notification-icon{
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
-  border-radius:12px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.notification-icon svg{
-  width:20px;
-  height:20px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.notification-content{
-  flex:1;
-  min-width:0;
-}
-
-.notification-title{
-  font-size:14px;
-  font-weight:800;
-  margin-bottom:5px;
-}
-
-.notification-message{
-  font-size:12.5px;
-  color:var(--muted);
-  line-height:1.55;
-  margin-bottom:8px;
-}
-
-.notification-time{
-  font-size:11px;
-  color:var(--muted);
-}
-
-.read-btn{
-  border:0;
-  background:transparent;
-  color:var(--green);
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  padding:0;
-  margin-top:8px;
-}
-
-.empty{
-  padding:55px 20px;
-  text-align:center;
-}
-
-.empty-icon{
-  width:60px;
-  height:60px;
-  border-radius:18px;
-  background:var(--lightgreen);
-  color:var(--green);
-  margin:0 auto 15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.empty-icon svg{
-  width:27px;
-  height:27px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.empty h3{
-  font-size:17px;
-  margin-bottom:7px;
-}
-
-.empty p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.loading{
-  padding:50px 20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-
-/* =========================
-   TOAST
-========================= */
-
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:88px;
-  transform:translateX(-50%) translateY(20px);
-  background:var(--darkgreen);
-  color:#fff;
-  padding:12px 17px;
-  border-radius:12px;
-  font-size:13px;
-  font-weight:700;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-  z-index:300;
-  max-width:calc(100vw - 30px);
-  text-align:center;
-}
-
-.toast.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-
-/* =========================
-   BOTTOM NAV
-========================= */
-
-.bottom-nav{
-  display:flex;
-  position:fixed;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(760px,100%);
-  height:73px;
-  background:var(--card);
-  border-top:1px solid var(--border);
-  z-index:100;
-  padding:6px 5px;
-}
-
-.bottom-link{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  border-radius:10px;
-}
-
-.bottom-link.active{
-  color:var(--green);
-  background:var(--lightgreen);
-}
-
-.bottom-icon{
-  width:20px;
-  height:20px;
-}
-
-.bottom-icon svg{
-  width:19px;
-  height:19px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-/* =========================
-   DESKTOP
-========================= */
-
-@media(min-width:761px){
-
-  body{
-    padding-bottom:0;
-  }
-
-  .app{
-    max-width:760px;
-  }
-
-  .bottom-nav{
-    display:none;
-  }
-
-  .main{
-    padding-bottom:40px;
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:760px){
-
-  body{
-    padding-bottom:86px;
-  }
-
-  .header{
-    padding:0 14px;
-  }
-
-  .main{
-    padding:20px 15px 20px;
-  }
-
-  .page-head{
-    margin-bottom:17px;
-  }
-
-  .page-title{
-    font-size:22px;
-  }
-
-  .page-subtitle{
-    font-size:12.5px;
-  }
-
-  .mark-all{
-    padding:9px 10px;
-    font-size:10.5px;
-  }
-
-  .notification{
-    padding:15px 13px;
-  }
-
-  .notification-icon{
-    width:40px;
-    height:40px;
-    flex-basis:40px;
-  }
-
-  .notification-title{
-    font-size:13.5px;
-  }
-
-  .notification-message{
-    font-size:12px;
-  }
-}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 14px}
+.bar span{font-size:16px;color:var(--muted);font-weight:600}
+.mark{border:1.5px solid var(--green-2);background:#fff;color:var(--green-2);border-radius:99px;font-size:14px;font-weight:700;padding:9px 16px}
+.mark:disabled{opacity:.45;cursor:not-allowed}
+
+.n{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1.5px solid transparent;border-radius:18px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px;position:relative;width:100%;text-align:left;font-family:inherit;color:inherit}
+.n.unread{background:#eef9f1;border-color:#bfe8c8;cursor:pointer}
+.n-ic{width:46px;height:46px;flex:none;border-radius:50%;background:var(--mint-2);color:var(--green-2);display:flex;align-items:center;justify-content:center}
+.n-ic svg{width:24px;height:24px}
+.n-body{flex:1;min-width:0}
+.n-title{font-size:17px;font-weight:800;color:var(--ink);line-height:1.25;padding-right:16px}
+.n-msg{font-size:14px;line-height:1.55;margin-top:5px;white-space:pre-line;word-break:break-word}
+.n-time{font-size:12px;color:var(--muted);margin-top:8px}
+.n-dot{position:absolute;top:16px;right:16px;width:11px;height:11px;border-radius:50%;background:var(--green-2)}
+
+.empty-box{text-align:center;padding:50px 20px}
+.empty-box svg{width:54px;height:54px;color:var(--green);background:var(--mint-2);border-radius:18px;padding:12px;margin-bottom:12px}
+.empty-box b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.empty-box span{font-size:14px;color:var(--muted)}
 </style>
 </head>
-
 <body>
 
-<div class="app">
-
-  <!-- HEADER -->
-
-  <header class="header">
-
-    <a href="dashboard.html" class="brand">
-
-      <div class="logo">T</div>
-
-      <span>TallyBuck</span>
-
-    </a>
-
-    <div class="header-actions">
-
-      <button
-        class="icon-btn"
-        id="notificationBtn"
-        title="Notifications"
-        aria-label="Notifications"
-      >
-
-        <svg class="icon" viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-          <path d="M10 21h4"></path>
-        </svg>
-
-        <span
-          class="notification-count"
-          id="headerNotificationCount"
-        ></span>
-
-      </button>
-
-      <button
-        class="icon-btn"
-        id="menuBtn"
-        title="Menu"
-        aria-label="Open menu"
-      >
-
-        <svg class="icon" viewBox="0 0 24 24">
-          <path d="M4 6h16"></path>
-          <path d="M4 12h16"></path>
-          <path d="M4 18h16"></path>
-        </svg>
-
-      </button>
-
-    </div>
-
-  </header>
-
-
-  <!-- MENU OVERLAY -->
-
-  <div
-    class="menu-overlay"
-    id="menuOverlay"
-  ></div>
-
-
-  <!-- RIGHT SIDE MENU -->
-
-  <aside
-    class="side-menu"
-    id="sideMenu"
-  >
-
-    <div class="menu-head">
-
-      <div class="menu-title">
-        Menu
-      </div>
-
-      <button
-        class="close-menu"
-        id="closeMenuBtn"
-        aria-label="Close menu"
-      >
-
-        <svg viewBox="0 0 24 24">
-          <path d="M6 6l12 12"></path>
-          <path d="M18 6 6 18"></path>
-        </svg>
-
-      </button>
-
-    </div>
-
-
-    <a
-      href="dashboard.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 10.5 12 3l9 7.5"></path>
-          <path d="M5 9.5V21h14V9.5"></path>
-          <path d="M9 21v-7h6v7"></path>
-        </svg>
-      </span>
-
-      Dashboard
-    </a>
-
-
-    <a
-      href="tasks.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M9 11l3 3L20 6"></path>
-          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
-        </svg>
-      </span>
-
-      Earn Tasks
-    </a>
-
-
-    <a
-      href="referrals.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="8" r="3"></circle>
-          <path d="M3 21a6 6 0 0 1 12 0"></path>
-          <circle cx="17" cy="9" r="2.5"></circle>
-          <path d="M16 15a5 5 0 0 1 5 5"></path>
-        </svg>
-      </span>
-
-      Referrals
-    </a>
-
-
-    <a
-      href="withdraw.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-          <path d="M3 10h18"></path>
-          <path d="M7 15h4"></path>
-        </svg>
-      </span>
-
-      Withdraw
-    </a>
-
-
-    <a
-      href="history.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-          <path d="M3 4v6h6"></path>
-          <path d="M12 7v5l3 2"></path>
-        </svg>
-      </span>
-
-      History
-    </a>
-
-
-    <a
-      href="notifications.html"
-      class="menu-link active"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-          <path d="M10 21h4"></path>
-        </svg>
-      </span>
-
-      Notifications
-    </a>
-
-
-    <a
-      href="profile.html"
-      class="menu-link"
-    >
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-      </span>
-
-      Profile
-    </a>
-
-
-    <div class="menu-divider"></div>
-
-
-    <button
-      class="menu-link theme-row"
-      id="themeMenuBtn"
-      type="button"
-    >
-
-      <span class="menu-icon">
-
-        <svg viewBox="0 0 24 24">
-
-          <circle cx="12" cy="12" r="4"></circle>
-
-          <path d="M12 2v2"></path>
-          <path d="M12 20v2"></path>
-
-          <path d="M4.93 4.93l1.42 1.42"></path>
-          <path d="M17.65 17.65l1.42 1.42"></path>
-
-          <path d="M2 12h2"></path>
-          <path d="M20 12h2"></path>
-
-          <path d="M4.93 19.07l1.42-1.42"></path>
-          <path d="M17.65 6.35l1.42-1.42"></path>
-
-        </svg>
-
-      </span>
-
-      <span id="themeLabel">
-        Toggle Theme
-      </span>
-
-    </button>
-
-
-    <a
-      href="#"
-      class="menu-link"
-      id="logoutBtn"
-    >
-
-      <span class="menu-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M10 17l5-5-5-5"></path>
-          <path d="M15 12H3"></path>
-          <path d="M21 19V5a2 2 0 0 0-2-2h-6"></path>
-        </svg>
-
-      </span>
-
-      Sign Out
-
-    </a>
-
-  </aside>
-
-
-  <!-- MAIN -->
-
-  <main class="main">
-
-    <div class="page-head">
-
-      <div>
-
-        <h1 class="page-title">
-          Notifications
-        </h1>
-
-        <p class="page-subtitle">
-          Stay updated with your TallyBuck activity and opportunities.
-        </p>
-
-      </div>
-
-      <button
-        class="mark-all"
-        id="markAllBtn"
-      >
-        Mark all as read
-      </button>
-
-    </div>
-
-
-    <section class="notifications-card">
-
-      <div
-        class="loading"
-        id="loading"
-      >
-        Loading notifications...
-      </div>
-
-      <div id="notificationList"></div>
-
-    </section>
-
-  </main>
-
-
-  <!-- BOTTOM NAV -->
-
-  <nav class="bottom-nav">
-
-    <a
-      href="dashboard.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M3 10.5 12 3l9 7.5"></path>
-          <path d="M5 9.5V21h14V9.5"></path>
-        </svg>
-
-      </span>
-
-      <span>Home</span>
-
-    </a>
-
-
-    <a
-      href="tasks.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M9 11l3 3L20 6"></path>
-          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
-        </svg>
-
-      </span>
-
-      <span>Earn</span>
-
-    </a>
-
-
-    <a
-      href="referrals.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="8" r="3"></circle>
-          <path d="M3 21a6 6 0 0 1 12 0"></path>
-          <circle cx="17" cy="9" r="2.5"></circle>
-          <path d="M16 15a5 5 0 0 1 5 5"></path>
-        </svg>
-
-      </span>
-
-      <span>Referrals</span>
-
-    </a>
-
-
-    <a
-      href="profile.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-
-      </span>
-
-      <span>Profile</span>
-
-    </a>
-
-  </nav>
-
-
-  <!-- TOAST -->
-
-  <div
-    class="toast"
-    id="toast"
-  ></div>
-
+<div class="tb-app">
+<main>
+
+<div class="bar">
+  <span id="unreadText">Loading...</span>
+  <button class="mark" id="markAll" disabled>Mark all as read</button>
 </div>
 
+<div id="list"><div class="tb-empty">Loading notifications...</div></div>
 
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="tb.js"></script>
 <script>
+const { db, $, esc } = TB;
 
-/* =========================
-   SUPABASE
-========================= */
-
-const SUPABASE_URL =
-  "https://cetsxdkoauucxwsbdktl.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
-
-const db =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+let user = null;
+let items = [];
 
 
-const $ =
-  id => document.getElementById(id);
+/* ---------- icons by message type ---------- */
 
+const ICONS = {
+  welcome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v6a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h8"></path><path d="m14 9 2 2 4-4"></path></svg>',
+  task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L20 6"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>',
+  approved:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>',
+  rejected:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path></svg>',
+  referral:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"></circle><path d="M2.500 20a6.500 6.500 0 0 1 13 0"></path><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800"></path><path d="M18 14.200a6.500 6.500 0 0 1 3.500 5.800"></path></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.800"></circle><path d="M6 12h.01M18 12h.01"></path></svg>',
+  system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>'
+};
 
-let currentUser = null;
+function iconFor(type){
+  const t = String(type || "").toLowerCase();
 
-
-/* =========================
-   TOAST
-========================= */
-
-function showToast(message){
-
-  const toast =
-    $("toast");
-
-  toast.textContent =
-    message;
-
-  toast.classList.add("show");
-
-  setTimeout(
-    ()=>{
-      toast.classList.remove("show");
-    },
-    2500
-  );
+  if(t === "welcome"){ return ICONS.welcome; }
+  if(t.includes("approved")){ return ICONS.approved; }
+  if(t.includes("reject") || t.includes("denied")){ return ICONS.rejected; }
+  if(t.includes("referral")){ return ICONS.referral; }
+  if(t.includes("withdraw") || t.includes("payout") || t.includes("reward")){ return ICONS.money; }
+  if(t.includes("task") || t.includes("survey") || t.includes("offer")){ return ICONS.task; }
+  return ICONS.system;
 }
 
 
-/* =========================
-   THEME
-========================= */
+/* ---------- helpers ---------- */
 
-function applyTheme(){
+function timeAgo(value){
+  const date = new Date(value);
+  const s = Math.floor((Date.now() - date.getTime()) / 1000);
 
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    ) || "system";
+  if(!Number.isFinite(s)){ return ""; }
+  if(s < 60){ return "Just now"; }
 
+  const m = Math.floor(s / 60);
+  if(m < 60){ return m === 1 ? "1 minute ago" : m + " minutes ago"; }
 
-  if(saved === "dark"){
+  const h = Math.floor(m / 60);
+  if(h < 24){ return h === 1 ? "1 hour ago" : h + " hours ago"; }
 
-    document.documentElement
-      .classList.add("dark");
+  const d = Math.floor(h / 24);
+  if(d < 7){ return d === 1 ? "Yesterday" : d + " days ago"; }
 
-  }else if(saved === "light"){
+  return date.toLocaleDateString(undefined,{ day:"numeric", month:"short", year:"numeric" });
+}
 
-    document.documentElement
-      .classList.remove("dark");
-
-  }else{
-
-    const dark =
-      window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-    document.documentElement
-      .classList.toggle(
-        "dark",
-        dark
-      );
-  }
-
-
-  updateThemeLabel();
+function setBadge(n){
+  const dot = $("tbDot");
+  if(!dot){ return; }
+  dot.style.display = n > 0 ? "flex" : "none";
+  dot.textContent = n > 9 ? "9+" : String(n);
 }
 
 
-function updateThemeLabel(){
+/* ---------- render ---------- */
 
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    ) || "system";
+function render(){
+  const unread = items.filter(i => !i.is_read).length;
 
-  const label =
-    $("themeLabel");
+  setBadge(unread);
 
-  if(!label){
+  $("unreadText").textContent =
+    unread === 0 ? "You're all caught up" : unread + " unread";
+
+  $("markAll").disabled = unread === 0;
+
+  if(items.length === 0){
+    $("list").innerHTML = `
+      <div class="tb-card empty-box">
+        ${ICONS.system}
+        <b>No notifications yet</b>
+        <span>Messages from TallyBuck will appear here.</span>
+      </div>`;
     return;
   }
 
-  label.textContent =
-    saved === "dark"
-      ? "Theme: Dark"
-      : saved === "light"
-      ? "Theme: Light"
-      : "Theme: System";
+  $("list").innerHTML = items.map(i => `
+    <${i.is_read ? "div" : "button"} class="n ${i.is_read ? "" : "unread"}" data-id="${esc(i.id)}">
+      <div class="n-ic">${iconFor(i.type)}</div>
+      <div class="n-body">
+        <div class="n-title">${esc(i.title || "TallyBuck")}</div>
+        <div class="n-msg">${esc(i.message || "")}</div>
+        <div class="n-time">${timeAgo(i.created_at)}</div>
+      </div>
+      ${i.is_read ? "" : '<span class="n-dot"></span>'}
+    </${i.is_read ? "div" : "button"}>
+  `).join("");
 }
 
 
-applyTheme();
-
-
-$("themeMenuBtn").addEventListener(
-  "click",
-  ()=>{
-
-    const current =
-      localStorage.getItem(
-        "tallybuck-theme"
-      ) || "system";
-
-
-    const next =
-      current === "system"
-        ? "light"
-        : current === "light"
-        ? "dark"
-        : "system";
-
-
-    localStorage.setItem(
-      "tallybuck-theme",
-      next
-    );
-
-
-    applyTheme();
-
-
-    showToast(
-      next === "system"
-        ? "Theme: System"
-        : next === "light"
-        ? "Theme: Light"
-        : "Theme: Dark"
-    );
-  }
-);
-
-
-/* =========================
-   SYSTEM THEME CHANGE
-========================= */
-
-const mediaQuery =
-  window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  );
-
-
-if(mediaQuery.addEventListener){
-
-  mediaQuery.addEventListener(
-    "change",
-    ()=>{
-      const saved =
-        localStorage.getItem(
-          "tallybuck-theme"
-        ) || "system";
-
-      if(saved === "system"){
-        applyTheme();
-      }
-    }
-  );
-
-}
-
-
-/* =========================
-   SIDE MENU
-========================= */
-
-const sideMenu =
-  $("sideMenu");
-
-const menuOverlay =
-  $("menuOverlay");
-
-
-function openMenu(){
-
-  sideMenu.classList.add(
-    "open"
-  );
-
-  menuOverlay.classList.add(
-    "show"
-  );
-
-  document.body.classList.add(
-    "menu-open"
-  );
-}
-
-
-function closeMenu(){
-
-  sideMenu.classList.remove(
-    "open"
-  );
-
-  menuOverlay.classList.remove(
-    "show"
-  );
-
-  document.body.classList.remove(
-    "menu-open"
-  );
-}
-
-
-$("menuBtn").addEventListener(
-  "click",
-  openMenu
-);
-
-
-$("closeMenuBtn").addEventListener(
-  "click",
-  closeMenu
-);
-
-
-menuOverlay.addEventListener(
-  "click",
-  closeMenu
-);
-
-
-/* =========================
-   AUTH
-========================= */
-
-async function checkAuth(){
-
-  const {
-    data:{
-      session
-    },
-    error
-  } =
-    await db.auth.getSession();
-
-
-  if(error || !session){
-
-    window.location.href =
-      "login.html";
-
-    return null;
-  }
-
-
-  currentUser =
-    session.user;
-
-
-  return currentUser;
-}
-
-
-/* =========================
-   ICONS
-========================= */
-
-function notificationIcon(type){
-
-  const icons = {
-
-    welcome: `
-      <svg viewBox="0 0 24 24">
-        <path d="M20 7v6a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h8"></path>
-        <path d="m14 9 2 2 4-4"></path>
-      </svg>
-    `,
-
-
-    task: `
-      <svg viewBox="0 0 24 24">
-        <path d="M9 11l3 3L20 6"></path>
-        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
-      </svg>
-    `,
-
-
-    task_approved: `
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="m8 12 3 3 5-6"></path>
-      </svg>
-    `,
-
-
-    task_rejected: `
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="m9 9 6 6"></path>
-        <path d="m15 9-6 6"></path>
-      </svg>
-    `,
-
-
-    task_denied: `
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="m9 9 6 6"></path>
-        <path d="m15 9-6 6"></path>
-      </svg>
-    `,
-
-
-    referral: `
-      <svg viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3"></circle>
-        <path d="M3 21a6 6 0 0 1 12 0"></path>
-        <circle cx="17" cy="9" r="2.5"></circle>
-        <path d="M16 15a5 5 0 0 1 5 5"></path>
-      </svg>
-    `,
-
-
-    withdrawal: `
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-        <path d="M3 10h18"></path>
-        <path d="M7 15h4"></path>
-      </svg>
-    `,
-
-
-    system: `
-      <svg viewBox="0 0 24 24">
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-        <path d="M10 21h4"></path>
-      </svg>
-    `
-  };
-
-
-  return (
-    icons[type] ||
-    icons.system
-  );
-}
-
-
-/* =========================
-   TIME
-========================= */
-
-function formatTime(value){
-
-  const date =
-    new Date(value);
-
-
-  const seconds =
-    Math.floor(
-      (
-        Date.now() -
-        date.getTime()
-      ) / 1000
-    );
-
-
-  if(seconds < 60){
-    return "Just now";
-  }
-
-
-  const minutes =
-    Math.floor(
-      seconds / 60
-    );
-
-
-  if(minutes < 60){
-
-    return minutes === 1
-      ? "1 minute ago"
-      : `${minutes} minutes ago`;
-  }
-
-
-  const hours =
-    Math.floor(
-      minutes / 60
-    );
-
-
-  if(hours < 24){
-
-    return hours === 1
-      ? "1 hour ago"
-      : `${hours} hours ago`;
-  }
-
-
-  const days =
-    Math.floor(
-      hours / 24
-    );
-
-
-  if(days < 7){
-
-    return days === 1
-      ? "Yesterday"
-      : `${days} days ago`;
-  }
-
-
-  return date.toLocaleDateString(
-    undefined,
-    {
-      day:"numeric",
-      month:"short",
-      year:"numeric"
-    }
-  );
-}
-
-
-/* =========================
-   ESCAPE
-========================= */
-
-function escapeHtml(value){
-
-  return String(
-    value ?? ""
-  )
-  .replace(
-    /&/g,
-    "&amp;"
-  )
-  .replace(
-    /</g,
-    "&lt;"
-  )
-  .replace(
-    />/g,
-    "&gt;"
-  )
-  .replace(
-    /"/g,
-    "&quot;"
-  )
-  .replace(
-    /'/g,
-    "&#039;"
-  );
-}
-
-
-/* =========================
-   UNREAD COUNT
-========================= */
-
-function updateUnreadCount(items){
-
-  const count =
-    items.filter(
-      item => !item.is_read
-    ).length;
-
-
-  const badge =
-    $("headerNotificationCount");
-
-
-  if(count > 0){
-
-    badge.textContent =
-      count > 99
-        ? "99+"
-        : count;
-
-
-    badge.style.display =
-      "flex";
-
-  }else{
-
-    badge.style.display =
-      "none";
-  }
-}
-
-
-/* =========================
-   LOAD NOTIFICATIONS
-========================= */
-
-async function loadNotifications(){
-
-  const loading =
-    $("loading");
-
-  const list =
-    $("notificationList");
-
-
-  loading.style.display =
-    "block";
-
-
-  list.innerHTML =
-    "";
-
-
-  const {
-    data,
-    error
-  } =
-    await db
-      .from("notifications")
-      .select("*")
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-      .order(
-        "created_at",
-        {
-          ascending:false
-        }
-      );
-
-
-  loading.style.display =
-    "none";
-
+/* ---------- load ---------- */
+
+async function load(){
+  const { data, error } = await db.from("notifications")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at",{ ascending:false })
+    .limit(100);
 
   if(error){
-
-    console.error(error);
-
-
-    list.innerHTML = `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-
-          <svg viewBox="0 0 24 24">
-
-            <circle
-              cx="12"
-              cy="12"
-              r="9"
-            ></circle>
-
-            <path
-              d="M12 8v5"
-            ></path>
-
-            <path
-              d="M12 16h.01"
-            ></path>
-
-          </svg>
-
-        </div>
-
-
-        <h3>
-          Unable to load notifications
-        </h3>
-
-
-        <p>
-          Please refresh the page and try again.
-        </p>
-
-      </div>
-
-    `;
-
-
-    updateUnreadCount([]);
-
+    console.error("Notifications error:", error);
+    $("unreadText").textContent = "";
+    $("list").innerHTML = `
+      <div class="tb-card empty-box">
+        ${ICONS.system}
+        <b>Unable to load notifications</b>
+        <span>Please refresh the page and try again.</span>
+      </div>`;
     return;
   }
 
-
-  updateUnreadCount(
-    data || []
-  );
-
-
-  if(
-    !data ||
-    data.length === 0
-  ){
-
-    list.innerHTML = `
-
-      <div class="empty">
-
-        <div class="empty-icon">
-
-          <svg viewBox="0 0 24 24">
-
-            <path
-              d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
-            ></path>
-
-            <path
-              d="M10 21h4"
-            ></path>
-
-          </svg>
-
-        </div>
-
-
-        <h3>
-          No notifications yet
-        </h3>
-
-
-        <p>
-          Your important TallyBuck updates will appear here.
-        </p>
-
-      </div>
-
-    `;
-
-
-    return;
-  }
-
-
-  list.innerHTML =
-    data.map(
-      item => `
-
-        <div
-          class="notification ${
-            !item.is_read
-              ? "unread"
-              : ""
-          }"
-          data-id="${escapeHtml(item.id)}"
-        >
-
-          <div class="notification-icon">
-            ${
-              notificationIcon(
-                item.type
-              )
-            }
-          </div>
-
-
-          <div class="notification-content">
-
-            <div class="notification-title">
-              ${
-                escapeHtml(
-                  item.title
-                )
-              }
-            </div>
-
-
-            <div class="notification-message">
-              ${
-                escapeHtml(
-                  item.message
-                )
-              }
-            </div>
-
-
-            <div class="notification-time">
-              ${
-                formatTime(
-                  item.created_at
-                )
-              }
-            </div>
-
-
-            ${
-              !item.is_read
-                ? `
-                  <button
-                    class="read-btn"
-                    onclick="markAsRead('${escapeHtml(item.id)}')"
-                  >
-                    Mark as read
-                  </button>
-                `
-                : ""
-            }
-
-          </div>
-
-        </div>
-
-      `
-    ).join("");
+  items = data || [];
+  render();
 }
 
 
-/* =========================
-   MARK ONE AS READ
-========================= */
+/* ---------- mark as read ---------- */
 
-async function markAsRead(id){
+async function markOne(id){
+  const item = items.find(i => String(i.id) === String(id));
+  if(!item || item.is_read){ return; }
 
-  const {
-    error
-  } =
-    await db
-      .from("notifications")
-      .update({
-        is_read:true
-      })
-      .eq(
-        "id",
-        id
-      )
-      .eq(
-        "user_id",
-        currentUser.id
-      );
+  item.is_read = true;
+  render();
 
+  const { error } = await db.from("notifications")
+    .update({ is_read:true })
+    .eq("id", id)
+    .eq("user_id", user.id);
 
   if(error){
-
-    console.error(error);
-
-    showToast(
-      "Unable to update notification"
-    );
-
-    return;
+    console.error("Mark read error:", error);
+    item.is_read = false;
+    render();
+    TB.toast("Could not update","Please try again.");
   }
+}
 
+async function markAll(){
+  const btn = $("markAll");
+  btn.disabled = true;
 
-  showToast(
-    "Notification marked as read"
-  );
+  const before = items.map(i => i.is_read);
+  items.forEach(i => { i.is_read = true; });
+  render();
 
+  const { error } = await db.from("notifications")
+    .update({ is_read:true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
 
-  await loadNotifications();
+  if(error){
+    console.error("Mark all error:", error);
+    items.forEach((i, idx) => { i.is_read = before[idx]; });
+    render();
+    TB.toast("Could not update","Please try again.");
+  }
 }
 
 
-/* =========================
-   MARK ALL AS READ
-========================= */
+/* ---------- events ---------- */
 
-$("markAllBtn").addEventListener(
-  "click",
-  async()=>{
+$("list").addEventListener("click", e => {
+  const card = e.target.closest(".n.unread");
+  if(card){ markOne(card.dataset.id); }
+});
 
-    const {
-      error
-    } =
-      await db
-        .from("notifications")
-        .update({
-          is_read:true
-        })
-        .eq(
-          "user_id",
-          currentUser.id
-        )
-        .eq(
-          "is_read",
-          false
-        );
+$("markAll").addEventListener("click", markAll);
 
 
-    if(error){
+/* ---------- start ---------- */
 
-      console.error(error);
+(async function start(){
+  TB.shell("Notifications","notifications");
 
-      showToast(
-        "Unable to update notifications"
-      );
+  user = await TB.requireUser();
+  if(!user){ return; }
 
-      return;
-    }
+  TB.initNotifications(user);
 
+  await load();
 
-    showToast(
-      "All notifications marked as read"
-    );
+  /* new messages appear in the list as soon as they are sent */
+  db.channel("tb-list-" + user.id)
+    .on("postgres_changes",
+      { event:"INSERT", schema:"public", table:"notifications", filter:"user_id=eq." + user.id },
+      () => { load(); })
+    .subscribe();
 
-
-    await loadNotifications();
-  }
-);
-
-
-/* =========================
-   LOGOUT
-========================= */
-
-$("logoutBtn").addEventListener(
-  "click",
-  async event => {
-
-    event.preventDefault();
-
-
-    const {
-      error
-    } =
-      await db.auth.signOut();
-
-
-    if(error){
-
-      console.error(error);
-
-      showToast(
-        "Unable to sign out"
-      );
-
-      return;
-    }
-
-
-    window.location.href =
-      "login.html";
-  }
-);
-
-
-/* =========================
-   NOTIFICATION BUTTON
-========================= */
-
-$("notificationBtn").addEventListener(
-  "click",
-  ()=>{
-
-    closeMenu();
-
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-  }
-);
-
-
-/* =========================
-   AUTH LISTENER
-========================= */
-
-db.auth.onAuthStateChange(
-  event => {
-
-    if(
-      event === "SIGNED_OUT"
-    ){
-
-      window.location.href =
-        "login.html";
-    }
-  }
-);
-
-
-/* =========================
-   START
-========================= */
-
-(async()=>{
-
-  const user =
-    await checkAuth();
-
-
-  if(!user){
-    return;
-  }
-
-
-  await loadNotifications();
-
+  /* show relative times fresh every minute */
+  setInterval(render, 60000);
 })();
 </script>
-
 </body>
 </html>
