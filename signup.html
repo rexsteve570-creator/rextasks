@@ -3,250 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f7f6">
-<title>Create Account — TallyBuck</title>
-<link rel="stylesheet" href="tb.css">
+<meta name="theme-color" content="#f8f8f8">
+<title>TallyBuck</title>
 <style>
-.auth{max-width:480px;margin:0 auto;padding:26px 20px 50px}
-.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:26px}
-.mark{width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.logo-row span.name{font-size:36px;font-weight:800;color:var(--green-2);letter-spacing:-1px}
-h1.big{font-size:34px;font-weight:800;line-height:1.15;text-align:center;color:var(--text);margin-bottom:24px;letter-spacing:-1px}
-h1.left{text-align:left;font-size:40px;margin-bottom:18px}
-.step[hidden]{display:none}
+:root{--g:#0a8f3e;--gl:#e4f4e7;--gb:#9bd7ab;--line:#9aa19d;--muted:#5c6660}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f8f8f8;color:#111;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:440px;margin:0 auto;padding:26px 22px 44px}
+[hidden]{display:none!important}
 
-.social{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border:1.5px solid #cfd6d2;background:#fff;border-radius:14px;font-size:18px;font-weight:600;color:var(--text);margin-bottom:12px;font-family:inherit}
-.social svg{width:26px;height:26px}
-.divider{text-align:center;font-size:15px;margin:16px 0}
+.logo{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--g);font-size:44px;font-weight:800;letter-spacing:-1.5px;margin:14px 0 32px}
+.logo svg{width:54px;height:54px}
+.title{font-size:36px;line-height:1.15;font-weight:800;text-align:center;letter-spacing:-1px;margin-bottom:26px}
+.huge{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-1.5px;margin-bottom:22px}
 
-.fld{margin-bottom:14px}
-.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.fld label small{font-weight:400;color:var(--muted)}
-.fld input,.fld select{width:100%;height:54px;border:1.5px solid #cfd6d2;border-radius:12px;background:#fff;color:var(--text);padding:0 14px;font-size:17px;font-family:inherit;outline:none}
-.fld input:focus,.fld select:focus{border-color:var(--green)}
-.pw{position:relative}
-.pw input{padding-right:52px}
-.eye{position:absolute;right:6px;top:7px;width:40px;height:40px;border:0;background:none;color:#4d5a53}
-.eye svg{width:24px;height:24px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:16px}
-.hint.ok{color:var(--green-2)}
-.hint.bad{color:#c62828}
+.social{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:64px;border:1.5px solid #bfc5c2;background:#fff;border-radius:10px;font-size:20px;color:#111;margin-bottom:14px}
+.social svg{width:30px;height:30px}
+.or{text-align:center;font-size:17px;margin:22px 0 18px}
 
-.cap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.cap-code{min-width:110px;height:48px;border-radius:10px;border:1px solid #cfd6d2;background:#eef3ef;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;letter-spacing:7px;font-style:italic;text-decoration:line-through;user-select:none}
-.cap-btn{width:48px;height:48px;border:1.5px solid #cfd6d2;background:#fff;border-radius:10px;color:var(--ink)}
-.cap-btn svg{width:20px;height:20px}
-.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.box{position:relative;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:10px 16px 8px;margin-bottom:16px}
+.box:focus-within{border-color:var(--g)}
+.box label{display:block;font-size:17px}
+.box input,.box select{width:100%;border:0;outline:0;background:transparent;font-size:19px;padding:5px 0;font-family:inherit;color:#111}
+.box select{appearance:none;padding-right:34px;height:34px}
+.box.sel::after{content:"";position:absolute;right:18px;bottom:22px;border:7px solid transparent;border-top:9px solid #333}
+.eye{position:absolute;right:12px;bottom:12px;width:40px;height:34px;border:0;background:none;color:#111}
+.eye svg{width:30px;height:30px}
 
-.terms{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
-.terms input{width:24px;height:24px;flex:none;accent-color:var(--green-2);margin-top:1px}
-.terms label{font-size:15px;line-height:1.45}
-.terms a{color:var(--green-2);font-weight:700}
+.terms{display:flex;align-items:center;gap:14px;margin:4px 0 20px}
+.terms input{width:30px;height:30px;flex:none;accent-color:var(--g);border-radius:6px}
+.terms label{font-size:19px}
+.terms a{color:var(--g);font-weight:700}
 
-.go{width:100%;height:58px;border:0;border-radius:14px;background:var(--green-2);color:#fff;font-size:20px;font-weight:700;font-family:inherit}
+.go{width:100%;height:66px;border:0;border-radius:6px;background:var(--g);color:#fff;font-size:24px;font-weight:700}
 .go:disabled{opacity:.6}
-.alt{text-align:center;margin-top:18px;font-size:16px}
-.alt a{color:var(--green-2);font-weight:700;text-decoration:underline}
+.alt{text-align:center;font-size:19px;margin-top:22px}
+.alt a{color:var(--g);text-decoration:underline}
 
-.msg{display:none;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:14px}
+.msg{display:none;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.45;margin-bottom:16px}
 .msg.show{display:block}
 .msg.error{background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
-.msg.success{background:#eef9f1;border:1px solid #bde7d1;color:var(--ink)}
+.msg.success{background:#e8f5ea;border:1px solid var(--gb);color:#0b4a2a}
 
-.back{width:44px;height:44px;border:0;background:none;color:var(--green-2);margin-left:-8px}
-.back svg{width:34px;height:34px}
-.sub{font-size:24px;font-weight:800;margin-bottom:12px}
-.lead{font-size:17px;line-height:1.5;text-align:center;margin:0 0 26px}
-.otp{display:flex;gap:9px;justify-content:center;margin-bottom:22px}
-.otp input{width:100%;max-width:56px;height:64px;border:2px solid #9bd7ab;border-radius:12px;background:#e8f6ec;color:var(--text);text-align:center;font-size:28px;font-weight:700;font-family:inherit;outline:none;padding:0}
-.otp input:focus{border-color:var(--green-2);background:#fff}
-.resend{display:block;margin:0 auto 22px;border:0;background:none;color:var(--green-2);font-size:20px;font-weight:700;font-family:inherit}
-.resend:disabled{color:var(--muted);font-weight:500}
-.spam{text-align:center;font-size:16px;line-height:1.5;margin-top:20px}
+.back{width:46px;height:46px;border:0;background:none;color:var(--g);margin:0 0 12px -8px}
+.back svg{width:38px;height:38px}
+.sub{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-1px;margin:26px 0 24px}
+.lead{font-size:19px;line-height:1.5;text-align:center;margin-bottom:30px}
+.otp{display:flex;gap:9px;justify-content:center;margin-bottom:34px}
+.otp input{width:100%;max-width:58px;height:70px;border:2px solid var(--gb);border-radius:6px;background:var(--gl);color:#111;text-align:center;font-size:30px;font-weight:600;font-family:inherit;outline:none;padding:0}
+.otp input:focus{border-color:var(--g);background:#fff}
+.resend{display:block;margin:0 auto 52px;border:0;background:none;color:var(--g);font-size:24px;font-weight:600}
+.resend:disabled{color:var(--muted)}
+.spam{text-align:center;font-size:18px;line-height:1.5;margin-top:26px}
 
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{border:1.5px solid var(--green);background:#fff;color:var(--ink);border-radius:10px;padding:10px 15px;font-size:15px;font-weight:700;font-family:inherit}
-.tag.on{background:var(--green-2);border-color:var(--green-2);color:#fff}
-.info{display:flex;gap:10px;align-items:center;border:1.5px solid #9bd7ab;background:#eaf7ee;border-radius:12px;padding:12px 14px;margin-top:20px;font-size:15px;line-height:1.4}
-.info svg{width:24px;height:24px;flex:none;color:var(--green-2)}
-.skip{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:15px;font-family:inherit;text-decoration:underline}
+.step{color:var(--g);font-size:19px;margin-bottom:10px}
+.lab{font-size:19px;margin:0 0 6px 4px}
+.fld{margin-bottom:18px}
+.fld .box{margin-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}
+.tag{border:2px solid var(--g);background:#fff;color:var(--g);border-radius:8px;padding:12px 15px;font-size:17px;font-weight:700}
+.tag.on{background:var(--g);color:#fff}
+.info{display:flex;gap:12px;align-items:center;border:1.5px solid var(--gb);background:var(--gl);border-radius:8px;padding:15px;margin-top:26px;font-size:18px;line-height:1.35;color:#0b4a2a}
+.info svg{width:30px;height:30px;flex:none;color:var(--g)}
 
-.tb-sheet{max-height:86vh;overflow-y:auto}
-.tb-sheet h4{font-size:15px;margin:14px 0 4px;color:var(--ink)}
-.tb-sheet p{margin-bottom:6px}
+.ov{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:18px}
+.ov.show{display:flex}
+.sheet{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:18px;padding:22px}
+.sheet h3{font-size:22px;margin-bottom:8px}
+.sheet h4{font-size:15px;margin:14px 0 4px}
+.sheet p{font-size:14px;line-height:1.6;color:#333}
+.sheet button{width:100%;margin-top:18px;height:50px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:17px;font-weight:700}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 
-@media(max-width:400px){h1.big{font-size:29px}.logo-row span.name{font-size:30px}.otp{gap:6px}.otp input{height:56px;font-size:24px}}
+@media(max-width:400px){.logo{font-size:38px}.title{font-size:31px}.huge{font-size:42px}.sub{font-size:33px}.otp{gap:6px}.otp input{height:60px;font-size:26px}.tag{font-size:15px;padding:10px 12px}}
 </style>
 </head>
 <body>
 
-<div class="auth">
+<div class="wrap">
 
-<div class="logo-row"><div class="mark">T</div><span class="name">TallyBuck</span></div>
+<!-- SCREEN 1: CREATE ACCOUNT -->
+<section id="s1">
 
-<!-- STEP 1: CREATE ACCOUNT -->
-<section class="step" id="stepSignup">
-
-  <h1 class="big">Create your free account</h1>
-
-  <div id="socialBlock" hidden>
-    <button class="social" id="googleBtn" type="button">
-      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.300l7.900 6.100C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.8-4.600l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.700l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.200 1.500-5 2.400-8.400 2.400-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
-      Continue with Google
-    </button>
-    <button class="social" id="facebookBtn" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.700 15.500l.5-3.500h-3.300V9.800c0-1 .5-1.900 2-1.900h1.500V4.900s-1.400-.2-2.700-.2c-2.700 0-4.500 1.700-4.500 4.700V12H7v3.500h3.200V24h3.700v-8.500z"/></svg>
-      Continue with Facebook
-    </button>
-    <div class="divider">Or sign up with Email</div>
+  <div class="logo">
+    <svg viewBox="0 0 64 64" fill="none"><path d="M24 8h16l-3 9H27z" fill="#0a8f3e"/><path d="M27 17c-9 4-17 13-17 25 0 9 6 14 22 14s22-5 22-14c0-12-8-21-17-25z" fill="#0a8f3e"/><text x="32" y="46" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="26" fill="#fff">T</text></svg>
+    <span>TallyBuck</span>
   </div>
+
+  <h1 class="title">Create your free account</h1>
+
+  <button class="social" id="googleBtn" type="button">
+    <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.500c3.500 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.300l7.900 6.100C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.8-4.600l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.700l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.200 1.500-5 2.400-8.400 2.400-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+    Continue with Google
+  </button>
+
+  <button class="social" id="facebookBtn" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.700 15.500l.5-3.500h-3.300V9.800c0-1 .5-1.900 2-1.900h1.500V4.900s-1.400-.2-2.700-.2c-2.700 0-4.500 1.700-4.500 4.700V12H7v3.500h3.200V24h3.700v-8.500z"/></svg>
+    Continue with Facebook
+  </button>
+
+  <div class="or">Or sign up with Email</div>
 
   <div class="msg" id="msg"></div>
 
-  <form id="signupForm" autocomplete="on" novalidate>
+  <form id="form" novalidate>
 
-    <div class="fld">
-      <label for="fullName">Full name</label>
-      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
-    </div>
-
-    <div class="fld">
+    <div class="box">
       <label for="email">Email</label>
       <input id="email" type="email" placeholder="email@example.com" autocomplete="email">
     </div>
 
-    <div class="fld">
+    <div class="box">
       <label for="password">Password</label>
-      <div class="pw">
-        <input id="password" type="password" placeholder="Create a password" autocomplete="new-password">
-        <button type="button" class="eye" id="eyeBtn" aria-label="Show password">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.800"></circle></svg>
-        </button>
-      </div>
-      <div class="hint">At least 6 characters.</div>
-    </div>
-
-    <div class="fld">
-      <label for="country">Country</label>
-      <select id="country"><option value="">Loading countries...</option></select>
-      <div class="hint" id="countryHint">Loading supported countries...</div>
-    </div>
-
-    <div class="fld">
-      <label for="referral">Referral code <small>(optional)</small></label>
-      <input id="referral" type="text" placeholder="Enter referral code" autocomplete="off" maxlength="50">
-    </div>
-
-    <div class="fld">
-      <label>Security check</label>
-      <div class="cap">
-        <div class="cap-code" id="capCode">000</div>
-        <button type="button" class="cap-btn" id="capBtn" aria-label="New code">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.700-4L3 9"></path><path d="M3 4v5h5"></path><path d="M4 13a8 8 0 0 0 14.700 4L21 15"></path><path d="M21 20v-5h-5"></path></svg>
-        </button>
-      </div>
-      <input id="capInput" type="text" inputmode="numeric" maxlength="3" placeholder="Enter the 3-digit code" autocomplete="off">
+      <input id="password" type="password" placeholder="••••••••" autocomplete="new-password">
+      <button type="button" class="eye" id="eye" aria-label="Show password">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg>
+      </button>
     </div>
 
     <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off">
 
     <div class="terms">
       <input id="terms" type="checkbox">
-      <label for="terms">I agree to the <a href="#" id="termsLink">Terms</a> and <a href="#" id="privacyLink">Privacy Policy</a></label>
+      <label for="terms">I agree to <a href="#" id="termsLink">Terms</a></label>
     </div>
 
     <button class="go" id="createBtn" type="submit">Create Account</button>
   </form>
 
   <div class="alt">Already have account? <a href="login">Log In</a></div>
+
 </section>
 
-<!-- STEP 2: VERIFY EMAIL -->
-<section class="step" id="stepVerify" hidden>
-  <button class="back" id="backBtn" aria-label="Back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+
+<!-- SCREEN 2: VERIFY EMAIL -->
+<section id="s2" hidden>
+
+  <button class="back" id="back" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
   </button>
-  <h1 class="big left">Verify Email</h1>
+
+  <h1 class="huge" style="margin-top:34px">Verify Email</h1>
   <div class="sub">Check your email</div>
-  <p class="lead">We sent a 6-digit code to<br><b id="sentTo"></b></p>
+
+  <p class="lead">We sent a 6-digit code to<br><span id="sentTo"></span></p>
 
   <div class="msg" id="vmsg"></div>
 
   <div class="otp" id="otp"></div>
 
-  <button class="resend" id="resendBtn" type="button">Resend code</button>
+  <button class="resend" id="resend" type="button">Resend code</button>
+
   <button class="go" id="verifyBtn" type="button">Verify &amp; Continue</button>
 
   <p class="spam">Didn't receive code?<br>Check spam folder</p>
+
 </section>
 
-<!-- STEP 3: COMPLETE PROFILE -->
-<section class="step" id="stepProfile" hidden>
-  <h1 class="big left">Complete Your Profile</h1>
+
+<!-- SCREEN 3: COMPLETE PROFILE -->
+<section id="s3" hidden>
+
+  <div class="step">Step 3 of 3</div>
+  <h1 class="huge">Complete Your Profile</h1>
 
   <div class="msg" id="pmsg"></div>
 
   <div class="fld">
-    <label for="age">Age</label>
-    <input id="age" type="number" inputmode="numeric" min="18" max="100" placeholder="Enter your age">
-    <div class="hint">You must be 18 or older.</div>
+    <div class="lab">Country</div>
+    <div class="box sel"><select id="country" aria-label="Country"><option value="">Loading...</option></select></div>
   </div>
 
   <div class="fld">
-    <label for="gender">Gender</label>
-    <select id="gender">
-      <option value="">Select gender</option>
-      <option>Male</option>
-      <option>Female</option>
-      <option>Other</option>
-      <option>Prefer not to say</option>
-    </select>
+    <div class="lab">Age</div>
+    <div class="box"><input id="age" type="number" inputmode="numeric" min="18" max="100" placeholder="Enter your age" aria-label="Age"></div>
   </div>
 
   <div class="fld">
-    <label>Interests</label>
-    <div class="tags" id="tags"></div>
+    <div class="lab">Gender</div>
+    <div class="box sel">
+      <select id="gender" aria-label="Gender">
+        <option value="">Select gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+        <option>Prefer not to say</option>
+      </select>
+    </div>
   </div>
 
-  <button class="go" id="profileBtn" type="button" style="margin-top:8px">Continue</button>
+  <div class="lab" style="margin-top:6px">Interests</div>
+  <div class="tags" id="tags"></div>
+
+  <button class="go" id="profileBtn" type="button">Continue</button>
 
   <div class="info">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6"></path><circle cx="12" cy="7.500" r=".6" fill="currentColor"></circle></svg>
-    <span>This helps us match you with the right surveys.</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.500" r=".6" fill="currentColor"/></svg>
+    <span id="infoText">This helps us match you with surveys</span>
   </div>
 
-  <button class="skip" id="skipBtn" type="button">Skip for now</button>
 </section>
 
 </div>
 
 <!-- TERMS -->
-<div class="tb-overlay" id="termsModal">
-  <div class="tb-sheet">
-    <h3>Terms of Service</h3>
-    <p>By creating a TallyBuck account, you agree to use the platform lawfully and provide accurate account information.</p>
+<div class="ov" id="ov">
+  <div class="sheet">
+    <h3>Terms and Privacy</h3>
     <h4>Account responsibility</h4>
-    <p>You are responsible for maintaining access to your account and keeping your login information secure.</p>
+    <p>By creating a TallyBuck account, you agree to use the platform lawfully, give accurate information, and keep your login secure.</p>
     <h4>Tasks and rewards</h4>
-    <p>Rewards are subject to task requirements, verification and platform rules. Attempts to manipulate or abuse the platform may result in account restrictions.</p>
+    <p>Rewards depend on task requirements, verification and platform rules. Abuse or manipulation of the platform may lead to account restrictions.</p>
     <h4>Withdrawals</h4>
-    <p>Withdrawal requests are subject to the platform's current minimums, verification requirements and processing rules.</p>
-    <button class="tb-btn" data-close="termsModal" style="margin-top:14px">Close</button>
-  </div>
-</div>
-
-<!-- PRIVACY -->
-<div class="tb-overlay" id="privacyModal">
-  <div class="tb-sheet">
-    <h3>Privacy Policy</h3>
-    <p>TallyBuck collects information necessary to create and operate your account and provide platform services.</p>
-    <h4>Information collected</h4>
-    <p>This may include your name, email address, country, referral information and activity associated with your account.</p>
-    <h4>Country detection</h4>
-    <p>TallyBuck may use approximate IP-based geolocation to suggest your country during registration. IP-based detection is approximate and is not GPS location tracking.</p>
-    <h4>Security</h4>
-    <p>Account authentication is handled through Supabase. You should use a strong password and avoid sharing your login credentials.</p>
-    <button class="tb-btn" data-close="privacyModal" style="margin-top:14px">Close</button>
+    <p>Withdrawals follow the current minimums, verification requirements and processing rules.</p>
+    <h4>Privacy</h4>
+    <p>We collect the details needed to run your account, such as your name, email, country, age and activity. We may use approximate IP-based location to suggest your country. Sign-in is handled by Supabase, so use a strong password and never share it.</p>
+    <button id="ovClose" type="button">Close</button>
   </div>
 </div>
 
@@ -255,20 +229,20 @@ h1.left{text-align:left;font-size:40px;margin-bottom:18px}
 const SUPABASE_URL = "https://cetsxdkoauucxwsbdktl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
 
-/* Turn these on only after the provider is enabled in Supabase
-   (Authentication > Providers). Facebook also needs a Meta developer app. */
-const GOOGLE_ENABLED = false;
-const FACEBOOK_ENABLED = false;
+/* Set to true only after the 10 Bucks profile bonus is built on the server */
+const SHOW_PROFILE_BONUS = false;
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
-const INTERESTS = ["Technology","Gaming","Shopping","Food","Travel","Music","Sports","Finance","Health"];
+const INTERESTS = ["Technology","Gaming","Shopping","Food","Travel"];
+
 let chosen = [];
-let captchaAnswer = "";
+let countries = [];
+let detectedCode = "";
 let pendingEmail = "";
 let cooldown = 0;
-let cooldownTimer = null;
+let timer = null;
 
 
 /* ---------- helpers ---------- */
@@ -291,180 +265,125 @@ function clear(id){
   el.className = "msg";
 }
 
-function goStep(name){
-  ["Signup","Verify","Profile"].forEach(n => {
-    $("step" + n).hidden = n.toLowerCase() !== name;
-  });
+function show(n){
+  ["s1","s2","s3"].forEach(id => { $(id).hidden = id !== "s" + n; });
   window.scrollTo({ top:0 });
 }
 
-
-/* ---------- captcha ---------- */
-
-function newCaptcha(){
-  captchaAnswer = String(Math.floor(100 + Math.random() * 900));
-  $("capCode").textContent = captchaAnswer;
-  $("capInput").value = "";
+function nameFromEmail(email){
+  return String(email).split("@")[0]
+    .replace(/[._\-+0-9]+/g," ").trim()
+    .split(/\s+/).filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "TallyBuck User";
 }
 
 
-/* ---------- social buttons ---------- */
+/* ---------- info text ---------- */
 
-if(GOOGLE_ENABLED || FACEBOOK_ENABLED){
-  $("socialBlock").hidden = false;
-  $("googleBtn").hidden = !GOOGLE_ENABLED;
-  $("facebookBtn").hidden = !FACEBOOK_ENABLED;
-}
-
-async function social(provider){
-  const { error } = await db.auth.signInWithOAuth({
-    provider: provider,
-    options:{ redirectTo: location.origin + "/dashboard" }
-  });
-  if(error){ say("msg", error.message || "This sign-in option is not available right now."); }
-}
-
-$("googleBtn").addEventListener("click", () => social("google"));
-$("facebookBtn").addEventListener("click", () => social("facebook"));
+$("infoText").textContent = SHOW_PROFILE_BONUS
+  ? "This helps us match you with surveys • Earn 10 Bucks for completing profile"
+  : "This helps us match you with surveys";
 
 
-/* ---------- password eye ---------- */
+/* ---------- referral from the invite link ---------- */
 
-$("eyeBtn").addEventListener("click", function(){
-  const p = $("password");
-  const show = p.type === "password";
-  p.type = show ? "text" : "password";
-  this.setAttribute("aria-label", show ? "Hide password" : "Show password");
-});
-
-
-/* ---------- referral from link ---------- */
-
-const refFromUrl = new URLSearchParams(location.search).get("ref");
-if(refFromUrl){ $("referral").value = refFromUrl.trim(); }
+const params = new URLSearchParams(location.search);
+const referral = (params.get("ref") || "").trim().slice(0,50);
 
 
 /* ---------- countries ---------- */
 
 async function loadCountries(){
-  const sel = $("country");
-  const hint = $("countryHint");
-
   const { data, error } = await db.from("countries")
     .select("name,code,is_active")
     .eq("is_active", true)
     .order("name",{ ascending:true });
 
-  if(error){
-    console.error("Country loading error:", error);
-    sel.innerHTML = '<option value="">Unable to load countries</option>';
-    hint.textContent = "Unable to load supported countries. Please try again.";
-    hint.className = "hint bad";
-    return;
-  }
+  if(error){ console.error("Country loading error:", error); }
 
-  if(!data || data.length === 0){
-    sel.innerHTML = '<option value="">No countries available</option>';
-    hint.textContent = "No supported countries are currently available.";
-    hint.className = "hint bad";
-    return;
-  }
-
-  sel.innerHTML = '<option value="">Select your country</option>' +
-    data.map(c => `<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("");
-
-  hint.textContent = data.length + " supported countries available.";
-  hint.className = "hint";
-
-  detectCountry();
-}
-
-async function detectCountry(){
-  const sel = $("country");
-  const hint = $("countryHint");
+  countries = data || [];
 
   try{
-    hint.textContent = "Detecting your country...";
-
     const r = await fetch("https://ipapi.co/json/",{ headers:{ "Accept":"application/json" } });
-    if(!r.ok){ throw new Error("failed"); }
-
-    const loc = await r.json();
-    const code = String(loc.country_code || loc.country || "").toUpperCase();
-    const name = loc.country_name || loc.country || "";
-
-    if(!code){ throw new Error("no code"); }
-
-    const opt = Array.from(sel.options).find(o => o.value.toUpperCase() === code);
-
-    if(opt){
-      sel.value = opt.value;
-      hint.textContent = "Country detected automatically: " + opt.textContent;
-      hint.className = "hint ok";
-    }else{
-      hint.textContent = (name ? name + " was detected, but it" : "Your country") + " is not currently supported.";
-      hint.className = "hint bad";
+    if(r.ok){
+      const loc = await r.json();
+      detectedCode = String(loc.country_code || "").toUpperCase();
     }
   }catch(e){
-    hint.textContent = "Country detection unavailable. Please select your country.";
-    hint.className = "hint";
+    console.warn("Country detection unavailable:", e);
+  }
+
+  const sel = $("country");
+
+  sel.innerHTML = '<option value="">Select country</option>' +
+    countries.map(c =>
+      `<option value="${esc(c.code)}">${esc(c.name)} • USD</option>`
+    ).join("");
+
+  if(detectedCode && countries.some(c => String(c.code).toUpperCase() === detectedCode)){
+    const match = countries.find(c => String(c.code).toUpperCase() === detectedCode);
+    sel.value = match.code;
   }
 }
 
-$("country").addEventListener("change", function(){
-  if(this.value){
-    $("countryHint").textContent = "Selected country: " + this.options[this.selectedIndex].textContent;
-    $("countryHint").className = "hint";
+
+/* ---------- password eye ---------- */
+
+$("eye").addEventListener("click", function(){
+  const p = $("password");
+  const reveal = p.type === "password";
+  p.type = reveal ? "text" : "password";
+  this.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+});
+
+
+/* ---------- terms ---------- */
+
+$("termsLink").addEventListener("click", e => { e.preventDefault(); $("ov").classList.add("show"); });
+$("ovClose").addEventListener("click", () => $("ov").classList.remove("show"));
+$("ov").addEventListener("click", e => { if(e.target === $("ov")){ $("ov").classList.remove("show"); } });
+
+
+/* ---------- Google and Facebook ---------- */
+
+async function social(provider, label){
+  clear("msg");
+
+  const { error } = await db.auth.signInWithOAuth({
+    provider: provider,
+    options:{ redirectTo: location.origin + "/signup?step=profile" }
+  });
+
+  if(error){
+    console.error(provider + " sign-in error:", error);
+    say("msg", label + " sign-in is not available yet. Please sign up with email.");
   }
-});
+}
 
-
-/* ---------- modals ---------- */
-
-function openModal(id){ $(id).classList.add("show"); }
-function closeModal(id){ $(id).classList.remove("show"); }
-
-$("termsLink").addEventListener("click", e => { e.preventDefault(); openModal("termsModal"); });
-$("privacyLink").addEventListener("click", e => { e.preventDefault(); openModal("privacyModal"); });
-
-document.querySelectorAll("[data-close]").forEach(b => {
-  b.addEventListener("click", () => closeModal(b.dataset.close));
-});
-
-document.querySelectorAll(".tb-overlay").forEach(o => {
-  o.addEventListener("click", e => { if(e.target === o){ o.classList.remove("show"); } });
-});
+$("googleBtn").addEventListener("click", () => social("google","Google"));
+$("facebookBtn").addEventListener("click", () => social("facebook","Facebook"));
 
 
 /* ---------- create account ---------- */
 
-$("signupForm").addEventListener("submit", async function(e){
+$("form").addEventListener("submit", async function(e){
   e.preventDefault();
   clear("msg");
 
-  const fullName = $("fullName").value.trim();
   const email = $("email").value.trim();
   const password = $("password").value;
-  const country = $("country").value;
-  const referral = $("referral").value.trim();
 
   if($("website").value.trim()){ say("msg","Unable to create account."); return; }
-  if(!fullName){ say("msg","Please enter your full name."); return; }
-  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("msg","Please enter a valid email address."); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("msg","Please enter a valid email address."); return; }
   if(password.length < 6){ say("msg","Your password must contain at least 6 characters."); return; }
-  if(!country){ say("msg","Please select your country."); return; }
-
-  if($("capInput").value.trim() !== captchaAnswer){
-    say("msg","The security code is incorrect.");
-    newCaptcha();
-    return;
-  }
-
-  if(!$("terms").checked){ say("msg","Please accept the Terms and Privacy Policy."); return; }
+  if(!$("terms").checked){ say("msg","Please agree to the Terms."); return; }
 
   const btn = $("createBtn");
   btn.disabled = true;
   btn.textContent = "Creating account...";
+
+  /* country is confirmed on the last screen; use the detected one if supported */
+  const supported = countries.some(c => String(c.code).toUpperCase() === detectedCode);
 
   try{
     const { data, error } = await db.auth.signUp({
@@ -472,28 +391,26 @@ $("signupForm").addEventListener("submit", async function(e){
       password: password,
       options:{
         data:{
-          full_name: fullName,
-          country: country,
+          full_name: nameFromEmail(email),
+          country: supported ? detectedCode : null,
           referral_code: referral || null
         }
       }
     });
 
     if(error){ throw error; }
-
     if(!data.user){ throw new Error("Account creation failed."); }
 
-    /* an existing confirmed email comes back with no identities */
     if(data.user.identities && data.user.identities.length === 0){
       throw new Error("An account with this email already exists.");
     }
 
     if(data.session){
-      goStep("profile");
+      show(3);
     }else{
       pendingEmail = email;
       sessionStorage.setItem("tb-pending-email", email);
-      showVerify();
+      openVerify();
     }
 
   }catch(error){
@@ -506,7 +423,6 @@ $("signupForm").addEventListener("submit", async function(e){
     }
 
     say("msg", text);
-    newCaptcha();
 
   }finally{
     btn.disabled = false;
@@ -521,7 +437,7 @@ function buildOtp(){
   const box = $("otp");
 
   box.innerHTML = Array.from({ length:6 }, (_, i) =>
-    `<input inputmode="numeric" maxlength="1" ${i === 0 ? 'autocomplete="one-time-code"' : 'autocomplete="off"'} aria-label="Digit ${i + 1}">`
+    `<input inputmode="numeric" maxlength="1" autocomplete="${i === 0 ? "one-time-code" : "off"}" aria-label="Digit ${i + 1}">`
   ).join("");
 
   const inputs = Array.from(box.querySelectorAll("input"));
@@ -549,35 +465,34 @@ function buildOtp(){
   });
 }
 
-function showVerify(){
+function openVerify(){
   $("sentTo").textContent = pendingEmail;
   buildOtp();
   clear("vmsg");
-  goStep("verify");
+  show(2);
   $("otp").querySelector("input").focus();
   startCooldown(60);
 }
 
 function startCooldown(seconds){
   cooldown = seconds;
-  clearInterval(cooldownTimer);
+  clearInterval(timer);
 
-  const btn = $("resendBtn");
+  const btn = $("resend");
   btn.disabled = true;
+  btn.textContent = "Resend code (" + seconds + "s)";
 
-  cooldownTimer = setInterval(() => {
+  timer = setInterval(() => {
     cooldown -= 1;
 
     if(cooldown <= 0){
-      clearInterval(cooldownTimer);
+      clearInterval(timer);
       btn.disabled = false;
       btn.textContent = "Resend code";
     }else{
-      btn.textContent = "Resend code in " + cooldown + "s";
+      btn.textContent = "Resend code (" + cooldown + "s)";
     }
   }, 1000);
-
-  btn.textContent = "Resend code in " + seconds + "s";
 }
 
 async function verify(){
@@ -605,19 +520,19 @@ async function verify(){
 
   if(result.error){
     console.error("Verify error:", result.error);
-    say("vmsg","That code is incorrect or has expired. Check the code or request a new one.");
+    say("vmsg","That code is incorrect or has expired. Check it or request a new one.");
     $("otp").querySelectorAll("input").forEach(i => { i.value = ""; });
     $("otp").querySelector("input").focus();
     return;
   }
 
   sessionStorage.removeItem("tb-pending-email");
-  goStep("profile");
+  show(3);
 }
 
 $("verifyBtn").addEventListener("click", verify);
 
-$("resendBtn").addEventListener("click", async function(){
+$("resend").addEventListener("click", async function(){
   if(cooldown > 0 || !pendingEmail){ return; }
 
   const { error } = await db.auth.resend({ type:"signup", email:pendingEmail });
@@ -632,19 +547,17 @@ $("resendBtn").addEventListener("click", async function(){
   startCooldown(60);
 });
 
-$("backBtn").addEventListener("click", () => {
+$("back").addEventListener("click", () => {
   sessionStorage.removeItem("tb-pending-email");
-  goStep("signup");
+  show(1);
 });
 
 
 /* ---------- complete profile ---------- */
 
-function buildTags(){
-  $("tags").innerHTML = INTERESTS.map(t =>
-    `<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`
-  ).join("");
-}
+$("tags").innerHTML = INTERESTS.map(t =>
+  `<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`
+).join("");
 
 $("tags").addEventListener("click", e => {
   const t = e.target.closest(".tag");
@@ -652,30 +565,28 @@ $("tags").addEventListener("click", e => {
 
   const name = t.dataset.tag;
 
-  if(chosen.includes(name)){
-    chosen = chosen.filter(x => x !== name);
-  }else{
-    chosen.push(name);
-  }
+  chosen = chosen.includes(name)
+    ? chosen.filter(x => x !== name)
+    : chosen.concat(name);
 
   t.classList.toggle("on");
 });
 
-async function saveProfile(){
+$("profileBtn").addEventListener("click", async function(){
   clear("pmsg");
 
+  const country = $("country").value;
   const age = Number($("age").value);
   const gender = $("gender").value;
+
+  if(!country){ say("pmsg","Please select your country."); return; }
 
   if(!Number.isInteger(age) || age < 18 || age > 100){
     say("pmsg","Enter your age as a whole number from 18 to 100.");
     return;
   }
 
-  if(!gender){
-    say("pmsg","Please select your gender.");
-    return;
-  }
+  if(!gender){ say("pmsg","Please select your gender."); return; }
 
   const btn = $("profileBtn");
   btn.disabled = true;
@@ -688,38 +599,44 @@ async function saveProfile(){
     return;
   }
 
-  const values = { age:age, gender:gender, interests:chosen.join(", ") };
+  const values = {
+    country: country,
+    age: age,
+    gender: gender,
+    interests: chosen.join(", ")
+  };
 
-  /* saved to your profile; if those columns do not exist yet,
-     they are kept on the account instead */
-  const { error } = await db.from("profiles").update(values).eq("id", user.id);
+  const first = await db.from("profiles").update(values).eq("id", user.id);
 
-  if(error){
-    console.warn("Profile columns not ready, saving to account:", error.message);
-    await db.auth.updateUser({ data: values });
+  if(first.error){
+    /* age, gender or interests columns may not exist yet */
+    console.warn("Saving to account instead:", first.error.message);
+    await db.from("profiles").update({ country:country }).eq("id", user.id);
+    await db.auth.updateUser({ data:{ age:age, gender:gender, interests:values.interests } });
   }
 
   location.href = "dashboard";
-}
-
-$("profileBtn").addEventListener("click", saveProfile);
-$("skipBtn").addEventListener("click", () => { location.href = "dashboard"; });
-
-$("capBtn").addEventListener("click", newCaptcha);
+});
 
 
 /* ---------- start ---------- */
 
-newCaptcha();
-buildTags();
-loadCountries();
+(async function start(){
+  await loadCountries();
 
-const resume = sessionStorage.getItem("tb-pending-email");
+  /* back from Google or Facebook, or a refresh in the middle */
+  if(params.get("step") === "profile"){
+    const { data:{ session } } = await db.auth.getSession();
+    if(session){ show(3); return; }
+  }
 
-if(resume){
-  pendingEmail = resume;
-  showVerify();
-}
+  const resume = sessionStorage.getItem("tb-pending-email");
+
+  if(resume){
+    pendingEmail = resume;
+    openVerify();
+  }
+})();
 </script>
 </body>
 </html>
