@@ -1,1103 +1,725 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account — TallyBuck</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f6">
+<title>Create Account — TallyBuck</title>
+<link rel="stylesheet" href="tb.css">
+<style>
+.auth{max-width:480px;margin:0 auto;padding:26px 20px 50px}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:26px}
+.mark{width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.logo-row span.name{font-size:36px;font-weight:800;color:var(--green-2);letter-spacing:-1px}
+h1.big{font-size:34px;font-weight:800;line-height:1.15;text-align:center;color:var(--text);margin-bottom:24px;letter-spacing:-1px}
+h1.left{text-align:left;font-size:40px;margin-bottom:18px}
+.step[hidden]{display:none}
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+.social{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border:1.5px solid #cfd6d2;background:#fff;border-radius:14px;font-size:18px;font-weight:600;color:var(--text);margin-bottom:12px;font-family:inherit}
+.social svg{width:26px;height:26px}
+.divider{text-align:center;font-size:15px;margin:16px 0}
 
-  <style>
-    :root{
-      --bg:#07110d;
-      --panel:#0d1914;
-      --panel2:#111f19;
-      --border:#1d3328;
-      --text:#f3f7fa;
-      --muted:#8ea0ad;
-      --green:#079447;
-      --green2:#0bbf61;
-      --green-dark:#063f2d;
-      --danger:#ff6474;
-      --gold:#e6b85c;
-    }
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fld label small{font-weight:400;color:var(--muted)}
+.fld input,.fld select{width:100%;height:54px;border:1.5px solid #cfd6d2;border-radius:12px;background:#fff;color:var(--text);padding:0 14px;font-size:17px;font-family:inherit;outline:none}
+.fld input:focus,.fld select:focus{border-color:var(--green)}
+.pw{position:relative}
+.pw input{padding-right:52px}
+.eye{position:absolute;right:6px;top:7px;width:40px;height:40px;border:0;background:none;color:#4d5a53}
+.eye svg{width:24px;height:24px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:16px}
+.hint.ok{color:var(--green-2)}
+.hint.bad{color:#c62828}
 
-    *{
-      box-sizing:border-box;
-      margin:0;
-      padding:0;
-    }
+.cap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cap-code{min-width:110px;height:48px;border-radius:10px;border:1px solid #cfd6d2;background:#eef3ef;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;letter-spacing:7px;font-style:italic;text-decoration:line-through;user-select:none}
+.cap-btn{width:48px;height:48px;border:1.5px solid #cfd6d2;background:#fff;border-radius:10px;color:var(--ink)}
+.cap-btn svg{width:20px;height:20px}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 
-    body{
-      min-height:100vh;
-      background:
-        radial-gradient(circle at top right, rgba(7,148,71,.16), transparent 32%),
-        radial-gradient(circle at bottom left, rgba(11,191,97,.08), transparent 30%),
-        var(--bg);
-      color:var(--text);
-      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      padding:24px 14px;
-    }
+.terms{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
+.terms input{width:24px;height:24px;flex:none;accent-color:var(--green-2);margin-top:1px}
+.terms label{font-size:15px;line-height:1.45}
+.terms a{color:var(--green-2);font-weight:700}
 
-    .page{
-      width:100%;
-      max-width:480px;
-    }
+.go{width:100%;height:58px;border:0;border-radius:14px;background:var(--green-2);color:#fff;font-size:20px;font-weight:700;font-family:inherit}
+.go:disabled{opacity:.6}
+.alt{text-align:center;margin-top:18px;font-size:16px}
+.alt a{color:var(--green-2);font-weight:700;text-decoration:underline}
 
-    .brand{
-      text-align:center;
-      margin-bottom:22px;
-    }
+.msg{display:none;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:14px}
+.msg.show{display:block}
+.msg.error{background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
+.msg.success{background:#eef9f1;border:1px solid #bde7d1;color:var(--ink)}
 
-    .brand-mark{
-      width:54px;
-      height:54px;
-      border-radius:16px;
-      background:linear-gradient(135deg,var(--green),var(--green2));
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin:0 auto 12px;
-      box-shadow:0 12px 30px rgba(7,148,71,.25);
-    }
+.back{width:44px;height:44px;border:0;background:none;color:var(--green-2);margin-left:-8px}
+.back svg{width:34px;height:34px}
+.sub{font-size:24px;font-weight:800;margin-bottom:12px}
+.lead{font-size:17px;line-height:1.5;text-align:center;margin:0 0 26px}
+.otp{display:flex;gap:9px;justify-content:center;margin-bottom:22px}
+.otp input{width:100%;max-width:56px;height:64px;border:2px solid #9bd7ab;border-radius:12px;background:#e8f6ec;color:var(--text);text-align:center;font-size:28px;font-weight:700;font-family:inherit;outline:none;padding:0}
+.otp input:focus{border-color:var(--green-2);background:#fff}
+.resend{display:block;margin:0 auto 22px;border:0;background:none;color:var(--green-2);font-size:20px;font-weight:700;font-family:inherit}
+.resend:disabled{color:var(--muted);font-weight:500}
+.spam{text-align:center;font-size:16px;line-height:1.5;margin-top:20px}
 
-    .brand-mark svg{
-      width:28px;
-      height:28px;
-      stroke:#fff;
-      fill:none;
-      stroke-width:2;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-    }
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid var(--green);background:#fff;color:var(--ink);border-radius:10px;padding:10px 15px;font-size:15px;font-weight:700;font-family:inherit}
+.tag.on{background:var(--green-2);border-color:var(--green-2);color:#fff}
+.info{display:flex;gap:10px;align-items:center;border:1.5px solid #9bd7ab;background:#eaf7ee;border-radius:12px;padding:12px 14px;margin-top:20px;font-size:15px;line-height:1.4}
+.info svg{width:24px;height:24px;flex:none;color:var(--green-2)}
+.skip{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:15px;font-family:inherit;text-decoration:underline}
 
-    .brand h1{
-      font-size:27px;
-      letter-spacing:-.5px;
-    }
+.tb-sheet{max-height:86vh;overflow-y:auto}
+.tb-sheet h4{font-size:15px;margin:14px 0 4px;color:var(--ink)}
+.tb-sheet p{margin-bottom:6px}
 
-    .brand p{
-      color:var(--muted);
-      margin-top:6px;
-      font-size:14px;
-    }
-
-    .card{
-      background:rgba(13,25,20,.96);
-      border:1px solid var(--border);
-      border-radius:22px;
-      padding:24px;
-      box-shadow:0 18px 50px rgba(0,0,0,.28);
-    }
-
-    .card-title{
-      font-size:20px;
-      font-weight:750;
-      margin-bottom:5px;
-    }
-
-    .card-subtitle{
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.5;
-      margin-bottom:22px;
-    }
-
-    .field{
-      margin-bottom:16px;
-    }
-
-    label{
-      display:block;
-      font-size:13px;
-      font-weight:650;
-      margin-bottom:8px;
-    }
-
-    input,
-    select{
-      width:100%;
-      height:48px;
-      border:1px solid var(--border);
-      border-radius:12px;
-      background:var(--panel2);
-      color:var(--text);
-      padding:0 14px;
-      outline:none;
-      font-size:14px;
-      transition:.2s;
-    }
-
-    input:focus,
-    select:focus{
-      border-color:var(--green);
-      box-shadow:0 0 0 3px rgba(7,148,71,.12);
-    }
-
-    input::placeholder{
-      color:#667780;
-    }
-
-    select{
-      appearance:none;
-      background-image:
-        linear-gradient(45deg,transparent 50%,#8ea0ad 50%),
-        linear-gradient(135deg,#8ea0ad 50%,transparent 50%);
-      background-position:
-        calc(100% - 18px) 20px,
-        calc(100% - 13px) 20px;
-      background-size:5px 5px,5px 5px;
-      background-repeat:no-repeat;
-      padding-right:38px;
-    }
-
-    .password-wrap{
-      position:relative;
-    }
-
-    .password-wrap input{
-      padding-right:48px;
-    }
-
-    .password-toggle{
-      position:absolute;
-      right:8px;
-      top:7px;
-      width:34px;
-      height:34px;
-      border:0;
-      background:transparent;
-      color:var(--muted);
-      cursor:pointer;
-      border-radius:8px;
-    }
-
-    .password-toggle:hover{
-      background:rgba(255,255,255,.05);
-      color:var(--text);
-    }
-
-    .password-toggle svg{
-      width:18px;
-      height:18px;
-      stroke:currentColor;
-      fill:none;
-      stroke-width:2;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-    }
-
-    .country-status{
-      margin-top:7px;
-      font-size:12px;
-      color:var(--muted);
-      min-height:17px;
-    }
-
-    .country-status.detected{
-      color:#59d995;
-    }
-
-    .country-status.error{
-      color:var(--danger);
-    }
-
-    .captcha-box{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      margin-bottom:9px;
-    }
-
-    .captcha-code{
-      min-width:92px;
-      height:44px;
-      border-radius:10px;
-      border:1px solid var(--border);
-      background:
-        repeating-linear-gradient(
-          165deg,
-          rgba(255,255,255,.04) 0,
-          rgba(255,255,255,.04) 2px,
-          transparent 2px,
-          transparent 7px
-        ),
-        #101d17;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:21px;
-      font-weight:800;
-      letter-spacing:6px;
-      font-style:italic;
-      user-select:none;
-      text-decoration:line-through;
-      transform:skew(-3deg);
-    }
-
-    .captcha-refresh{
-      height:44px;
-      width:44px;
-      border:1px solid var(--border);
-      background:var(--panel2);
-      color:var(--muted);
-      border-radius:10px;
-      cursor:pointer;
-    }
-
-    .captcha-refresh:hover{
-      color:var(--text);
-      border-color:var(--green);
-    }
-
-    .captcha-refresh svg{
-      width:18px;
-      height:18px;
-      stroke:currentColor;
-      fill:none;
-      stroke-width:2;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-    }
-
-    .check-row{
-      display:flex;
-      align-items:flex-start;
-      gap:10px;
-      margin:18px 0;
-    }
-
-    .check-row input{
-      width:17px;
-      height:17px;
-      min-width:17px;
-      margin-top:2px;
-      accent-color:var(--green);
-    }
-
-    .check-row label{
-      margin:0;
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.5;
-      font-weight:500;
-    }
-
-    .check-row a{
-      color:#62d99a;
-      text-decoration:none;
-    }
-
-    .check-row a:hover{
-      text-decoration:underline;
-    }
-
-    .btn{
-      width:100%;
-      height:50px;
-      border:0;
-      border-radius:13px;
-      background:linear-gradient(135deg,var(--green),var(--green2));
-      color:#fff;
-      font-weight:750;
-      font-size:15px;
-      cursor:pointer;
-      box-shadow:0 10px 24px rgba(7,148,71,.2);
-      transition:.2s;
-    }
-
-    .btn:hover{
-      transform:translateY(-1px);
-      box-shadow:0 13px 28px rgba(7,148,71,.28);
-    }
-
-    .btn:disabled{
-      opacity:.65;
-      cursor:not-allowed;
-      transform:none;
-    }
-
-    .message{
-      display:none;
-      border-radius:11px;
-      padding:12px 13px;
-      margin-bottom:16px;
-      font-size:13px;
-      line-height:1.45;
-    }
-
-    .message.show{
-      display:block;
-    }
-
-    .message.error{
-      color:#ffb3bc;
-      background:rgba(255,100,116,.08);
-      border:1px solid rgba(255,100,116,.22);
-    }
-
-    .message.success{
-      color:#8ff0ba;
-      background:rgba(11,191,97,.08);
-      border:1px solid rgba(11,191,97,.22);
-    }
-
-    .login-link{
-      text-align:center;
-      margin-top:20px;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .login-link a{
-      color:#63d99b;
-      text-decoration:none;
-      font-weight:700;
-    }
-
-    .login-link a:hover{
-      text-decoration:underline;
-    }
-
-    .security-note{
-      display:flex;
-      gap:9px;
-      align-items:flex-start;
-      color:#71828a;
-      font-size:11px;
-      line-height:1.45;
-      margin-top:15px;
-    }
-
-    .security-note svg{
-      width:15px;
-      height:15px;
-      min-width:15px;
-      stroke:#5e737b;
-      fill:none;
-      stroke-width:2;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-    }
-
-    .honeypot{
-      position:absolute!important;
-      left:-9999px!important;
-      width:1px!important;
-      height:1px!important;
-      opacity:0!important;
-      pointer-events:none!important;
-    }
-
-    .modal{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.68);
-      z-index:1000;
-      padding:18px;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .modal.show{
-      display:flex;
-    }
-
-    .modal-card{
-      width:100%;
-      max-width:600px;
-      max-height:85vh;
-      overflow:auto;
-      background:#0d1914;
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:22px;
-      box-shadow:0 25px 70px rgba(0,0,0,.45);
-    }
-
-    .modal-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      margin-bottom:15px;
-    }
-
-    .modal-head h2{
-      font-size:19px;
-    }
-
-    .modal-close{
-      border:0;
-      width:36px;
-      height:36px;
-      border-radius:9px;
-      background:var(--panel2);
-      color:var(--muted);
-      cursor:pointer;
-      font-size:22px;
-    }
-
-    .modal-body{
-      color:#a9b7bd;
-      font-size:13px;
-      line-height:1.7;
-    }
-
-    .modal-body h3{
-      color:var(--text);
-      font-size:14px;
-      margin:16px 0 6px;
-    }
-
-    .loading-option{
-      color:var(--muted);
-    }
-
-    @media(max-width:430px){
-      .card{
-        padding:20px 17px;
-      }
-
-      body{
-        padding:18px 10px;
-      }
-
-      .brand h1{
-        font-size:24px;
-      }
-    }
-  </style>
+@media(max-width:400px){h1.big{font-size:29px}.logo-row span.name{font-size:30px}.otp{gap:6px}.otp input{height:56px;font-size:24px}}
+</style>
 </head>
-
 <body>
 
-  <main class="page">
+<div class="auth">
 
-    <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3v18"></path>
-          <path d="M17 7.5c0-1.7-2.1-3-5-3s-5 1.3-5 3 2.1 3 5 3 5 1.3 5 3-2.1 3-5 3-5-1.3-5-3"></path>
-        </svg>
-      </div>
-      <h1>TallyBuck</h1>
-      <p>Create your account and start earning.</p>
+<div class="logo-row"><div class="mark">T</div><span class="name">TallyBuck</span></div>
+
+<!-- STEP 1: CREATE ACCOUNT -->
+<section class="step" id="stepSignup">
+
+  <h1 class="big">Create your free account</h1>
+
+  <div id="socialBlock" hidden>
+    <button class="social" id="googleBtn" type="button">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.300l7.900 6.100C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.8-4.600l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.700l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.200 1.500-5 2.400-8.400 2.400-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <button class="social" id="facebookBtn" type="button">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.700 15.500l.5-3.500h-3.300V9.800c0-1 .5-1.900 2-1.900h1.500V4.900s-1.400-.2-2.700-.2c-2.700 0-4.500 1.700-4.500 4.700V12H7v3.500h3.200V24h3.700v-8.500z"/></svg>
+      Continue with Facebook
+    </button>
+    <div class="divider">Or sign up with Email</div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <form id="signupForm" autocomplete="on" novalidate>
+
+    <div class="fld">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
     </div>
 
-    <section class="card">
+    <div class="fld">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="email@example.com" autocomplete="email">
+    </div>
 
-      <div class="card-title">Create account</div>
-      <div class="card-subtitle">
-        Enter your details below. Your country can be detected automatically.
-      </div>
-
-      <div id="message" class="message"></div>
-
-      <form id="signupForm" autocomplete="on">
-
-        <div class="field">
-          <label for="fullName">Full name</label>
-          <input
-            id="fullName"
-            name="fullName"
-            type="text"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-          >
-        </div>
-
-        <div class="field">
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required
-          >
-        </div>
-
-        <div class="field">
-          <label for="password">Password</label>
-
-          <div class="password-wrap">
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Create a password"
-              autocomplete="new-password"
-              minlength="6"
-              required
-            >
-
-            <button
-              type="button"
-              class="password-toggle"
-              id="passwordToggle"
-              aria-label="Show password"
-            >
-              <svg viewBox="0 0 24 24">
-                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
-                <circle cx="12" cy="12" r="2.5"></circle>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="country">Country</label>
-
-          <select id="country" name="country" required>
-            <option value="">Loading countries...</option>
-          </select>
-
-          <div id="countryStatus" class="country-status">
-            Loading supported countries...
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="referralCode">Referral code <span style="color:#71828a;font-weight:400;">(optional)</span></label>
-          <input
-            id="referralCode"
-            name="referralCode"
-            type="text"
-            placeholder="Enter referral code"
-            autocomplete="off"
-            maxlength="50"
-          >
-        </div>
-
-        <div class="field">
-          <label>Security check</label>
-
-          <div class="captcha-box">
-            <div id="captchaCode" class="captcha-code">000</div>
-
-            <button
-              type="button"
-              class="captcha-refresh"
-              id="captchaRefresh"
-              aria-label="Refresh security code"
-            >
-              <svg viewBox="0 0 24 24">
-                <path d="M20 11a8 8 0 0 0-14.7-4L3 9"></path>
-                <path d="M3 4v5h5"></path>
-                <path d="M4 13a8 8 0 0 0 14.7 4L21 15"></path>
-                <path d="M21 20v-5h-5"></path>
-              </svg>
-            </button>
-          </div>
-
-          <input
-            id="captchaInput"
-            type="text"
-            inputmode="numeric"
-            maxlength="3"
-            placeholder="Enter the 3-digit code"
-            autocomplete="off"
-            required
-          >
-        </div>
-
-        <input
-          class="honeypot"
-          id="website"
-          name="website"
-          type="text"
-          tabindex="-1"
-          autocomplete="off"
-        >
-
-        <div class="check-row">
-          <input id="terms" type="checkbox" required>
-
-          <label for="terms">
-            I agree to the
-            <a href="#" id="termsLink">Terms of Service</a>
-            and
-            <a href="#" id="privacyLink">Privacy Policy</a>.
-          </label>
-        </div>
-
-        <button class="btn" id="submitBtn" type="submit">
-          Create account
+    <div class="fld">
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" type="password" placeholder="Create a password" autocomplete="new-password">
+        <button type="button" class="eye" id="eyeBtn" aria-label="Show password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.800"></circle></svg>
         </button>
-
-      </form>
-
-      <div class="login-link">
-        Already have an account?
-        <a href="login.html">Sign in</a>
       </div>
-
-      <div class="security-note">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3l8 3v5c0 5.2-3.4 8.7-8 10-4.6-1.3-8-4.8-8-10V6l8-3z"></path>
-          <path d="M9 12l2 2 4-4"></path>
-        </svg>
-
-        <span>
-          Your account information is protected and handled through Supabase authentication.
-        </span>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- TERMS MODAL -->
-  <div class="modal" id="termsModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2>Terms of Service</h2>
-        <button class="modal-close" data-close="termsModal">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <p>
-          By creating a TallyBuck account, you agree to use the platform lawfully
-          and provide accurate account information.
-        </p>
-
-        <h3>Account responsibility</h3>
-        <p>
-          You are responsible for maintaining access to your account and keeping
-          your login information secure.
-        </p>
-
-        <h3>Tasks and rewards</h3>
-        <p>
-          Rewards are subject to task requirements, verification and platform
-          rules. Attempts to manipulate or abuse the platform may result in
-          account restrictions.
-        </p>
-
-        <h3>Withdrawals</h3>
-        <p>
-          Withdrawal requests are subject to the platform's current minimums,
-          verification requirements and processing rules.
-        </p>
-      </div>
+      <div class="hint">At least 6 characters.</div>
     </div>
+
+    <div class="fld">
+      <label for="country">Country</label>
+      <select id="country"><option value="">Loading countries...</option></select>
+      <div class="hint" id="countryHint">Loading supported countries...</div>
+    </div>
+
+    <div class="fld">
+      <label for="referral">Referral code <small>(optional)</small></label>
+      <input id="referral" type="text" placeholder="Enter referral code" autocomplete="off" maxlength="50">
+    </div>
+
+    <div class="fld">
+      <label>Security check</label>
+      <div class="cap">
+        <div class="cap-code" id="capCode">000</div>
+        <button type="button" class="cap-btn" id="capBtn" aria-label="New code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.700-4L3 9"></path><path d="M3 4v5h5"></path><path d="M4 13a8 8 0 0 0 14.700 4L21 15"></path><path d="M21 20v-5h-5"></path></svg>
+        </button>
+      </div>
+      <input id="capInput" type="text" inputmode="numeric" maxlength="3" placeholder="Enter the 3-digit code" autocomplete="off">
+    </div>
+
+    <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off">
+
+    <div class="terms">
+      <input id="terms" type="checkbox">
+      <label for="terms">I agree to the <a href="#" id="termsLink">Terms</a> and <a href="#" id="privacyLink">Privacy Policy</a></label>
+    </div>
+
+    <button class="go" id="createBtn" type="submit">Create Account</button>
+  </form>
+
+  <div class="alt">Already have account? <a href="login">Log In</a></div>
+</section>
+
+<!-- STEP 2: VERIFY EMAIL -->
+<section class="step" id="stepVerify" hidden>
+  <button class="back" id="backBtn" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+  </button>
+  <h1 class="big left">Verify Email</h1>
+  <div class="sub">Check your email</div>
+  <p class="lead">We sent a 6-digit code to<br><b id="sentTo"></b></p>
+
+  <div class="msg" id="vmsg"></div>
+
+  <div class="otp" id="otp"></div>
+
+  <button class="resend" id="resendBtn" type="button">Resend code</button>
+  <button class="go" id="verifyBtn" type="button">Verify &amp; Continue</button>
+
+  <p class="spam">Didn't receive code?<br>Check spam folder</p>
+</section>
+
+<!-- STEP 3: COMPLETE PROFILE -->
+<section class="step" id="stepProfile" hidden>
+  <h1 class="big left">Complete Your Profile</h1>
+
+  <div class="msg" id="pmsg"></div>
+
+  <div class="fld">
+    <label for="age">Age</label>
+    <input id="age" type="number" inputmode="numeric" min="18" max="100" placeholder="Enter your age">
+    <div class="hint">You must be 18 or older.</div>
   </div>
 
-  <!-- PRIVACY MODAL -->
-  <div class="modal" id="privacyModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2>Privacy Policy</h2>
-        <button class="modal-close" data-close="privacyModal">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <p>
-          TallyBuck collects information necessary to create and operate your
-          account and provide platform services.
-        </p>
-
-        <h3>Information collected</h3>
-        <p>
-          This may include your name, email address, country, referral information
-          and activity associated with your account.
-        </p>
-
-        <h3>Country detection</h3>
-        <p>
-          TallyBuck may use approximate IP-based geolocation to suggest your
-          country during registration. IP-based detection is approximate and is
-          not GPS location tracking.
-        </p>
-
-        <h3>Security</h3>
-        <p>
-          Account authentication is handled through Supabase. You should use a
-          strong password and avoid sharing your login credentials.
-        </p>
-      </div>
-    </div>
+  <div class="fld">
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+      <option>Prefer not to say</option>
+    </select>
   </div>
 
+  <div class="fld">
+    <label>Interests</label>
+    <div class="tags" id="tags"></div>
+  </div>
+
+  <button class="go" id="profileBtn" type="button" style="margin-top:8px">Continue</button>
+
+  <div class="info">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6"></path><circle cx="12" cy="7.500" r=".6" fill="currentColor"></circle></svg>
+    <span>This helps us match you with the right surveys.</span>
+  </div>
+
+  <button class="skip" id="skipBtn" type="button">Skip for now</button>
+</section>
+
+</div>
+
+<!-- TERMS -->
+<div class="tb-overlay" id="termsModal">
+  <div class="tb-sheet">
+    <h3>Terms of Service</h3>
+    <p>By creating a TallyBuck account, you agree to use the platform lawfully and provide accurate account information.</p>
+    <h4>Account responsibility</h4>
+    <p>You are responsible for maintaining access to your account and keeping your login information secure.</p>
+    <h4>Tasks and rewards</h4>
+    <p>Rewards are subject to task requirements, verification and platform rules. Attempts to manipulate or abuse the platform may result in account restrictions.</p>
+    <h4>Withdrawals</h4>
+    <p>Withdrawal requests are subject to the platform's current minimums, verification requirements and processing rules.</p>
+    <button class="tb-btn" data-close="termsModal" style="margin-top:14px">Close</button>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div class="tb-overlay" id="privacyModal">
+  <div class="tb-sheet">
+    <h3>Privacy Policy</h3>
+    <p>TallyBuck collects information necessary to create and operate your account and provide platform services.</p>
+    <h4>Information collected</h4>
+    <p>This may include your name, email address, country, referral information and activity associated with your account.</p>
+    <h4>Country detection</h4>
+    <p>TallyBuck may use approximate IP-based geolocation to suggest your country during registration. IP-based detection is approximate and is not GPS location tracking.</p>
+    <h4>Security</h4>
+    <p>Account authentication is handled through Supabase. You should use a strong password and avoid sharing your login credentials.</p>
+    <button class="tb-btn" data-close="privacyModal" style="margin-top:14px">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = "https://cetsxdkoauucxwsbdktl.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
+const SUPABASE_URL = "https://cetsxdkoauucxwsbdktl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
 
-  const { createClient } = supabase;
-  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+/* Turn these on only after the provider is enabled in Supabase
+   (Authentication > Providers). Facebook also needs a Meta developer app. */
+const GOOGLE_ENABLED = false;
+const FACEBOOK_ENABLED = false;
 
-  const form = document.getElementById("signupForm");
-  const message = document.getElementById("message");
-  const submitBtn = document.getElementById("submitBtn");
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
 
-  const countrySelect = document.getElementById("country");
-  const countryStatus = document.getElementById("countryStatus");
+const INTERESTS = ["Technology","Gaming","Shopping","Food","Travel","Music","Sports","Finance","Health"];
+let chosen = [];
+let captchaAnswer = "";
+let pendingEmail = "";
+let cooldown = 0;
+let cooldownTimer = null;
 
-  const referralInput = document.getElementById("referralCode");
 
-  let captchaAnswer = "";
+/* ---------- helpers ---------- */
 
-  function showMessage(text, type = "error") {
-    message.textContent = text;
-    message.className = "message show " + type;
-  }
+function esc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
-  function clearMessage() {
-    message.textContent = "";
-    message.className = "message";
-  }
+function say(id, text, type){
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg show " + (type || "error");
+}
 
-  function generateCaptcha() {
-    captchaAnswer = String(Math.floor(100 + Math.random() * 900));
-    document.getElementById("captchaCode").textContent = captchaAnswer;
-    document.getElementById("captchaInput").value = "";
-  }
+function clear(id){
+  const el = $(id);
+  el.textContent = "";
+  el.className = "msg";
+}
 
-  document.getElementById("captchaRefresh").addEventListener("click", generateCaptcha);
-
-  generateCaptcha();
-
-  /*
-    PASSWORD VISIBILITY
-  */
-  document.getElementById("passwordToggle").addEventListener("click", function () {
-    const password = document.getElementById("password");
-
-    if (password.type === "password") {
-      password.type = "text";
-      this.setAttribute("aria-label", "Hide password");
-    } else {
-      password.type = "password";
-      this.setAttribute("aria-label", "Show password");
-    }
+function goStep(name){
+  ["Signup","Verify","Profile"].forEach(n => {
+    $("step" + n).hidden = n.toLowerCase() !== name;
   });
+  window.scrollTo({ top:0 });
+}
 
-  /*
-    REFERRAL CODE FROM URL
-  */
-  const params = new URLSearchParams(window.location.search);
-  const referralFromUrl = params.get("ref");
 
-  if (referralFromUrl) {
-    referralInput.value = referralFromUrl.trim();
+/* ---------- captcha ---------- */
+
+function newCaptcha(){
+  captchaAnswer = String(Math.floor(100 + Math.random() * 900));
+  $("capCode").textContent = captchaAnswer;
+  $("capInput").value = "";
+}
+
+
+/* ---------- social buttons ---------- */
+
+if(GOOGLE_ENABLED || FACEBOOK_ENABLED){
+  $("socialBlock").hidden = false;
+  $("googleBtn").hidden = !GOOGLE_ENABLED;
+  $("facebookBtn").hidden = !FACEBOOK_ENABLED;
+}
+
+async function social(provider){
+  const { error } = await db.auth.signInWithOAuth({
+    provider: provider,
+    options:{ redirectTo: location.origin + "/dashboard" }
+  });
+  if(error){ say("msg", error.message || "This sign-in option is not available right now."); }
+}
+
+$("googleBtn").addEventListener("click", () => social("google"));
+$("facebookBtn").addEventListener("click", () => social("facebook"));
+
+
+/* ---------- password eye ---------- */
+
+$("eyeBtn").addEventListener("click", function(){
+  const p = $("password");
+  const show = p.type === "password";
+  p.type = show ? "text" : "password";
+  this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+
+
+/* ---------- referral from link ---------- */
+
+const refFromUrl = new URLSearchParams(location.search).get("ref");
+if(refFromUrl){ $("referral").value = refFromUrl.trim(); }
+
+
+/* ---------- countries ---------- */
+
+async function loadCountries(){
+  const sel = $("country");
+  const hint = $("countryHint");
+
+  const { data, error } = await db.from("countries")
+    .select("name,code,is_active")
+    .eq("is_active", true)
+    .order("name",{ ascending:true });
+
+  if(error){
+    console.error("Country loading error:", error);
+    sel.innerHTML = '<option value="">Unable to load countries</option>';
+    hint.textContent = "Unable to load supported countries. Please try again.";
+    hint.className = "hint bad";
+    return;
   }
 
-  /*
-    LOAD ACTIVE COUNTRIES FROM SUPABASE
-  */
-  async function loadCountries() {
-    countrySelect.innerHTML = '<option value="">Loading countries...</option>';
-
-    const { data, error } = await db
-      .from("countries")
-      .select("name,code,is_active")
-      .eq("is_active", true)
-      .order("name", { ascending: true });
-
-    if (error) {
-      console.error("Country loading error:", error);
-
-      countrySelect.innerHTML =
-        '<option value="">Unable to load countries</option>';
-
-      countryStatus.textContent =
-        "Unable to load supported countries. Please try again.";
-
-      countryStatus.className = "country-status error";
-
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      countrySelect.innerHTML =
-        '<option value="">No countries available</option>';
-
-      countryStatus.textContent =
-        "No supported countries are currently available.";
-
-      countryStatus.className = "country-status error";
-
-      return;
-    }
-
-    countrySelect.innerHTML =
-      '<option value="">Select your country</option>';
-
-    data.forEach(country => {
-      const option = document.createElement("option");
-
-      option.value = country.code;
-      option.textContent = country.name;
-
-      countrySelect.appendChild(option);
-    });
-
-    countryStatus.textContent =
-      data.length + " supported countries available.";
-
-    countryStatus.className = "country-status";
-
-    await detectCountry();
+  if(!data || data.length === 0){
+    sel.innerHTML = '<option value="">No countries available</option>';
+    hint.textContent = "No supported countries are currently available.";
+    hint.className = "hint bad";
+    return;
   }
 
-  /*
-    IP COUNTRY DETECTION
-  */
-  async function detectCountry() {
-    try {
-      countryStatus.textContent = "Detecting your country...";
+  sel.innerHTML = '<option value="">Select your country</option>' +
+    data.map(c => `<option value="${esc(c.code)}">${esc(c.name)}</option>`).join("");
 
-      const response = await fetch("https://ipapi.co/json/", {
-        headers: {
-          "Accept": "application/json"
+  hint.textContent = data.length + " supported countries available.";
+  hint.className = "hint";
+
+  detectCountry();
+}
+
+async function detectCountry(){
+  const sel = $("country");
+  const hint = $("countryHint");
+
+  try{
+    hint.textContent = "Detecting your country...";
+
+    const r = await fetch("https://ipapi.co/json/",{ headers:{ "Accept":"application/json" } });
+    if(!r.ok){ throw new Error("failed"); }
+
+    const loc = await r.json();
+    const code = String(loc.country_code || loc.country || "").toUpperCase();
+    const name = loc.country_name || loc.country || "";
+
+    if(!code){ throw new Error("no code"); }
+
+    const opt = Array.from(sel.options).find(o => o.value.toUpperCase() === code);
+
+    if(opt){
+      sel.value = opt.value;
+      hint.textContent = "Country detected automatically: " + opt.textContent;
+      hint.className = "hint ok";
+    }else{
+      hint.textContent = (name ? name + " was detected, but it" : "Your country") + " is not currently supported.";
+      hint.className = "hint bad";
+    }
+  }catch(e){
+    hint.textContent = "Country detection unavailable. Please select your country.";
+    hint.className = "hint";
+  }
+}
+
+$("country").addEventListener("change", function(){
+  if(this.value){
+    $("countryHint").textContent = "Selected country: " + this.options[this.selectedIndex].textContent;
+    $("countryHint").className = "hint";
+  }
+});
+
+
+/* ---------- modals ---------- */
+
+function openModal(id){ $(id).classList.add("show"); }
+function closeModal(id){ $(id).classList.remove("show"); }
+
+$("termsLink").addEventListener("click", e => { e.preventDefault(); openModal("termsModal"); });
+$("privacyLink").addEventListener("click", e => { e.preventDefault(); openModal("privacyModal"); });
+
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.addEventListener("click", () => closeModal(b.dataset.close));
+});
+
+document.querySelectorAll(".tb-overlay").forEach(o => {
+  o.addEventListener("click", e => { if(e.target === o){ o.classList.remove("show"); } });
+});
+
+
+/* ---------- create account ---------- */
+
+$("signupForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  clear("msg");
+
+  const fullName = $("fullName").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const country = $("country").value;
+  const referral = $("referral").value.trim();
+
+  if($("website").value.trim()){ say("msg","Unable to create account."); return; }
+  if(!fullName){ say("msg","Please enter your full name."); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("msg","Please enter a valid email address."); return; }
+  if(password.length < 6){ say("msg","Your password must contain at least 6 characters."); return; }
+  if(!country){ say("msg","Please select your country."); return; }
+
+  if($("capInput").value.trim() !== captchaAnswer){
+    say("msg","The security code is incorrect.");
+    newCaptcha();
+    return;
+  }
+
+  if(!$("terms").checked){ say("msg","Please accept the Terms and Privacy Policy."); return; }
+
+  const btn = $("createBtn");
+  btn.disabled = true;
+  btn.textContent = "Creating account...";
+
+  try{
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options:{
+        data:{
+          full_name: fullName,
+          country: country,
+          referral_code: referral || null
         }
-      });
-
-      if (!response.ok) {
-        throw new Error("Country detection failed");
-      }
-
-      const location = await response.json();
-
-      const detectedCode = String(
-        location.country_code || location.country || ""
-      ).toUpperCase();
-
-      const detectedName =
-        location.country_name ||
-        location.country ||
-        "";
-
-      if (!detectedCode) {
-        throw new Error("No country code returned");
-      }
-
-      const option = Array.from(countrySelect.options).find(
-        item => item.value.toUpperCase() === detectedCode
-      );
-
-      if (option) {
-        countrySelect.value = detectedCode;
-
-        countryStatus.textContent =
-          "Country detected automatically: " + option.textContent;
-
-        countryStatus.className = "country-status detected";
-      } else {
-        countryStatus.textContent =
-          detectedName
-            ? detectedName + " was detected, but it is not currently supported."
-            : "Your country was detected but is not currently supported.";
-
-        countryStatus.className = "country-status error";
-      }
-
-    } catch (error) {
-      console.warn("Automatic country detection unavailable:", error);
-
-      countryStatus.textContent =
-        "Country detection unavailable. Please select your country manually.";
-
-      countryStatus.className = "country-status";
-    }
-  }
-
-  /*
-    COUNTRY CHANGE
-  */
-  countrySelect.addEventListener("change", function () {
-    if (this.value) {
-      const selected =
-        this.options[this.selectedIndex].textContent;
-
-      countryStatus.textContent =
-        "Selected country: " + selected;
-
-      countryStatus.className = "country-status";
-    }
-  });
-
-  /*
-    MODALS
-  */
-  function openModal(id) {
-    document.getElementById(id).classList.add("show");
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("show");
-  }
-
-  document.getElementById("termsLink").addEventListener("click", function (e) {
-    e.preventDefault();
-    openModal("termsModal");
-  });
-
-  document.getElementById("privacyLink").addEventListener("click", function (e) {
-    e.preventDefault();
-    openModal("privacyModal");
-  });
-
-  document.querySelectorAll("[data-close]").forEach(button => {
-    button.addEventListener("click", function () {
-      closeModal(this.dataset.close);
-    });
-  });
-
-  document.querySelectorAll(".modal").forEach(modal => {
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) {
-        modal.classList.remove("show");
       }
     });
+
+    if(error){ throw error; }
+
+    if(!data.user){ throw new Error("Account creation failed."); }
+
+    /* an existing confirmed email comes back with no identities */
+    if(data.user.identities && data.user.identities.length === 0){
+      throw new Error("An account with this email already exists.");
+    }
+
+    if(data.session){
+      goStep("profile");
+    }else{
+      pendingEmail = email;
+      sessionStorage.setItem("tb-pending-email", email);
+      showVerify();
+    }
+
+  }catch(error){
+    console.error("Signup error:", error);
+
+    let text = error.message || "Unable to create your account.";
+
+    if(text.toLowerCase().includes("already registered")){
+      text = "An account with this email already exists.";
+    }
+
+    say("msg", text);
+    newCaptcha();
+
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "Create Account";
+  }
+});
+
+
+/* ---------- verify email ---------- */
+
+function buildOtp(){
+  const box = $("otp");
+
+  box.innerHTML = Array.from({ length:6 }, (_, i) =>
+    `<input inputmode="numeric" maxlength="1" ${i === 0 ? 'autocomplete="one-time-code"' : 'autocomplete="off"'} aria-label="Digit ${i + 1}">`
+  ).join("");
+
+  const inputs = Array.from(box.querySelectorAll("input"));
+
+  inputs.forEach((inp, i) => {
+
+    inp.addEventListener("input", () => {
+      inp.value = inp.value.replace(/\D/g,"").slice(0,1);
+      if(inp.value && i < 5){ inputs[i + 1].focus(); }
+      if(inputs.every(x => x.value)){ verify(); }
+    });
+
+    inp.addEventListener("keydown", e => {
+      if(e.key === "Backspace" && !inp.value && i > 0){ inputs[i - 1].focus(); }
+    });
+
+    inp.addEventListener("paste", e => {
+      const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+      if(!text){ return; }
+      e.preventDefault();
+      text.split("").forEach((ch, k) => { inputs[k].value = ch; });
+      inputs[Math.min(text.length, 5)].focus();
+      if(text.length === 6){ verify(); }
+    });
   });
+}
 
-  /*
-    SIGNUP
-  */
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
+function showVerify(){
+  $("sentTo").textContent = pendingEmail;
+  buildOtp();
+  clear("vmsg");
+  goStep("verify");
+  $("otp").querySelector("input").focus();
+  startCooldown(60);
+}
 
-    clearMessage();
+function startCooldown(seconds){
+  cooldown = seconds;
+  clearInterval(cooldownTimer);
 
-    const fullName =
-      document.getElementById("fullName").value.trim();
+  const btn = $("resendBtn");
+  btn.disabled = true;
 
-    const email =
-      document.getElementById("email").value.trim();
+  cooldownTimer = setInterval(() => {
+    cooldown -= 1;
 
-    const password =
-      document.getElementById("password").value;
-
-    const country =
-      countrySelect.value;
-
-    const referralCode =
-      referralInput.value.trim();
-
-    const captchaInput =
-      document.getElementById("captchaInput").value.trim();
-
-    const terms =
-      document.getElementById("terms").checked;
-
-    const honeypot =
-      document.getElementById("website").value.trim();
-
-    if (honeypot) {
-      showMessage("Unable to create account.");
-      return;
+    if(cooldown <= 0){
+      clearInterval(cooldownTimer);
+      btn.disabled = false;
+      btn.textContent = "Resend code";
+    }else{
+      btn.textContent = "Resend code in " + cooldown + "s";
     }
+  }, 1000);
 
-    if (!fullName) {
-      showMessage("Please enter your full name.");
-      return;
-    }
+  btn.textContent = "Resend code in " + seconds + "s";
+}
 
-    if (!email) {
-      showMessage("Please enter your email address.");
-      return;
-    }
+async function verify(){
+  const code = Array.from($("otp").querySelectorAll("input")).map(i => i.value).join("");
 
-    if (password.length < 6) {
-      showMessage("Your password must contain at least 6 characters.");
-      return;
-    }
+  if(code.length !== 6){
+    say("vmsg","Enter the 6-digit code from your email.");
+    return;
+  }
 
-    if (!country) {
-      showMessage("Please select your country.");
-      return;
-    }
+  const btn = $("verifyBtn");
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
+  clear("vmsg");
 
-    if (captchaInput !== captchaAnswer) {
-      showMessage("The security code is incorrect.");
-      generateCaptcha();
-      return;
-    }
+  let result = await db.auth.verifyOtp({ email:pendingEmail, token:code, type:"signup" });
 
-    if (!terms) {
-      showMessage("Please accept the Terms of Service and Privacy Policy.");
-      return;
-    }
+  if(result.error){
+    const second = await db.auth.verifyOtp({ email:pendingEmail, token:code, type:"email" });
+    if(!second.error){ result = second; }
+  }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Creating account...";
+  btn.disabled = false;
+  btn.textContent = "Verify & Continue";
 
-    try {
+  if(result.error){
+    console.error("Verify error:", result.error);
+    say("vmsg","That code is incorrect or has expired. Check the code or request a new one.");
+    $("otp").querySelectorAll("input").forEach(i => { i.value = ""; });
+    $("otp").querySelector("input").focus();
+    return;
+  }
 
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
+  sessionStorage.removeItem("tb-pending-email");
+  goStep("profile");
+}
 
-        options: {
-          data: {
-            full_name: fullName,
-            country: country,
-            referral_code: referralCode || null
-          }
-        }
-      });
+$("verifyBtn").addEventListener("click", verify);
 
-      if (error) {
-        throw error;
-      }
+$("resendBtn").addEventListener("click", async function(){
+  if(cooldown > 0 || !pendingEmail){ return; }
 
-      /*
-        Supabase may return a user with no session when email
-        confirmation is enabled.
-      */
+  const { error } = await db.auth.resend({ type:"signup", email:pendingEmail });
 
-      if (data.user) {
+  if(error){
+    console.error("Resend error:", error);
+    say("vmsg", error.message || "Could not send a new code. Please try again.");
+    return;
+  }
 
-        showMessage(
-          data.session
-            ? "Account created successfully. Redirecting..."
-            : "Account created successfully. Check your email if confirmation is required.",
-          "success"
-        );
+  say("vmsg","A new code was sent to your email.","success");
+  startCooldown(60);
+});
 
-        setTimeout(() => {
-          window.location.href =
-            data.session
-              ? "dashboard.html"
-              : "login.html";
-        }, 1500);
+$("backBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("tb-pending-email");
+  goStep("signup");
+});
 
-      } else {
-        throw new Error("Account creation failed.");
-      }
 
-    } catch (error) {
+/* ---------- complete profile ---------- */
 
-      console.error("Signup error:", error);
+function buildTags(){
+  $("tags").innerHTML = INTERESTS.map(t =>
+    `<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`
+  ).join("");
+}
 
-      let text = error.message || "Unable to create your account.";
+$("tags").addEventListener("click", e => {
+  const t = e.target.closest(".tag");
+  if(!t){ return; }
 
-      if (text.toLowerCase().includes("already registered")) {
-        text = "An account with this email already exists.";
-      }
+  const name = t.dataset.tag;
 
-      showMessage(text);
+  if(chosen.includes(name)){
+    chosen = chosen.filter(x => x !== name);
+  }else{
+    chosen.push(name);
+  }
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Create account";
+  t.classList.toggle("on");
+});
 
-      generateCaptcha();
-    }
-  });
+async function saveProfile(){
+  clear("pmsg");
 
-  /*
-    INITIALIZE
-  */
-  loadCountries();
+  const age = Number($("age").value);
+  const gender = $("gender").value;
+
+  if(!Number.isInteger(age) || age < 18 || age > 100){
+    say("pmsg","Enter your age as a whole number from 18 to 100.");
+    return;
+  }
+
+  if(!gender){
+    say("pmsg","Please select your gender.");
+    return;
+  }
+
+  const btn = $("profileBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  const { data:{ user } } = await db.auth.getUser();
+
+  if(!user){
+    location.href = "login";
+    return;
+  }
+
+  const values = { age:age, gender:gender, interests:chosen.join(", ") };
+
+  /* saved to your profile; if those columns do not exist yet,
+     they are kept on the account instead */
+  const { error } = await db.from("profiles").update(values).eq("id", user.id);
+
+  if(error){
+    console.warn("Profile columns not ready, saving to account:", error.message);
+    await db.auth.updateUser({ data: values });
+  }
+
+  location.href = "dashboard";
+}
+
+$("profileBtn").addEventListener("click", saveProfile);
+$("skipBtn").addEventListener("click", () => { location.href = "dashboard"; });
+
+$("capBtn").addEventListener("click", newCaptcha);
+
+
+/* ---------- start ---------- */
+
+newCaptcha();
+buildTags();
+loadCountries();
+
+const resume = sessionStorage.getItem("tb-pending-email");
+
+if(resume){
+  pendingEmail = resume;
+  showVerify();
+}
 </script>
-
 </body>
 </html>
