@@ -3,2082 +3,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>TallyBuck — Profile</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#f6f7f6">
+<title>TallyBuck Profile</title>
+<link rel="stylesheet" href="tb.css">
 <style>
-:root{
-  --bg:#f5faf7;
-  --card:#ffffff;
-  --text:#15231d;
-  --muted:#718078;
-  --border:#e3ebe7;
-  --green:#079447;
-  --darkgreen:#063f2d;
-  --lightgreen:#e9f8ef;
-  --danger:#d64545;
-  --shadow:0 4px 18px rgba(6,63,45,.07);
-}
-
-html.dark{
-  --bg:#06130d;
-  --card:#0b2117;
-  --text:#effaf4;
-  --muted:#91aa9e;
-  --border:#1b3a2c;
-  --green:#59e696;
-  --darkgreen:#052d20;
-  --lightgreen:#123a29;
-  --danger:#ff7272;
-  --shadow:0 5px 20px rgba(0,0,0,.28);
-}
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  min-height:100%;
-}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  padding-bottom:86px;
-}
-
-body.menu-open{
-  overflow:hidden;
-}
-
-button,
-input,
-select{
-  font:inherit;
-}
-
-button,
-a{
-  -webkit-tap-highlight-color:transparent;
-}
-
-button{
-  cursor:pointer;
-}
-
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-/* =========================
-   APP
-========================= */
-
-.app{
-  width:100%;
-  max-width:760px;
-  min-height:100vh;
-  margin:0 auto;
-  background:var(--bg);
-  position:relative;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.header{
-  height:68px;
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  font-size:19px;
-}
-
-.logo{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--green);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
-  font-weight:900;
-}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.icon-btn{
-  width:42px;
-  height:42px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  position:relative;
-}
-
-.icon-btn:hover{
-  background:var(--lightgreen);
-}
-
-.icon{
-  width:20px;
-  height:20px;
-  display:block;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.notification-count{
-  position:absolute;
-  top:-4px;
-  right:-4px;
-  min-width:18px;
-  height:18px;
-  padding:0 5px;
-  border-radius:20px;
-  background:var(--danger);
-  color:#fff;
-  font-size:10px;
-  font-weight:800;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  border:2px solid var(--card);
-}
-
-/* =========================
-   MENU OVERLAY
-========================= */
-
-.menu-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.38);
-  opacity:0;
-  visibility:hidden;
-  transition:.22s ease;
-  z-index:190;
-}
-
-.menu-overlay.show{
-  opacity:1;
-  visibility:visible;
-}
-
-/* =========================
-   RIGHT SIDE MENU
-========================= */
-
-.side-menu{
-  position:fixed;
-  top:0;
-  right:0;
-  width:min(310px,86vw);
-  height:100vh;
-  background:var(--card);
-  border-left:1px solid var(--border);
-  padding:20px 14px;
-  z-index:200;
-  overflow-y:auto;
-  transform:translateX(105%);
-  transition:transform .24s ease;
-  box-shadow:-10px 0 30px rgba(0,0,0,.12);
-}
-
-.side-menu.open{
-  transform:translateX(0);
-}
-
-.menu-head{
-  height:48px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 4px 0 10px;
-  margin-bottom:8px;
-}
-
-.menu-title{
-  font-size:11px;
-  font-weight:800;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-
-.close-menu{
-  width:38px;
-  height:38px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  border-radius:11px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.close-menu svg{
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.menu-link{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px 14px;
-  border-radius:12px;
-  margin-bottom:4px;
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:700;
-  text-align:left;
-}
-
-.menu-link:hover,
-.menu-link.active{
-  background:var(--lightgreen);
-  color:var(--green);
-}
-
-.menu-icon{
-  width:21px;
-  height:21px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 0 21px;
-}
-
-.menu-icon svg{
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.menu-divider{
-  height:1px;
-  background:var(--border);
-  margin:12px 10px;
-}
-
-/* =========================
-   MAIN
-========================= */
-
-.main{
-  padding:24px 18px 30px;
-}
-
-.page-title{
-  font-size:25px;
-  font-weight:850;
-  margin-bottom:6px;
-}
-
-.page-subtitle{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin-bottom:20px;
-}
-
-/* =========================
-   PROFILE HEADER
-========================= */
-
-.profile-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:19px;
-  box-shadow:var(--shadow);
-  margin-bottom:14px;
-}
-
-.profile-top{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.avatar{
-  width:58px;
-  height:58px;
-  border-radius:16px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  font-weight:800;
-  flex:none;
-}
-
-.profile-name{
-  font-size:18px;
-  font-weight:800;
-  margin-bottom:4px;
-}
-
-.profile-email{
-  color:var(--muted);
-  font-size:12px;
-  word-break:break-word;
-}
-
-/* =========================
-   CARDS
-========================= */
-
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
-  box-shadow:var(--shadow);
-  margin-bottom:14px;
-}
-
-.card-title{
-  font-size:15px;
-  font-weight:800;
-  margin-bottom:16px;
-}
-
-.form-group{
-  margin-bottom:14px;
-}
-
-.form-group:last-child{
-  margin-bottom:0;
-}
-
-label{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-input,
-select{
-  width:100%;
-  height:45px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:var(--bg);
-  color:var(--text);
-  padding:0 12px;
-  outline:none;
-}
-
-input:focus,
-select:focus{
-  border-color:var(--green);
-}
-
-input:disabled{
-  opacity:.65;
-  cursor:not-allowed;
-}
-
-.save-btn{
-  width:100%;
-  height:45px;
-  border:0;
-  border-radius:11px;
-  background:var(--green);
-  color:#fff;
-  font-weight:800;
-  margin-top:4px;
-}
-
-.save-btn:hover{
-  opacity:.92;
-}
-
-.save-btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-/* =========================
-   PASSWORD
-========================= */
-
-.password-note{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-  margin-bottom:14px;
-}
-
-/* =========================
-   MESSAGES
-========================= */
-
-.message{
-  display:none;
-  padding:11px 12px;
-  border-radius:10px;
-  font-size:12px;
-  line-height:1.4;
-  margin-bottom:14px;
-}
-
-.message.show{
-  display:block;
-}
-
-.message.success{
-  background:var(--lightgreen);
-  color:var(--green);
-}
-
-.message.error{
-  background:#fdeaea;
-  color:var(--danger);
-}
-
-html.dark .message.error{
-  background:#3a1717;
-}
-
-/* =========================
-   LOGOUT
-========================= */
-
-.logout-btn{
-  width:100%;
-  height:45px;
-  border:1px solid var(--danger);
-  border-radius:11px;
-  background:transparent;
-  color:var(--danger);
-  font-weight:800;
-}
-
-.logout-btn:hover{
-  background:#fdeaea;
-}
-
-html.dark .logout-btn:hover{
-  background:#3a1717;
-}
-
-/* =========================
-   BOTTOM NAV
-========================= */
-
-.bottom-nav{
-  display:flex;
-  position:fixed;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(760px,100%);
-  height:73px;
-  background:var(--card);
-  border-top:1px solid var(--border);
-  z-index:100;
-  padding:6px 5px;
-}
-
-.bottom-link{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  border-radius:10px;
-}
-
-.bottom-link.active{
-  color:var(--green);
-  background:var(--lightgreen);
-}
-
-.bottom-icon{
-  width:20px;
-  height:20px;
-}
-
-.bottom-icon svg{
-  width:19px;
-  height:19px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.9;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-/* =========================
-   TOAST
-========================= */
-
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:88px;
-  transform:translateX(-50%) translateY(20px);
-  background:var(--darkgreen);
-  color:#fff;
-  padding:12px 17px;
-  border-radius:12px;
-  font-size:13px;
-  font-weight:700;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-  z-index:300;
-  max-width:calc(100vw - 30px);
-  text-align:center;
-}
-
-.toast.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-
-/* =========================
-   DESKTOP
-========================= */
-
-@media(min-width:761px){
-
-  body{
-    padding-bottom:0;
-  }
-
-  .bottom-nav{
-    display:none;
-  }
-
-  .main{
-    padding-bottom:40px;
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:760px){
-
-  .header{
-    padding:0 14px;
-  }
-
-  .main{
-    padding:20px 15px 20px;
-  }
-
-  .page-title{
-    font-size:22px;
-  }
-
-  .page-subtitle{
-    font-size:12.5px;
-  }
-}
+.pcard{padding:18px}
+.ptop{display:flex;align-items:center;gap:16px}
+.avatar{width:92px;height:92px;flex:none;border-radius:50%;background:var(--mint-2);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.avatar svg{width:60px;height:60px}
+.pinfo{min-width:0;flex:1}
+.pname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pname b{font-size:24px;font-weight:800;color:var(--ink);line-height:1.15;word-break:break-word}
+.mini{border:1.5px solid var(--green);background:none;color:var(--green-2);border-radius:99px;font-size:12px;font-weight:700;padding:3px 10px}
+.pemail{font-size:15px;color:var(--muted);margin-top:3px;word-break:break-all}
+.pmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.lvl{background:var(--green-2);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:4px 11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--mint-2);border-radius:16px;padding:14px 4px;margin-top:16px}
+.stat{text-align:center;padding:0 4px}
+.stat+.stat{border-left:1px solid rgba(11,74,42,.2)}
+.stat svg{width:34px;height:34px;color:var(--green-2)}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--ink);margin-top:2px}
+.stat span{display:block;font-size:13px;color:var(--text)}
+
+.list{padding:4px 14px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>svg{width:30px;height:30px;flex:none;color:var(--green-2)}
+.row .lab{flex:1;font-size:18px;font-weight:600;color:var(--ink);min-width:0}
+.row .val{font-size:15px;color:var(--muted);max-width:120px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edit{flex:none;border:1.5px solid var(--green-2);background:none;color:var(--green-2);border-radius:99px;font-size:15px;font-weight:700;padding:7px 18px}
+.chev{flex:none;color:#7d8a83;font-size:22px;line-height:1}
+button.row,a.row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:inherit;font-family:inherit}
+.row.danger .lab,.row.danger>svg{color:#c62828}
+
+.fgrp{margin-bottom:14px}
+.fgrp label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.fgrp input,.fgrp select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:0 13px;font-size:16px;font-family:inherit;outline:none}
+.fgrp input:focus,.fgrp select:focus{border-color:var(--green)}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid var(--green);background:#fff;color:var(--ink);border-radius:99px;padding:9px 15px;font-size:15px;font-weight:700}
+.tag.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tb-sheet{max-height:88vh;overflow-y:auto}
+
+@media(max-width:400px){.avatar{width:76px;height:76px}.avatar svg{width:48px;height:48px}.pname b{font-size:20px}.row .lab{font-size:16px}.stat b{font-size:22px}}
 </style>
 </head>
-
 <body>
 
-<div class="app">
+<div class="tb-app">
+<main>
 
-  <!-- HEADER -->
-
-  <header class="header">
-
-    <a href="dashboard.html" class="brand">
-
-      <div class="logo">T</div>
-
-      <span>TallyBuck</span>
-
-    </a>
-
-
-    <div class="header-actions">
-
-      <button
-        class="icon-btn"
-        id="notificationBtn"
-        title="Notifications"
-        aria-label="Notifications"
-      >
-
-        <svg class="icon" viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-          <path d="M10 21h4"></path>
-        </svg>
-
-        <span
-          class="notification-count"
-          id="headerNotificationCount"
-        ></span>
-
-      </button>
-
-
-      <button
-        class="icon-btn"
-        id="menuBtn"
-        title="Menu"
-        aria-label="Open menu"
-      >
-
-        <svg class="icon" viewBox="0 0 24 24">
-          <path d="M4 6h16"></path>
-          <path d="M4 12h16"></path>
-          <path d="M4 18h16"></path>
-        </svg>
-
-      </button>
-
+<section class="pcard tb-card">
+  <div class="ptop">
+    <div class="avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="9.5" r="3.2"></circle><path d="M5.8 18.4a7.5 7.5 0 0 1 12.4 0"></path></svg>
     </div>
-
-  </header>
-
-
-  <!-- MENU OVERLAY -->
-
-  <div
-    class="menu-overlay"
-    id="menuOverlay"
-  ></div>
-
-
-  <!-- RIGHT SIDE MENU -->
-
-  <aside
-    class="side-menu"
-    id="sideMenu"
-  >
-
-    <div class="menu-head">
-
-      <div class="menu-title">
-        Menu
-      </div>
-
-      <button
-        class="close-menu"
-        id="closeMenuBtn"
-        aria-label="Close menu"
-      >
-
-        <svg viewBox="0 0 24 24">
-          <path d="M6 6l12 12"></path>
-          <path d="M18 6 6 18"></path>
-        </svg>
-
-      </button>
-
+    <div class="pinfo">
+      <div class="pname"><b id="pname">Loading...</b><button class="mini" id="editName">Edit</button></div>
+      <div class="pemail" id="pemail"></div>
+      <div class="pmeta"><span id="since"></span><span>&bull;</span><span class="lvl" id="lvl">Level Beginner</span></div>
     </div>
-
-
-    <a
-      href="dashboard.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 10.5 12 3l9 7.5"></path>
-          <path d="M5 9.5V21h14V9.5"></path>
-          <path d="M9 21v-7h6v7"></path>
-        </svg>
-      </span>
-
-      Dashboard
-
-    </a>
-
-
-    <a
-      href="tasks.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M9 11l3 3L20 6"></path>
-          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
-        </svg>
-      </span>
-
-      Earn Tasks
-
-    </a>
-
-
-    <a
-      href="referrals.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="8" r="3"></circle>
-          <path d="M3 21a6 6 0 0 1 12 0"></path>
-          <circle cx="17" cy="9" r="2.5"></circle>
-          <path d="M16 15a5 5 0 0 1 5 5"></path>
-        </svg>
-      </span>
-
-      Referrals
-
-    </a>
-
-
-    <a
-      href="withdraw.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-          <path d="M3 10h18"></path>
-          <path d="M7 15h4"></path>
-        </svg>
-      </span>
-
-      Withdraw
-
-    </a>
-
-
-    <a
-      href="history.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-          <path d="M3 4v6h6"></path>
-          <path d="M12 7v5l3 2"></path>
-        </svg>
-      </span>
-
-      History
-
-    </a>
-
-
-    <a
-      href="notifications.html"
-      class="menu-link"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-          <path d="M10 21h4"></path>
-        </svg>
-      </span>
-
-      Notifications
-
-    </a>
-
-
-    <a
-      href="profile.html"
-      class="menu-link active"
-    >
-
-      <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-      </span>
-
-      Profile
-
-    </a>
-
-
-    <div class="menu-divider"></div>
-
-
-    <button
-      class="menu-link"
-      id="themeMenuBtn"
-      type="button"
-    >
-
-      <span class="menu-icon">
-
-        <svg viewBox="0 0 24 24">
-
-          <circle cx="12" cy="12" r="4"></circle>
-
-          <path d="M12 2v2"></path>
-          <path d="M12 20v2"></path>
-          <path d="M4.93 4.93l1.42 1.42"></path>
-          <path d="M17.65 17.65l1.42 1.42"></path>
-          <path d="M2 12h2"></path>
-          <path d="M20 12h2"></path>
-          <path d="M4.93 19.07l1.42-1.42"></path>
-          <path d="M17.65 6.35l1.42-1.42"></path>
-
-        </svg>
-
-      </span>
-
-      <span id="themeLabel">
-        Toggle Theme
-      </span>
-
-    </button>
-
-
-    <a
-      href="#"
-      class="menu-link"
-      id="logoutBtn"
-    >
-
-      <span class="menu-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M10 17l5-5-5-5"></path>
-          <path d="M15 12H3"></path>
-          <path d="M21 19V5a2 2 0 0 0-2-2h-6"></path>
-        </svg>
-
-      </span>
-
-      Sign Out
-
-    </a>
-
-  </aside>
-
-
-  <!-- MAIN -->
-
-  <main class="main">
-
-    <h1 class="page-title">
-      Profile
-    </h1>
-
-    <p class="page-subtitle">
-      Manage your TallyBuck account information.
-    </p>
-
-
-    <!-- PROFILE HEADER -->
-
-    <section class="profile-card">
-
-      <div class="profile-top">
-
-        <div
-          class="avatar"
-          id="avatar"
-        >
-          T
-        </div>
-
-
-        <div>
-
-          <div
-            class="profile-name"
-            id="profileName"
-          >
-            Loading...
-          </div>
-
-
-          <div
-            class="profile-email"
-            id="profileEmail"
-          >
-            Loading...
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PERSONAL INFORMATION -->
-
-    <section class="card">
-
-      <div class="card-title">
-        Personal information
-      </div>
-
-
-      <div
-        id="profileMessage"
-        class="message"
-      ></div>
-
-
-      <div class="form-group">
-
-        <label for="fullName">
-          Full name
-        </label>
-
-        <input
-          id="fullName"
-          type="text"
-          placeholder="Enter your full name"
-        >
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="email">
-          Email address
-        </label>
-
-        <input
-          id="email"
-          type="email"
-          disabled
-        >
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="country">
-          Country
-        </label>
-
-        <select id="country">
-
-          <option value="">
-            Select country
-          </option>
-
-          <option>Nigeria</option>
-          <option>Ghana</option>
-          <option>Kenya</option>
-          <option>South Africa</option>
-          <option>United States</option>
-          <option>United Kingdom</option>
-          <option>Canada</option>
-          <option>Australia</option>
-          <option>India</option>
-          <option>Germany</option>
-          <option>France</option>
-          <option>Other</option>
-
-        </select>
-
-      </div>
-
-
-      <button
-        class="save-btn"
-        id="saveProfile"
-      >
-        Save changes
-      </button>
-
-    </section>
-
-
-    <!-- PASSWORD -->
-
-    <section class="card">
-
-      <div class="card-title">
-        Change password
-      </div>
-
-
-      <div
-        id="passwordMessage"
-        class="message"
-      ></div>
-
-
-      <div class="password-note">
-        Enter a new password of at least 6 characters.
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="newPassword">
-          New password
-        </label>
-
-        <input
-          id="newPassword"
-          type="password"
-          placeholder="Enter new password"
-          autocomplete="new-password"
-        >
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="confirmPassword">
-          Confirm new password
-        </label>
-
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm new password"
-          autocomplete="new-password"
-        >
-
-      </div>
-
-
-      <button
-        class="save-btn"
-        id="changePassword"
-      >
-        Update password
-      </button>
-
-    </section>
-
-
-    <!-- LOGOUT -->
-
-    <section class="card">
-
-      <button
-        class="logout-btn"
-        id="logoutMain"
-      >
-        Log out
-      </button>
-
-    </section>
-
-  </main>
-
-
-  <!-- BOTTOM NAV -->
-
-  <nav class="bottom-nav">
-
-    <a
-      href="dashboard.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M3 10.5 12 3l9 7.5"></path>
-          <path d="M5 9.5V21h14V9.5"></path>
-        </svg>
-
-      </span>
-
-      <span>Home</span>
-
-    </a>
-
-
-    <a
-      href="tasks.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M9 11l3 3L20 6"></path>
-          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>
-        </svg>
-
-      </span>
-
-      <span>Earn</span>
-
-    </a>
-
-
-    <a
-      href="referrals.html"
-      class="bottom-link"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="8" r="3"></circle>
-          <path d="M3 21a6 6 0 0 1 12 0"></path>
-          <circle cx="17" cy="9" r="2.5"></circle>
-          <path d="M16 15a5 5 0 0 1 5 5"></path>
-        </svg>
-
-      </span>
-
-      <span>Referrals</span>
-
-    </a>
-
-
-    <a
-      href="profile.html"
-      class="bottom-link active"
-    >
-
-      <span class="bottom-icon">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-
-      </span>
-
-      <span>Profile</span>
-
-    </a>
-
-  </nav>
-
-
-  <div
-    class="toast"
-    id="toast"
-  ></div>
-
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="m8 12 3 3 5-6"></path></svg>
+      <b id="sDone">0</b><span>Surveys Completed</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M16.5 7.5C16 6 14.3 5 12 5S8 6.2 8 8c0 4.5 8.5 2.5 8.5 7 0 1.800-1.800 3-4.500 3s-4.200-1-4.700-2.500"></path></svg>
+      <b id="sEarn">$0.00</b><span>Total Earned</span>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path></svg>
+      <b id="sRef">0</b><span>Referrals</span>
+    </div>
+  </div>
+</section>
+
+<h2 class="tb-h2">Profile Details</h2>
+<div class="tb-card list" id="details"></div>
+
+<h2 class="tb-h2">Settings</h2>
+<div class="tb-card list" id="settings"></div>
+
+</main>
 </div>
 
+<!-- EDIT SHEET -->
+<div class="tb-overlay" id="editOv">
+  <div class="tb-sheet">
+    <h3 id="editTitle">Edit</h3>
+    <div id="editBody"></div>
+    <button class="tb-btn" id="editSave">Save</button>
+    <button class="tb-btn light" id="editCancel">Cancel</button>
+  </div>
+</div>
 
+<!-- PRIVACY + PASSWORD SHEET -->
+<div class="tb-overlay" id="pwOv">
+  <div class="tb-sheet">
+    <h3>Privacy &amp; Security</h3>
+    <p>Change your password. Use at least 6 characters.</p>
+    <div class="fgrp"><label for="newPw">New password</label><input id="newPw" type="password" autocomplete="new-password" placeholder="Enter new password"></div>
+    <div class="fgrp"><label for="confPw">Confirm new password</label><input id="confPw" type="password" autocomplete="new-password" placeholder="Confirm new password"></div>
+    <button class="tb-btn" id="pwSave">Update password</button>
+    <button class="tb-btn light" id="pwCancel">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="tb.js"></script>
 <script>
+const { db, $, esc, toBucks, fmt, usd } = TB;
 
-/* =========================
-   SUPABASE
-========================= */
+const XP_PER_LEVEL = 500;
+const LEVEL_NAMES = ["Beginner","Explorer","Earner","Pro","Elite"];
 
-const SUPABASE_URL =
-  "https://cetsxdkoauucxwsbdktl.supabase.co";
+const COUNTRIES = ["Nigeria","Ghana","Kenya","South Africa","United States","United Kingdom","Canada","Australia","India","Germany","France","Philippines","Pakistan","Brazil","Mexico","Indonesia","Other"];
+const GENDERS = ["Male","Female","Other","Prefer not to say"];
+const INTERESTS = ["Technology","Gaming","Shopping","Food","Travel","Music","Sports","Finance","Health"];
 
-const SUPABASE_KEY =
-  "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
+const IC = {
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"></path><circle cx="12" cy="9.500" r="2.500"></circle></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"></path></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>',
+  dollar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"></path><path d="M16.500 7.500C16 6 14.300 5 12 5S8 6.200 8 8c0 4.500 8.500 2.500 8.500 7 0 1.800-1.800 3-4.500 3s-4.200-1-4.700-2.500"></path></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5.200 3.400 8.800 8 10 4.600-1.200 8-4.800 8-10V6l-8-3z"></path></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.100 9a3 3 0 0 1 5.800 1c0 2-3 2.500-3 4.200"></path><circle cx="12" cy="17.600" r=".6" fill="currentColor"></circle></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M21 19V5a2 2 0 0 0-2-2h-6"></path></svg>'
+};
 
-const db =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const FIELDS = [
+  { key:"country",   label:"Country",   icon:IC.pin },
+  { key:"age",       label:"Age",       icon:IC.cal },
+  { key:"gender",    label:"Gender",    icon:IC.person },
+  { key:"interests", label:"Interests", icon:IC.heart }
+];
+
+let user = null;
+let profile = {};
+let editing = "";
+let chosenInterests = [];
 
 
-const $ =
-  id => document.getElementById(id);
+/* ---------- read values ---------- */
 
+function val(key){
+  const meta = user?.user_metadata || {};
+  let v = profile && profile[key] != null && profile[key] !== ""
+    ? profile[key]
+    : meta[key];
 
-let currentUser = null;
-
-
-/* =========================
-   TOAST
-========================= */
-
-function showToast(message){
-
-  const toast =
-    $("toast");
-
-  toast.textContent =
-    message;
-
-  toast.classList.add(
-    "show"
-  );
-
-  setTimeout(
-    ()=>{
-      toast.classList.remove(
-        "show"
-      );
-    },
-    2500
-  );
+  if(Array.isArray(v)){ v = v.join(", "); }
+  return v === undefined || v === null ? "" : String(v);
 }
 
 
-/* =========================
-   THEME
-========================= */
+/* ---------- render ---------- */
 
-function applyTheme(){
+function renderDetails(){
+  $("details").innerHTML = FIELDS.map(f => {
+    const v = val(f.key);
+    return `
+      <div class="row">
+        ${f.icon}
+        <span class="lab">${f.label}</span>
+        <span class="val">${v ? esc(v) : "Not set"}</span>
+        <button class="edit" data-field="${f.key}">Edit</button>
+      </div>`;
+  }).join("");
+}
 
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    ) || "system";
+function renderSettings(){
+  $("settings").innerHTML = `
+    <a class="row" href="notifications">${IC.bell}<span class="lab">Notifications</span><span class="chev">&rsaquo;</span></a>
+    <button class="row" data-act="language">${IC.globe}<span class="lab">Language</span><span class="val">English</span><span class="chev">&rsaquo;</span></button>
+    <button class="row" data-act="currency">${IC.dollar}<span class="lab">Currency</span><span class="val">USD</span><span class="chev">&rsaquo;</span></button>
+    <button class="row" data-act="privacy">${IC.shield}<span class="lab">Privacy</span><span class="chev">&rsaquo;</span></button>
+    <button class="row" data-act="help">${IC.help}<span class="lab">Help Center</span><span class="chev">&rsaquo;</span></button>
+    <button class="row danger" data-act="logout">${IC.out}<span class="lab" style="text-align:right">Log Out</span><span class="chev">&rsaquo;</span></button>`;
+}
+
+function renderHeader(){
+  const name = val("full_name") || "TallyBuck User";
+  $("pname").textContent = name;
+  $("pemail").textContent = user.email || "";
+  $("since").textContent = "Member since " +
+    new Date(user.created_at).toLocaleDateString(undefined,{ month:"short", year:"numeric" });
+}
 
 
-  if(saved === "dark"){
+/* ---------- load ---------- */
 
-    document.documentElement
-      .classList.add("dark");
+async function loadAll(){
+  const { data:p, error } = await db.from("profiles")
+    .select("*").eq("id", user.id).maybeSingle();
 
-  }else if(saved === "light"){
+  if(error){ console.error("Profile error:", error); }
+  profile = p || {};
 
-    document.documentElement
-      .classList.remove("dark");
+  renderHeader();
+  renderDetails();
 
+  const { data:wallet } = await db.from("wallets")
+    .select("total_earned").eq("user_id", user.id).maybeSingle();
+
+  const earned = Number(wallet?.total_earned || 0);
+  $("sEarn").textContent = usd(earned);
+
+  const level = Math.floor(toBucks(earned) / XP_PER_LEVEL) + 1;
+  $("lvl").textContent = "Level " + LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)];
+
+  const { count:done } = await db.from("task_submissions")
+    .select("id",{ count:"exact", head:true })
+    .eq("user_id", user.id).eq("status","approved");
+  $("sDone").textContent = String(done || 0);
+
+  const { count:refs } = await db.from("referrals")
+    .select("id",{ count:"exact", head:true })
+    .eq("referrer_id", user.id);
+  $("sRef").textContent = String(refs || 0);
+}
+
+
+/* ---------- saving ----------
+   full_name and country live in the profiles table.
+   age, gender and interests go to profiles when those
+   columns exist, otherwise they are kept on the account. */
+
+async function saveField(key, value){
+
+  if(key === "full_name" || key === "country"){
+    const { error } = await db.from("profiles")
+      .update({ [key]: value }).eq("id", user.id);
+    if(error){ throw error; }
+    profile[key] = value;
+    return;
+  }
+
+  const { error } = await db.from("profiles")
+    .update({ [key]: value }).eq("id", user.id);
+
+  if(!error){
+    profile[key] = value;
+    return;
+  }
+
+  const res = await db.auth.updateUser({ data:{ [key]: value } });
+  if(res.error){ throw res.error; }
+
+  user = res.data.user || user;
+}
+
+
+/* ---------- edit sheet ---------- */
+
+function openEdit(key){
+  editing = key;
+  const field = FIELDS.find(f => f.key === key);
+  const current = val(key);
+  let html = "";
+
+  if(key === "country"){
+    html = `<div class="fgrp"><label for="editInput">Country</label>
+      <select id="editInput"><option value="">Select country</option>
+      ${COUNTRIES.map(c => `<option ${c === current ? "selected" : ""}>${esc(c)}</option>`).join("")}
+      </select></div>`;
+  }else if(key === "age"){
+    html = `<div class="fgrp"><label for="editInput">Age</label>
+      <input id="editInput" type="number" inputmode="numeric" min="18" max="100" value="${esc(current)}" placeholder="Enter your age">
+      <div class="hint">You must be 18 or older.</div></div>`;
+  }else if(key === "gender"){
+    html = `<div class="fgrp"><label for="editInput">Gender</label>
+      <select id="editInput"><option value="">Select gender</option>
+      ${GENDERS.map(g => `<option ${g === current ? "selected" : ""}>${esc(g)}</option>`).join("")}
+      </select></div>`;
+  }else if(key === "interests"){
+    chosenInterests = current ? current.split(",").map(s => s.trim()).filter(Boolean) : [];
+    html = `<div class="fgrp"><label>Pick what you like</label><div class="tags" id="tags">
+      ${INTERESTS.map(t => `<button type="button" class="tag ${chosenInterests.includes(t) ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div></div>`;
+  }else if(key === "full_name"){
+    html = `<div class="fgrp"><label for="editInput">Full name</label>
+      <input id="editInput" type="text" value="${esc(current)}" placeholder="Enter your full name"></div>`;
+  }
+
+  $("editTitle").textContent = key === "full_name" ? "Edit name" : "Edit " + field.label.toLowerCase();
+  $("editBody").innerHTML = html;
+  $("editOv").classList.add("show");
+}
+
+function closeEdit(){
+  $("editOv").classList.remove("show");
+}
+
+async function submitEdit(){
+  let value;
+
+  if(editing === "interests"){
+    value = chosenInterests.join(", ");
   }else{
-
-    const dark =
-      window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-
-    document.documentElement
-      .classList.toggle(
-        "dark",
-        dark
-      );
+    value = $("editInput").value.trim();
   }
 
-
-  updateThemeLabel();
-}
-
-
-function updateThemeLabel(){
-
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    ) || "system";
-
-
-  const label =
-    $("themeLabel");
-
-
-  if(!label){
+  if(editing === "full_name" && !value){
+    TB.toast("Name needed","Please enter your full name.");
     return;
   }
 
-
-  label.textContent =
-    saved === "dark"
-      ? "Theme: Dark"
-      : saved === "light"
-      ? "Theme: Light"
-      : "Theme: System";
-}
-
-
-applyTheme();
-
-
-$("themeMenuBtn").addEventListener(
-  "click",
-  ()=>{
-
-    const current =
-      localStorage.getItem(
-        "tallybuck-theme"
-      ) || "system";
-
-
-    const next =
-      current === "system"
-        ? "light"
-        : current === "light"
-        ? "dark"
-        : "system";
-
-
-    localStorage.setItem(
-      "tallybuck-theme",
-      next
-    );
-
-
-    applyTheme();
-
-
-    showToast(
-      next === "system"
-        ? "Theme: System"
-        : next === "light"
-        ? "Theme: Light"
-        : "Theme: Dark"
-    );
+  if(editing === "country" && !value){
+    TB.toast("Country needed","Please select your country.");
+    return;
   }
-);
 
-
-/* =========================
-   SYSTEM THEME
-========================= */
-
-const mediaQuery =
-  window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  );
-
-
-if(mediaQuery.addEventListener){
-
-  mediaQuery.addEventListener(
-    "change",
-    ()=>{
-
-      const saved =
-        localStorage.getItem(
-          "tallybuck-theme"
-        ) || "system";
-
-
-      if(saved === "system"){
-        applyTheme();
-      }
-
+  if(editing === "age"){
+    const n = Number(value);
+    if(!Number.isInteger(n) || n < 18 || n > 100){
+      TB.toast("Check your age","Enter a whole number from 18 to 100.");
+      return;
     }
-  );
+    value = n;
+  }
 
+  if(editing === "gender" && !value){
+    TB.toast("Gender needed","Please select an option.");
+    return;
+  }
+
+  const btn = $("editSave");
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  try{
+    await saveField(editing, value);
+    closeEdit();
+    renderHeader();
+    renderDetails();
+    TB.toast("Saved","Your profile was updated.");
+  }catch(error){
+    console.error("Save error:", error);
+    TB.toast("Could not save", error.message || "Please try again.");
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "Save";
+  }
 }
 
 
-/* =========================
-   SIDE MENU
-========================= */
+/* ---------- password ---------- */
 
-const sideMenu =
-  $("sideMenu");
+async function savePassword(){
+  const a = $("newPw").value;
+  const b = $("confPw").value;
 
-const menuOverlay =
-  $("menuOverlay");
+  if(a.length < 6){
+    TB.toast("Password too short","Use at least 6 characters.");
+    return;
+  }
+  if(a !== b){
+    TB.toast("Passwords differ","The two passwords do not match.");
+    return;
+  }
 
+  const btn = $("pwSave");
+  btn.disabled = true;
+  btn.textContent = "Updating...";
 
-function openMenu(){
+  const { error } = await db.auth.updateUser({ password:a });
 
-  sideMenu.classList.add(
-    "open"
-  );
-
-  menuOverlay.classList.add(
-    "show"
-  );
-
-  document.body.classList.add(
-    "menu-open"
-  );
-}
-
-
-function closeMenu(){
-
-  sideMenu.classList.remove(
-    "open"
-  );
-
-  menuOverlay.classList.remove(
-    "show"
-  );
-
-  document.body.classList.remove(
-    "menu-open"
-  );
-}
-
-
-$("menuBtn").addEventListener(
-  "click",
-  openMenu
-);
-
-
-$("closeMenuBtn").addEventListener(
-  "click",
-  closeMenu
-);
-
-
-menuOverlay.addEventListener(
-  "click",
-  closeMenu
-);
-
-
-/* =========================
-   MESSAGES
-========================= */
-
-function showMessage(
-  element,
-  text,
-  type
-){
-
-  element.textContent =
-    text;
-
-  element.className =
-    "message show " +
-    type;
-}
-
-
-function clearMessage(
-  element
-){
-
-  element.textContent =
-    "";
-
-  element.className =
-    "message";
-}
-
-
-/* =========================
-   LOAD USER
-========================= */
-
-async function loadUser(){
-
-  const {
-    data,
-    error
-  } =
-    await db.auth.getSession();
-
+  btn.disabled = false;
+  btn.textContent = "Update password";
 
   if(error){
-
-    console.error(error);
-
-    window.location.href =
-      "login.html";
-
+    TB.toast("Could not update", error.message || "Please try again.");
     return;
   }
 
-
-  if(!data.session){
-
-    window.location.href =
-      "login.html";
-
-    return;
-  }
-
-
-  currentUser =
-    data.session.user;
-
-
-  $("email").value =
-    currentUser.email || "";
-
-
-  $("profileEmail").textContent =
-    currentUser.email || "";
-
-
-  await loadProfile();
-
+  $("newPw").value = "";
+  $("confPw").value = "";
+  $("pwOv").classList.remove("show");
+  TB.toast("Password updated","Your password was changed.");
 }
 
 
-/* =========================
-   LOAD PROFILE
-========================= */
+/* ---------- events ---------- */
 
-async function loadProfile(){
+$("details").addEventListener("click", e => {
+  const b = e.target.closest(".edit");
+  if(b){ openEdit(b.dataset.field); }
+});
 
-  const {
-    data,
-    error
-  } =
-    await db
-      .from("profiles")
-      .select(
-        "full_name,country"
-      )
-      .eq(
-        "id",
-        currentUser.id
-      )
-      .maybeSingle();
+$("editName").addEventListener("click", () => openEdit("full_name"));
 
-
-  if(error){
-
-    console.error(error);
-
-
-    const fallbackName =
-      currentUser.user_metadata?.full_name ||
-      "";
-
-
-    updateProfileHeader(
-      fallbackName
-    );
-
-
-    return;
-  }
-
-
-  const fullName =
-    data?.full_name ||
-    currentUser.user_metadata?.full_name ||
-    "";
-
-
-  const country =
-    data?.country ||
-    currentUser.user_metadata?.country ||
-    "";
-
-
-  $("fullName").value =
-    fullName;
-
-
-  $("country").value =
-    country;
-
-
-  updateProfileHeader(
-    fullName
-  );
-}
-
-
-/* =========================
-   PROFILE HEADER
-========================= */
-
-function updateProfileHeader(
-  name
-){
-
-  const displayName =
-    name ||
-    "TallyBuck User";
-
-
-  $("profileName").textContent =
-    displayName;
-
-
-  const firstLetter =
-    displayName
-      .trim()
-      .charAt(0)
-      .toUpperCase() ||
-    "T";
-
-
-  $("avatar").textContent =
-    firstLetter;
-}
-
-
-/* =========================
-   UNREAD NOTIFICATION COUNT
-========================= */
-
-async function loadNotificationCount(){
-
-  if(!currentUser){
-    return;
-  }
-
-
-  const {
-    count,
-    error
-  } =
-    await db
-      .from("notifications")
-      .select(
-        "id",
-        {
-          count:"exact",
-          head:true
-        }
-      )
-      .eq(
-        "user_id",
-        currentUser.id
-      )
-      .eq(
-        "is_read",
-        false
-      );
-
-
-  if(error){
-
-    console.error(
-      error
-    );
-
-    return;
-  }
-
-
-  const badge =
-    $("headerNotificationCount");
-
-
-  if(count > 0){
-
-    badge.textContent =
-      count > 99
-        ? "99+"
-        : count;
-
-
-    badge.style.display =
-      "flex";
-
+$("editBody").addEventListener("click", e => {
+  const t = e.target.closest(".tag");
+  if(!t){ return; }
+  const name = t.dataset.tag;
+  if(chosenInterests.includes(name)){
+    chosenInterests = chosenInterests.filter(x => x !== name);
   }else{
-
-    badge.style.display =
-      "none";
+    chosenInterests.push(name);
   }
-}
-
-
-/* =========================
-   SAVE PROFILE
-========================= */
-
-$("saveProfile").addEventListener(
-  "click",
-  async function(){
-
-    const button =
-      this;
-
-
-    const message =
-      $("profileMessage");
-
-
-    clearMessage(
-      message
-    );
-
-
-    const fullName =
-      $("fullName")
-        .value
-        .trim();
-
-
-    const country =
-      $("country")
-        .value;
-
-
-    if(!fullName){
-
-      showMessage(
-        message,
-        "Please enter your full name.",
-        "error"
-      );
-
-      return;
-    }
-
-
-    button.disabled =
-      true;
-
-
-    button.textContent =
-      "Saving...";
-
-
-    try{
-
-      const {
-        error
-      } =
-        await db
-          .from("profiles")
-          .update({
-            full_name:
-              fullName,
-            country:
-              country || null
-          })
-          .eq(
-            "id",
-            currentUser.id
-          );
-
-
-      if(error){
-        throw error;
-      }
-
-
-      updateProfileHeader(
-        fullName
-      );
-
-
-      showMessage(
-        message,
-        "Profile updated successfully.",
-        "success"
-      );
-
-
-      showToast(
-        "Profile updated"
-      );
-
-    }catch(error){
-
-      console.error(
-        error
-      );
-
-
-      showMessage(
-        message,
-        error.message ||
-        "Unable to update your profile.",
-        "error"
-      );
-
-    }finally{
-
-      button.disabled =
-        false;
-
-
-      button.textContent =
-        "Save changes";
-    }
-
-  }
-);
-
-
-/* =========================
-   CHANGE PASSWORD
-========================= */
-
-$("changePassword").addEventListener(
-  "click",
-  async function(){
-
-    const button =
-      this;
-
-
-    const message =
-      $("passwordMessage");
-
-
-    clearMessage(
-      message
-    );
-
-
-    const newPassword =
-      $("newPassword")
-        .value;
-
-
-    const confirmPassword =
-      $("confirmPassword")
-        .value;
-
-
-    if(
-      newPassword.length < 6
-    ){
-
-      showMessage(
-        message,
-        "Password must be at least 6 characters.",
-        "error"
-      );
-
-      return;
-    }
-
-
-    if(
-      newPassword !==
-      confirmPassword
-    ){
-
-      showMessage(
-        message,
-        "Passwords do not match.",
-        "error"
-      );
-
-      return;
-    }
-
-
-    button.disabled =
-      true;
-
-
-    button.textContent =
-      "Updating...";
-
-
-    try{
-
-      const {
-        error
-      } =
-        await db.auth.updateUser({
-          password:
-            newPassword
-        });
-
-
-      if(error){
-        throw error;
-      }
-
-
-      $("newPassword").value =
-        "";
-
-      $("confirmPassword").value =
-        "";
-
-
-      showMessage(
-        message,
-        "Password updated successfully.",
-        "success"
-      );
-
-
-      showToast(
-        "Password updated"
-      );
-
-    }catch(error){
-
-      console.error(
-        error
-      );
-
-
-      showMessage(
-        message,
-        error.message ||
-        "Unable to update your password.",
-        "error"
-      );
-
-    }finally{
-
-      button.disabled =
-        false;
-
-
-      button.textContent =
-        "Update password";
-    }
-
-  }
-);
-
-
-/* =========================
-   LOGOUT
-========================= */
-
-async function logout(){
-
-  const {
-    error
-  } =
+  t.classList.toggle("on");
+});
+
+$("editSave").addEventListener("click", submitEdit);
+$("editCancel").addEventListener("click", closeEdit);
+$("editOv").addEventListener("click", e => { if(e.target === $("editOv")){ closeEdit(); } });
+
+$("pwSave").addEventListener("click", savePassword);
+$("pwCancel").addEventListener("click", () => $("pwOv").classList.remove("show"));
+$("pwOv").addEventListener("click", e => { if(e.target === $("pwOv")){ $("pwOv").classList.remove("show"); } });
+
+$("settings").addEventListener("click", async e => {
+  const row = e.target.closest("[data-act]");
+  if(!row){ return; }
+
+  const act = row.dataset.act;
+
+  if(act === "language"){ TB.toast("Language","English is the only language for now."); }
+  if(act === "currency"){ TB.toast("Currency","All balances and payouts are in USD."); }
+  if(act === "privacy"){ $("pwOv").classList.add("show"); }
+  if(act === "help"){ $("tbSupport").click(); }
+  if(act === "logout"){
     await db.auth.signOut();
-
-
-  if(error){
-
-    console.error(
-      error
-    );
-
-
-    showToast(
-      "Unable to sign out"
-    );
-
-
-    return;
+    window.location.href = "login";
   }
+});
+
+db.auth.onAuthStateChange(event => {
+  if(event === "SIGNED_OUT"){ window.location.href = "login"; }
+});
 
 
-  window.location.href =
-    "login.html";
-}
+/* ---------- start ---------- */
 
+(async function start(){
+  TB.shell("Profile","profile");
 
-$("logoutBtn").addEventListener(
-  "click",
-  event => {
+  user = await TB.requireUser();
+  if(!user){ return; }
 
-    event.preventDefault();
+  TB.initNotifications(user);
 
-    logout();
+  renderSettings();
+  renderHeader();
+  renderDetails();
 
-  }
-);
-
-
-$("logoutMain").addEventListener(
-  "click",
-  logout
-);
-
-
-/* =========================
-   NOTIFICATION BUTTON
-========================= */
-
-$("notificationBtn").addEventListener(
-  "click",
-  ()=>{
-
-    window.location.href =
-      "notifications.html";
-  }
-);
-
-
-/* =========================
-   AUTH LISTENER
-========================= */
-
-db.auth.onAuthStateChange(
-  event => {
-
-    if(
-      event === "SIGNED_OUT"
-    ){
-
-      window.location.href =
-        "login.html";
-    }
-
-  }
-);
-
-
-/* =========================
-   START
-========================= */
-
-(async()=>{
-
-  const user =
-    await loadUser();
-
-
-  if(
-    currentUser
-  ){
-
-    await loadNotificationCount();
-
-  }
-
+  await loadAll();
 })();
-
 </script>
-
 </body>
 </html>
