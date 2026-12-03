@@ -18,13 +18,19 @@
 .redeem{border:0;border-radius:99px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;padding:13px 26px}
 .redeem:disabled{background:#e4e4e4;color:#7b7b7b;cursor:not-allowed}
 .sub{color:var(--muted);font-size:16px;margin:-6px 0 14px}
+
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.method{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;text-align:left;color:var(--text);min-width:0}
-.method.selected{border-color:var(--green);background:#eef9f1;box-shadow:0 0 0 1px var(--green)}
-.m-ic{width:46px;height:46px;flex:none;border-radius:50%;background:#f1f5f2;border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.method{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 10px 12px;text-align:center;color:var(--text);min-width:0}
+.method.selected{border-color:var(--green);background:#eef9f1;box-shadow:0 0 0 2px var(--green)}
+.m-logo{width:100%;height:66px;border-radius:13px;background:#f4f8f5;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--ink)}
+.m-logo img{width:92px;height:48px;object-fit:contain}
+.m-logo svg{height:46px;width:auto;max-width:92%}
+.method b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.method span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.m-ic{width:46px;height:46px;flex:none;border-radius:50%;background:#f1f5f2;border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .m-ic img{width:28px;height:28px;object-fit:contain}
-.method b{display:block;font-size:16px;line-height:1.2}
-.method span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+
 .form{padding:16px;margin-top:18px}
 .form[hidden]{display:none}
 .form h3{font-size:20px;color:var(--ink);margin-bottom:14px}
@@ -60,7 +66,7 @@
 .empty-hist svg{width:46px;height:46px;color:var(--green);background:var(--mint-2);border-radius:14px;padding:9px;margin-bottom:10px}
 .empty-hist b{display:block;font-size:20px;color:var(--ink)}
 .empty-hist span{font-size:14px;color:var(--muted)}
-@media(max-width:400px){.cash-amount{font-size:25px}.method b{font-size:14px}.m-ic{width:40px;height:40px}}
+@media(max-width:400px){.cash-amount{font-size:25px}.method b{font-size:14px}.m-logo{height:60px}}
 </style>
 </head>
 <body>
@@ -132,17 +138,38 @@ const { db, $, esc, toBucks, fmt, usd } = TB;
 const FEE_RATE = 0.10;
 const MIN_USD = 5;
 
+/* Full-size logos drawn here for Amazon and Walmart */
+const AMAZON_LOGO =
+  '<svg viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg" aria-label="Amazon">' +
+  '<text x="60" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="36" letter-spacing="-1.5" fill="#232F3E">amazon</text>' +
+  '<path d="M24 36 Q58 52 94 35" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round"/>' +
+  '<path d="M86 31.5 L95 34.6 L88.5 41" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+
+const WALMART_LOGO =
+  '<svg viewBox="0 0 170 50" xmlns="http://www.w3.org/2000/svg" aria-label="Walmart">' +
+  '<g transform="translate(25,25)" fill="#FFC220">' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4"/>' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(60)"/>' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(120)"/>' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(180)"/>' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(240)"/>' +
+  '<rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(300)"/>' +
+  '</g>' +
+  '<text x="54" y="34" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="30" letter-spacing="-.5" fill="#0071CE">Walmart</text>' +
+  '</svg>';
+
 /* slug + color load the brand logo from the Simple Icons CDN */
 const METHODS = [
   {code:"PAYPAL", name:"PayPal", sub:"Cash", glyph:"P", slug:"paypal", color:"0070BA", type:"email", label:"PayPal email", ph:"you@example.com"},
   {code:"VENMO", name:"Venmo", sub:"Cash", glyph:"V", slug:"venmo", color:"008CFF", type:"handle", label:"Venmo username", ph:"@username"},
-  {code:"AMAZON", name:"Amazon Gift Card", sub:"Gift card", glyph:"a", slug:"amazon", color:"FF9900", type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
+  {code:"AMAZON", name:"Amazon Gift Card", sub:"Gift card", glyph:"a", slug:"amazon", color:"FF9900", big:AMAZON_LOGO, type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
   {code:"VISA", name:"Visa Prepaid Card", sub:"Prepaid card", glyph:"VISA", slug:"visa", color:"1A1F71", type:"email", label:"Email to receive the card", ph:"you@example.com"},
   {code:"USDT", name:"Crypto - USDT", sub:"Crypto", glyph:"₮", slug:"tether", color:"26A17B", type:"crypto", networks:["TRC20","ERC20","BEP20"], label:"Wallet address", ph:"Enter your wallet address"},
   {code:"BTC", name:"Crypto - Bitcoin", sub:"Crypto", glyph:"₿", slug:"bitcoin", color:"F7931A", type:"crypto", networks:["BTC"], label:"Wallet address", ph:"Enter your wallet address"},
   {code:"GOOGLE_PLAY", name:"Google Play Gift Card", sub:"Gift card", glyph:"▶", slug:"googleplay", color:"34A853", type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
   {code:"APPLE", name:"Apple Gift Card", sub:"Gift card", glyph:"A", slug:"apple", color:"000000", type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
-  {code:"WALMART", name:"Walmart Gift Card", sub:"Gift card", glyph:"W", slug:"walmart", color:"0071CE", type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
+  {code:"WALMART", name:"Walmart Gift Card", sub:"Gift card", glyph:"W", slug:"walmart", color:"0071CE", big:WALMART_LOGO, type:"email", label:"Email to receive the gift card", ph:"you@example.com"},
   {code:"STARBUCKS", name:"Starbucks Gift Card", sub:"Gift card", glyph:"S", slug:"starbucks", color:"006241", type:"email", label:"Email to receive the gift card", ph:"you@example.com"}
 ];
 
@@ -153,7 +180,7 @@ let withdrawalOpen = "";
 let withdrawalClose = "";
 
 
-/* ---------- logo helper ---------- */
+/* ---------- logo helpers ---------- */
 
 function iconHtml(m){
   if(!m){ return "?"; }
@@ -275,7 +302,7 @@ async function loadWallet(){
 function renderMethods(){
   $("methods").innerHTML = METHODS.map(m => `
     <button class="method" data-code="${m.code}">
-      <div class="m-ic">${iconHtml(m)}</div>
+      <div class="m-logo">${m.big ? m.big : iconHtml(m)}</div>
       <div>
         <b>${esc(m.name)}</b>
         <span>${esc(m.sub)}</span>
