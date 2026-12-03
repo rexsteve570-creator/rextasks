@@ -2,2689 +2,358 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>TallyBuck — Referrals</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f6">
+<title>TallyBuck Rewards</title>
+<link rel="stylesheet" href="tb.css">
 <style>
-*{box-sizing:border-box}
-
-:root{
-  --bg:#f5faf7;
-  --card:#fff;
-  --text:#15231d;
-  --muted:#718078;
-  --border:#e3ebe7;
-  --green:#079447;
-  --darkgreen:#063f2d;
-  --lightgreen:#e9f8ef;
-  --danger:#d64545;
-  --warning:#c58b00;
-  --shadow:0 4px 18px rgba(6,63,45,.07);
-}
-
-body.dark{
-  --bg:#06130d;
-  --card:#0b2117;
-  --text:#effaf4;
-  --muted:#91aa9e;
-  --border:#1b3a2c;
-  --green:#59e696;
-  --darkgreen:#052d20;
-  --lightgreen:#123a29;
-  --danger:#ff7272;
-  --warning:#e7b34b;
-  --shadow:0 5px 20px rgba(0,0,0,.28);
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  transition:.25s;
-}
-
-button,a{
-  font-family:inherit;
-}
-
-button{
-  -webkit-tap-highlight-color:transparent;
-}
-
-.app{
-  max-width:760px;
-  margin:auto;
-  min-height:100vh;
-  padding-bottom:90px;
-}
-
-
-/* =========================================================
-   TOP BAR
-========================================================= */
-
-.topbar{
-  height:68px;
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  position:sticky;
-  top:0;
-  z-index:50;
-}
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:21px;
-  font-weight:800;
-}
-
-.logo-mark{
-  width:30px;
-  height:30px;
-  border-radius:9px;
-  background:var(--green);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:18px;
-  font-weight:900;
-}
-
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:4px;
-}
-
-.icon-btn{
-  width:42px;
-  height:42px;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  cursor:pointer;
-  position:relative;
-}
-
-.icon-btn:active,
-.menu-btn:active{
-  transform:scale(.94);
-}
-
-.icon-btn svg,
-.menu-btn svg{
-  width:22px;
-  height:22px;
-}
-
-.notification-dot{
-  position:absolute;
-  right:6px;
-  top:6px;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#09a84f;
-  border:2px solid var(--card);
-  display:none;
-}
-
-.menu-btn{
-  width:42px;
-  height:42px;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  cursor:pointer;
-}
-
-
-/* =========================================================
-   SIDE MENU
-========================================================= */
-
-.menu-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.42);
-  z-index:90;
-  display:none;
-}
-
-.menu-overlay.show{
-  display:block;
-}
-
-.side-menu{
-  position:fixed;
-  right:-310px;
-  top:0;
-  bottom:0;
-  width:290px;
-  max-width:88%;
-  background:var(--card);
-  z-index:100;
-  box-shadow:-5px 0 25px rgba(0,0,0,.15);
-  transition:right .25s ease;
-  overflow-y:auto;
-}
-
-.side-menu.show{
-  right:0;
-}
-
-.side-head{
-  height:75px;
-  background:var(--darkgreen);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-}
-
-.side-logo{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:20px;
-  font-weight:800;
-}
-
-.side-logo-mark{
-  width:30px;
-  height:30px;
-  border-radius:9px;
-  background:#5ee696;
-  color:#052d20;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:18px;
-  font-weight:900;
-}
-
-.side-close{
-  width:38px;
-  height:38px;
-  border:0;
-  background:rgba(255,255,255,.1);
-  color:#fff;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-}
-
-.side-close svg{
-  width:20px;
-  height:20px;
-}
-
-.side-user{
-  padding:17px 18px;
-  border-bottom:1px solid var(--border);
-}
-
-.side-user strong{
-  display:block;
-  font-size:14px;
-}
-
-.side-user span{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
-  word-break:break-all;
-}
-
-.side-links{
-  padding:10px;
-}
-
-.side-link{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px 12px;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  text-decoration:none;
-  border-radius:11px;
-  font-size:13px;
-  cursor:pointer;
-  text-align:left;
-}
-
-.side-link:hover,
-.side-link.active{
-  background:var(--lightgreen);
-  color:var(--green);
-}
-
-.side-link svg{
-  width:20px;
-  height:20px;
-  flex-shrink:0;
-}
-
-.side-link.active{
-  font-weight:700;
-}
-
-.logout{
-  color:var(--danger);
-}
-
-
-/* =========================================================
-   NOTIFICATION PANEL
-========================================================= */
-
-.notification-panel{
-  display:none;
-  position:fixed;
-  top:73px;
-  right:18px;
-  width:min(330px,calc(100% - 36px));
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  z-index:80;
-  overflow:hidden;
-}
-
-.notification-panel.show{
-  display:block;
-}
-
-.notification-head{
-  padding:14px 15px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.notification-head strong{
-  font-size:14px;
-}
-
-.notification-head a{
-  color:var(--green);
-  font-size:11px;
-  font-weight:700;
-  text-decoration:none;
-}
-
-.notification-item{
-  display:flex;
-  gap:10px;
-  padding:13px 15px;
-  border-bottom:1px solid var(--border);
-}
-
-.notification-item:last-child{
-  border-bottom:0;
-}
-
-.notification-icon{
-  width:35px;
-  height:35px;
-  border-radius:10px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-
-.notification-icon svg{
-  width:18px;
-  height:18px;
-}
-
-.notification-item strong{
-  display:block;
-  font-size:11px;
-}
-
-.notification-item span{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:4px;
-}
-
-
-/* =========================================================
-   MAIN
-========================================================= */
-
-main{
-  padding:18px;
-}
-
-.page-heading{
-  margin:2px 2px 17px;
-}
-
-.page-heading h2{
-  margin:0;
-  font-size:22px;
-  line-height:1.25;
-}
-
-.page-heading p{
-  margin:5px 0 0;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-
-/* =========================================================
-   REFERRAL HERO
-========================================================= */
-
-.referral-hero{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  box-shadow:var(--shadow);
-  padding:20px;
-}
-
-.hero-icon{
-  width:48px;
-  height:48px;
-  border-radius:14px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:13px;
-}
-
-.hero-icon svg{
-  width:25px;
-  height:25px;
-}
-
-.referral-hero h3{
-  margin:0;
-  font-size:19px;
-}
-
-.referral-hero p{
-  margin:7px 0 0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.55;
-}
-
-
-/* =========================================================
-   CODE
-========================================================= */
-
-.code-box{
-  margin-top:17px;
-  background:var(--lightgreen);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-}
-
-.code-label{
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  text-transform:uppercase;
-}
-
-.code-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:8px;
-}
-
-.referral-code{
-  flex:1;
-  min-width:0;
-  font-size:21px;
-  font-weight:800;
-  color:var(--green);
-  letter-spacing:1px;
-  word-break:break-all;
-}
-
-.copy-btn{
-  border:0;
-  background:var(--green);
-  color:#fff;
-  border-radius:9px;
-  padding:10px 13px;
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  flex-shrink:0;
-}
-
-.copy-btn:active{
-  transform:scale(.96);
-}
-
-.link-box{
-  margin-top:13px;
-}
-
-.link-input-wrap{
-  display:flex;
-  gap:8px;
-  margin-top:7px;
-}
-
-.link-input{
-  flex:1;
-  min-width:0;
-  height:43px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:var(--card);
-  color:var(--muted);
-  padding:0 11px;
-  font-size:10px;
-  outline:none;
-}
-
-.copy-link-btn{
-  height:43px;
-  border:0;
-  border-radius:9px;
-  background:var(--darkgreen);
-  color:#fff;
-  padding:0 13px;
-  font-size:10px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-
-/* =========================================================
-   STATS
-========================================================= */
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:11px;
-  margin-top:17px;
-}
-
-.stat-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  padding:15px 11px;
-  min-height:100px;
-}
-
-.stat-icon{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:10px;
-}
-
-.stat-icon svg{
-  width:18px;
-  height:18px;
-}
-
-.stat-label{
-  color:var(--muted);
-  font-size:10px;
-}
-
-.stat-value{
-  font-size:19px;
-  font-weight:800;
-  margin-top:5px;
-}
-
-.stat-value.green-text{
-  color:var(--green);
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-.section{
-  margin-top:21px;
-}
-
-.section-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-
-.section-title h3{
-  margin:0;
-  font-size:17px;
-}
-
-.section-title span{
-  color:var(--muted);
-  font-size:10px;
-}
-
-
-/* =========================================================
-   REFERRAL LIST
-========================================================= */
-
-.referral-list{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-}
-
-.referral-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:14px 13px;
-  border-bottom:1px solid var(--border);
-}
-
-.referral-row:last-child{
-  border-bottom:0;
-}
-
-.referral-user{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:0;
-}
-
-.referral-avatar{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--lightgreen);
-  color:var(--green);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:13px;
-  font-weight:800;
-  flex-shrink:0;
-}
-
-.referral-name{
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  max-width:190px;
-}
-
-.referral-country{
-  color:var(--muted);
-  font-size:10px;
-  margin-top:4px;
-}
-
-.referral-status{
-  font-size:9px;
-  font-weight:800;
-  padding:6px 8px;
-  border-radius:7px;
-  white-space:nowrap;
-}
-
-.status-qualified{
-  color:var(--green);
-  background:var(--lightgreen);
-}
-
-.status-pending{
-  color:var(--warning);
-  background:#fff4d9;
-}
-
-body.dark .status-pending{
-  background:#3a2d12;
-}
-
-
-/* =========================================================
-   HOW IT WORKS
-========================================================= */
-
-.steps{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-
-.step{
-  display:flex;
-  gap:12px;
-  padding:15px;
-  border-bottom:1px solid var(--border);
-}
-
-.step:last-child{
-  border-bottom:0;
-}
-
-.step-number{
-  width:29px;
-  height:29px;
-  border-radius:50%;
-  background:var(--green);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-  font-weight:800;
-  flex-shrink:0;
-}
-
-.step strong{
-  display:block;
-  font-size:12px;
-}
-
-.step span{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.5;
-  margin-top:4px;
-}
-
-
-/* =========================================================
-   STATES
-========================================================= */
-
-.loading{
-  text-align:center;
-  color:var(--muted);
-  padding:45px 10px;
-}
-
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:30px 15px;
-  font-size:12px;
-  line-height:1.5;
-}
-
-.error{
-  text-align:center;
-  color:var(--danger);
-  padding:35px 10px;
-}
-
-
-/* =========================================================
-   BOTTOM NAV
-========================================================= */
-
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:73px;
-  background:var(--card);
-  border-top:1px solid var(--border);
-  z-index:40;
-}
-
-.nav-inner{
-  max-width:760px;
-  height:100%;
-  margin:auto;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-}
-
-.nav-item{
-  text-decoration:none;
-  color:#83928b;
-  font-size:10px;
-  text-align:center;
-  min-width:58px;
-  position:relative;
-}
-
-.nav-item svg{
-  display:block;
-  width:21px;
-  height:21px;
-  margin:0 auto 5px;
-}
-
-.nav-item.active{
-  color:var(--green);
-  font-weight:800;
-}
-
-.nav-item.active:after{
-  content:"";
-  position:absolute;
-  width:28px;
-  height:3px;
-  border-radius:5px;
-  background:var(--green);
-  bottom:-8px;
-  left:50%;
-  transform:translateX(-50%);
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media(max-width:500px){
-
-  main{
-    padding:16px;
-  }
-
-  .stats{
-    grid-template-columns:repeat(3,1fr);
-  }
-
-  .stat-card{
-    padding:13px 8px;
-  }
-
-  .stat-value{
-    font-size:17px;
-  }
-
-  .referral-name{
-    max-width:145px;
-  }
-
-}
-
-@media(max-width:390px){
-
-  .code-row{
-    align-items:flex-start;
-  }
-
-  .referral-code{
-    font-size:18px;
-  }
-
-  .copy-btn{
-    padding:9px 10px;
-  }
-
-  .link-input-wrap{
-    flex-direction:column;
-  }
-
-  .copy-link-btn{
-    width:100%;
-  }
-
-  .referral-name{
-    max-width:125px;
-  }
-
-}
-
-@media(max-width:340px){
-
-  .stats{
-    grid-template-columns:1fr;
-  }
-
-  .stat-card{
-    min-height:auto;
-  }
-
-}
+.bal{display:flex;align-items:center;gap:16px;position:relative;padding:6px 0}
+.bal-icon{width:76px;height:76px;flex:none;border-radius:50%;background:var(--mint-2);display:flex;align-items:center;justify-content:center}
+.bal-icon svg{width:40px;height:40px}
+.bal-label{font-size:17px;font-weight:500;opacity:.85}
+.bal-amount{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+.refresh{position:absolute;top:-8px;right:-8px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.refresh svg{width:24px;height:24px}
+.refresh.spin svg{animation:spin .7s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ref{padding:18px 16px}
+.ref-top{display:flex;gap:14px;align-items:flex-start}
+.ref-gift{width:56px;height:56px;flex:none;border-radius:50%;background:var(--mint-2);color:var(--green);display:flex;align-items:center;justify-content:center}
+.ref-gift svg{width:28px;height:28px}
+.ref-main{flex:1;min-width:0}
+.ref-title{font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
+.ref-sub{font-size:15px;margin:4px 0 8px}
+.ref-row{display:flex;gap:10px;align-items:center}
+.ref-link{flex:1;min-width:0;background:var(--mint-2);border:0;border-radius:10px;padding:12px;font-size:15px;font-family:inherit;color:var(--ink);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share{flex:none;border:0;background:var(--green-2);color:#fff;border-radius:12px;padding:13px 20px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}
+.share:disabled{opacity:.5}
+.share svg{width:20px;height:20px}
+.ref-code{font-size:13px;color:var(--muted);margin-top:8px}
+.ref-code button{border:0;background:none;color:var(--green-2);font-weight:800;font-size:13px;font-family:inherit;padding:0;letter-spacing:.5px}
+.ref-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stat{display:flex;gap:12px;align-items:center}
+.stat+.stat{border-left:1px solid var(--line);padding-left:14px}
+.stat-ic{width:48px;height:48px;flex:none;border-radius:50%;background:var(--mint-2);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.stat-ic svg{width:25px;height:25px}
+.stat small{display:block;font-size:14px}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1}
+
+.daily-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.daily-head span{font-size:15px;font-weight:500;margin-bottom:12px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.day{border-radius:16px;padding:16px 6px 14px;text-align:center;color:var(--ink);min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day svg{width:40px;height:40px;margin-bottom:6px}
+.day h4{font-size:24px;font-weight:800;line-height:1.15}
+.day p{font-size:15px;margin-top:4px}
+.day.now{background:#63c471}
+.day.next{background:var(--mint-2);border:2px solid var(--green)}
+.day.later{background:#e6e6e6;color:#4b524e}
+.claim{margin-top:10px;border:0;border-radius:99px;background:#06301d;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;padding:9px 20px}
+.claim:disabled{opacity:.6}
+
+.ach{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:12px}
+.ach.locked{background:#d9dbda;box-shadow:none}
+.ach-ic{width:58px;height:58px;flex:none;border-radius:14px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+.ach.locked .ach-ic{background:#c4c7c5;color:#6f7672}
+.ach-ic svg{width:32px;height:32px}
+.ach-info{flex:1;min-width:0}
+.ach-info b{display:block;font-size:22px;font-weight:800;color:var(--ink);line-height:1.15}
+.ach-info span{display:block;font-size:15px;margin-top:3px}
+.pill{flex:none;background:var(--mint-2);color:var(--ink);border-radius:99px;padding:7px 16px;font-size:15px;font-weight:600}
+.lock{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;color:#4b524e}
+.lock svg{width:30px;height:30px}
+
+@media(max-width:400px){.bal-amount{font-size:23px}.day h4{font-size:20px}.ach-info b{font-size:19px}.stat b{font-size:24px}}
 </style>
 </head>
-
 <body>
 
-<div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- =======================================================
-     SIDE MENU
-======================================================= -->
-
-<aside class="side-menu" id="sideMenu">
-
-  <div class="side-head">
-
-    <div class="side-logo">
-
-      <span class="side-logo-mark">T</span>
-
-      TallyBuck
-
-    </div>
-
-    <button
-      class="side-close"
-      id="closeMenu"
-      aria-label="Close menu">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path d="M6 6l12 12"/>
-        <path d="M18 6L6 18"/>
-
-      </svg>
-
-    </button>
-
-  </div>
-
-
-  <div class="side-user">
-
-    <strong id="sideName">
-      User
-    </strong>
-
-    <span id="sideEmail">
-      Loading...
-    </span>
-
-  </div>
-
-
-  <div class="side-links">
-
-    <a
-      class="side-link"
-      href="dashboard.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path d="m3 10 9-7 9 7"/>
-        <path d="M5 9v11h14V9"/>
-
-      </svg>
-
-      Dashboard
-
-    </a>
-
-
-    <a
-      class="side-link"
-      href="tasks.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <rect
-          x="5"
-          y="3"
-          width="14"
-          height="18"
-          rx="2"/>
-
-        <path d="M8 8h8"/>
-        <path d="M8 12h8"/>
-        <path d="M8 16h5"/>
-
-      </svg>
-
-      Earn Tasks
-
-    </a>
-
-
-    <a
-      class="side-link active"
-      href="referrals.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <circle cx="9" cy="8" r="3"/>
-        <circle cx="17" cy="10" r="3"/>
-
-        <path
-          d="M3 20c0-3 2-5 6-5s6 2 6 5"/>
-
-        <path
-          d="M14 16c4 0 6 1.5 7 4"/>
-
-      </svg>
-
-      Referrals
-
-    </a>
-
-
-    <a
-      class="side-link"
-      href="withdraw.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <rect
-          x="3"
-          y="5"
-          width="18"
-          height="14"
-          rx="3"/>
-
-        <path d="M3 10h18"/>
-        <path d="M16 15h2"/>
-
-      </svg>
-
-      Withdraw
-
-    </a>
-
-
-    <a
-      class="side-link"
-      href="history.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path
-          d="M3 12a9 9 0 1 0 3-6.7"/>
-
-        <path d="M3 4v6h6"/>
-
-        <path d="M12 7v5l3 2"/>
-
-      </svg>
-
-      History
-
-    </a>
-
-
-    <a
-      class="side-link"
-      href="notifications.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path
-          d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-
-        <path d="M10 21h4"/>
-
-      </svg>
-
-      Notifications
-
-    </a>
-
-
-    <a
-      class="side-link"
-      href="profile.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <circle cx="12" cy="8" r="3"/>
-
-        <path
-          d="M5 21c0-4 3-7 7-7s7 3 7 7"/>
-
-      </svg>
-
-      Profile
-
-    </a>
-
-
-    <button
-      class="side-link"
-      id="themeToggle">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <circle cx="12" cy="12" r="4"/>
-
-        <path d="M12 2v2"/>
-        <path d="M12 20v2"/>
-        <path d="M4.9 4.9l1.4 1.4"/>
-        <path d="M17.7 17.7l1.4 1.4"/>
-        <path d="M2 12h2"/>
-        <path d="M20 12h2"/>
-        <path d="M4.9 19.1l1.4-1.4"/>
-        <path d="M17.7 6.3l1.4-1.4"/>
-
-      </svg>
-
-      Toggle Theme
-
-    </button>
-
-
-    <button
-      class="side-link logout"
-      id="logoutBtn">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path d="M10 17l5-5-5-5"/>
-        <path d="M15 12H3"/>
-        <path d="M21 3v18"/>
-
-      </svg>
-
-      Sign Out
-
-    </button>
-
-  </div>
-
-</aside>
-
-
-<div class="app">
-
-<!-- =======================================================
-     TOP BAR
-======================================================= -->
-
-<header class="topbar">
-
-  <div class="logo">
-
-    <div class="logo-mark">
-      T
-    </div>
-
-    <span>
-      TallyBuck
-    </span>
-
-  </div>
-
-
-  <div class="header-right">
-
-    <button
-      class="icon-btn"
-      id="notificationBtn"
-      aria-label="Notifications">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.9">
-
-        <path
-          d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-
-        <path d="M10 21h4"/>
-
-      </svg>
-
-      <span
-        class="notification-dot"
-        id="notificationDot">
-      </span>
-
-    </button>
-
-
-    <button
-      class="menu-btn"
-      id="menuBtn"
-      aria-label="Open menu">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path d="M4 6h16"/>
-        <path d="M4 12h16"/>
-        <path d="M4 18h16"/>
-
-      </svg>
-
-    </button>
-
-  </div>
-
-</header>
-
-
-<!-- =======================================================
-     NOTIFICATION PANEL
-======================================================= -->
-
-<div
-  class="notification-panel"
-  id="notificationPanel">
-
-  <div class="notification-head">
-
-    <strong>
-      Notifications
-    </strong>
-
-    <a href="notifications.html">
-      View All
-    </a>
-
-  </div>
-
-  <div id="notificationList">
-
-    <div class="notification-item">
-
-      <div class="notification-icon">
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2">
-
-          <path d="M20 6 9 17l-5-5"/>
-
-        </svg>
-
-      </div>
-
-      <div>
-
-        <strong>
-          Welcome to TallyBuck
-        </strong>
-
-        <span>
-          Start completing eligible tasks to earn rewards.
-        </span>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =======================================================
-     MAIN
-======================================================= -->
-
+<div class="tb-app">
 <main>
 
-  <div id="page" class="loading">
-    Loading referrals...
+<!-- BALANCE -->
+<section class="tb-mint">
+  <div class="bal">
+    <div class="bal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b4a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v3"></path><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"></path><circle cx="16" cy="14" r="1.2" fill="#0b4a2a"></circle></svg>
+    </div>
+    <div>
+      <div class="bal-label">Balance</div>
+      <div class="bal-amount" id="balance">0 Bucks = $0.00 USD</div>
+    </div>
+    <button class="refresh" id="refreshBtn" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"></path><path d="M20 4v5h-5"></path></svg>
+    </button>
+  </div>
+</section>
+
+<!-- REFERRAL -->
+<h2 class="tb-h2">Referral</h2>
+
+<section class="ref tb-card">
+  <div class="ref-top">
+    <div class="ref-gift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v8h14v-8"></path><path d="M12 8v12"></path><path d="M12 8c-1-4-5-4-5-2s3 2 5 2zm0 0c1-4 5-4 5-2s-3 2-5 2z"></path></svg>
+    </div>
+    <div class="ref-main">
+      <div class="ref-title">Invite friends, earn 10 Bucks ($0.10) for each friend who completes a verified task</div>
+      <div class="ref-sub">Your referral link</div>
+      <div class="ref-row">
+        <button class="ref-link" id="refLink">Loading...</button>
+        <button class="share" id="shareBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="m7 8 5-5 5 5"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
+          Share
+        </button>
+      </div>
+      <div class="ref-code" id="codeLine" hidden>Your code: <button id="copyCode"></button></div>
+    </div>
   </div>
 
-</main>
+  <div class="ref-stats">
+    <div class="stat">
+      <div class="stat-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path></svg>
+      </div>
+      <div><small>Friends invited</small><b id="friends">0</b></div>
+    </div>
+    <div class="stat">
+      <div class="stat-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.8"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+      </div>
+      <div><small>Referral earnings</small><b id="refEarn">$0.00</b></div>
+    </div>
+  </div>
+</section>
 
+<!-- DAILY REWARDS -->
+<div class="daily-head">
+  <h2 class="tb-h2">Daily Rewards</h2>
+  <span>Claim your daily bonus</span>
 </div>
 
-
-<!-- =======================================================
-     BOTTOM NAV
-======================================================= -->
-
-<nav class="bottom-nav">
-
-  <div class="nav-inner">
-
-    <a
-      class="nav-item"
-      href="dashboard.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <path d="m3 10 9-7 9 7"/>
-        <path d="M5 9v11h14V9"/>
-
-      </svg>
-
-      Home
-
-    </a>
-
-
-    <a
-      class="nav-item"
-      href="tasks.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <rect
-          x="5"
-          y="3"
-          width="14"
-          height="18"
-          rx="2"/>
-
-        <path d="M8 8h8"/>
-        <path d="M8 12h8"/>
-        <path d="M8 16h5"/>
-
-      </svg>
-
-      Earn
-
-    </a>
-
-
-    <a
-      class="nav-item active"
-      href="referrals.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <circle cx="9" cy="8" r="3"/>
-        <circle cx="17" cy="10" r="3"/>
-
-        <path
-          d="M3 20c0-3 2-5 6-5s6 2 6 5"/>
-
-        <path
-          d="M14 16c4 0 6 1.5 7 4"/>
-
-      </svg>
-
-      Referrals
-
-    </a>
-
-
-    <a
-      class="nav-item"
-      href="profile.html">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2">
-
-        <circle cx="12" cy="8" r="3"/>
-
-        <path
-          d="M5 21c0-4 3-7 7-7s7 3 7 7"/>
-
-      </svg>
-
-      Profile
-
-    </a>
-
+<section class="days">
+  <div class="day now">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#0b4a2a" stroke-width="1.8"></circle><path d="m7.5 12.5 3 3 6-6.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <h4>Day 1<br>10 Bucks</h4>
+    <p id="day1Text">Available now</p>
+    <button class="claim" id="claimBtn">CLAIM</button>
   </div>
+  <div class="day next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0b4a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
+    <h4>Day 2<br>15 Bucks</h4>
+    <p>Tomorrow</p>
+  </div>
+  <div class="day later">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5a625d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
+    <h4>Day 7<br>100 Bucks</h4>
+    <p>In 6 days</p>
+  </div>
+</section>
 
-</nav>
+<!-- ACHIEVEMENTS -->
+<h2 class="tb-h2">Achievements</h2>
+<div id="achievements"></div>
 
+</main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<script src="tb.js"></script>
 <script>
+const { db, $, esc, toBucks, fmt, usd } = TB;
 
-const SUPABASE_URL =
-  "https://cetsxdkoauucxwsbdktl.supabase.co";
+/* Turn this on only after the daily reward is built on the server
+   (a Supabase function named claim_daily_reward). */
+const DAILY_ENABLED = false;
 
-const SUPABASE_KEY =
-  "sb_publishable_crwxMSen3GDl9BQZfy_QLg_o_uicRCD";
+let user = null;
+let referralCode = "";
+let referralLink = "";
 
-const db =
-  supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+
+/* ---------- balance ---------- */
+
+async function loadBalance(){
+  const { data } = await db.from("wallets")
+    .select("balance").eq("user_id", user.id).maybeSingle();
+
+  const dollars = Number(data?.balance || 0);
+
+  $("balance").textContent =
+    fmt(toBucks(dollars)) + " Bucks = " + usd(dollars) + " USD";
+}
+
+
+/* ---------- referral ---------- */
+
+async function loadReferral(){
+  const { data:profile, error } = await db.from("profiles")
+    .select("referral_code").eq("id", user.id).maybeSingle();
+
+  if(error){ console.error("Profile error:", error); }
+
+  referralCode = String(profile?.referral_code || "").trim();
+
+  if(referralCode){
+    referralLink = location.origin + "/signup?ref=" + encodeURIComponent(referralCode);
+
+    $("refLink").textContent = referralLink.replace(/^https?:\/\//, "");
+    $("shareBtn").disabled = false;
+    $("codeLine").hidden = false;
+    $("copyCode").textContent = referralCode;
+  }else{
+    $("refLink").textContent = "Link not available yet";
+  }
+
+  const { count } = await db.from("referrals")
+    .select("id",{ count:"exact", head:true })
+    .eq("referrer_id", user.id);
+
+  $("friends").textContent = String(count || 0);
+
+  const { data:rows } = await db.from("wallet_transactions")
+    .select("amount").eq("user_id", user.id).eq("type","referral_reward");
+
+  const total = (rows || []).reduce((s, r) => s + Number(r.amount || 0), 0);
+  $("refEarn").textContent = usd(total);
+}
+
+async function copyText(text, label){
+  try{
+    await navigator.clipboard.writeText(text);
+    TB.toast("Copied", label + " copied to your clipboard.");
+  }catch(e){
+    const t = document.createElement("textarea");
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+    TB.toast("Copied", label + " copied to your clipboard.");
+  }
+}
+
+async function share(){
+  if(!referralLink){ return; }
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"TallyBuck",
+        text:"Join TallyBuck and earn Bucks for surveys, games and tasks.",
+        url:referralLink
+      });
+    }catch(e){}
+    return;
+  }
+
+  copyText(referralLink, "Your link");
+}
+
+
+/* ---------- daily reward ---------- */
+
+function setupDaily(){
+  if(DAILY_ENABLED){ return; }
+
+  $("claimBtn").disabled = true;
+  $("claimBtn").textContent = "SOON";
+  $("day1Text").textContent = "Coming soon";
+}
+
+async function claimDaily(){
+  if(!DAILY_ENABLED){ return; }
+
+  const btn = $("claimBtn");
+  btn.disabled = true;
+
+  const { error } = await db.rpc("claim_daily_reward");
+
+  if(error){
+    console.error("Daily reward:", error);
+    btn.disabled = false;
+    TB.toast("Daily rewards", error.message || "Could not claim right now.");
+    return;
+  }
+
+  TB.toast("Reward claimed","Your daily bonus was added to your balance.");
+  $("day1Text").textContent = "Claimed";
+  btn.style.display = "none";
+  loadBalance();
+}
+
+
+/* ---------- achievements ---------- */
+
+const TROPHY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"></path><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"></path><path d="M12 14v4M8 21h8M9 18h6"></path></svg>';
+const CASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.8"></circle><path d="M6 12h.01M18 12h.01"></path></svg>';
+const TARGET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9zM9 7a3 3 0 0 1 6 0v2H9zm4 9.7V18h-2v-1.3a2 2 0 1 1 2 0z"/></svg>';
+
+async function loadAchievements(){
+  const { count:approved } = await db.from("task_submissions")
+    .select("id",{ count:"exact", head:true })
+    .eq("user_id", user.id).eq("status","approved");
+
+  const { data:withdrawals } = await db.from("withdrawals")
+    .select("status").eq("user_id", user.id);
+
+  const paid = (withdrawals || []).some(r =>
+    ["paid","success","successful","approved","completed"]
+      .includes(String(r.status || "").toLowerCase())
   );
 
-
-/* =========================================================
-   ELEMENTS
-========================================================= */
-
-const menuBtn =
-  document.getElementById("menuBtn");
-
-const closeMenu =
-  document.getElementById("closeMenu");
-
-const sideMenu =
-  document.getElementById("sideMenu");
-
-const menuOverlay =
-  document.getElementById("menuOverlay");
-
-const notificationBtn =
-  document.getElementById("notificationBtn");
-
-const notificationPanel =
-  document.getElementById("notificationPanel");
-
-const notificationDot =
-  document.getElementById("notificationDot");
-
-const themeToggle =
-  document.getElementById("themeToggle");
-
-const logoutBtn =
-  document.getElementById("logoutBtn");
-
-
-/* =========================================================
-   SIDE MENU
-========================================================= */
-
-function openMenu(){
-
-  sideMenu.classList.add("show");
-
-  menuOverlay.classList.add("show");
-
-  notificationPanel.classList.remove("show");
-
-}
-
-function closeSideMenu(){
-
-  sideMenu.classList.remove("show");
-
-  menuOverlay.classList.remove("show");
-
-}
-
-menuBtn.addEventListener(
-  "click",
-  openMenu
-);
-
-closeMenu.addEventListener(
-  "click",
-  closeSideMenu
-);
-
-menuOverlay.addEventListener(
-  "click",
-  closeSideMenu
-);
-
-
-/* =========================================================
-   NOTIFICATIONS
-========================================================= */
-
-notificationBtn.addEventListener(
-  "click",
-  function(e){
-
-    e.stopPropagation();
-
-    notificationPanel.classList.toggle(
-      "show"
-    );
-
-    closeSideMenu();
-
-  }
-);
-
-document.addEventListener(
-  "click",
-  function(e){
-
-    if(
-      !notificationPanel.contains(e.target) &&
-      e.target !== notificationBtn
-    ){
-
-      notificationPanel.classList.remove(
-        "show"
-      );
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   THEME
-========================================================= */
-
-function applyTheme(){
-
-  const saved =
-    localStorage.getItem(
-      "tallybuck-theme"
-    ) || "system";
-
-  let dark = false;
-
-  if(saved === "dark"){
-
-    dark = true;
-
-  }else if(saved === "system"){
-
-    dark =
-      window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-  }
-
-  document.body.classList.toggle(
-    "dark",
-    dark
-  );
-
-}
-
-applyTheme();
-
-themeToggle.addEventListener(
-  "click",
-  function(){
-
-    const current =
-      localStorage.getItem(
-        "tallybuck-theme"
-      ) || "system";
-
-    let next;
-
-    if(current === "dark"){
-
-      next = "light";
-
-    }else{
-
-      next = "dark";
-
-    }
-
-    localStorage.setItem(
-      "tallybuck-theme",
-      next
-    );
-
-    applyTheme();
-
-  }
-);
-
-window.matchMedia(
-  "(prefers-color-scheme: dark)"
-).addEventListener(
-  "change",
-  function(){
-
-    const current =
-      localStorage.getItem(
-        "tallybuck-theme"
-      ) || "system";
-
-    if(current === "system"){
-
-      applyTheme();
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   HELPERS
-========================================================= */
-
-function escapeHtml(value){
-
-  return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-
-}
-
-function getInitials(name){
-
-  if(!name){
-
-    return "U";
-
-  }
-
-  const parts =
-    String(name)
-      .trim()
-      .split(/\s+/);
-
-  if(parts.length === 1){
-
-    return parts[0]
-      .substring(0,2)
-      .toUpperCase();
-
-  }
-
-  return (
-    parts[0][0] +
-    parts[1][0]
-  ).toUpperCase();
-
-}
-
-
-/* =========================================================
-   COPY
-========================================================= */
-
-async function copyText(text){
-
-  try{
-
-    await navigator.clipboard.writeText(
-      text
-    );
-
-    alert(
-      "Copied successfully."
-    );
-
-  }catch(error){
-
-    const textarea =
-      document.createElement(
-        "textarea"
-      );
-
-    textarea.value = text;
-
-    document.body.appendChild(
-      textarea
-    );
-
-    textarea.select();
-
-    document.execCommand(
-      "copy"
-    );
-
-    textarea.remove();
-
-    alert(
-      "Copied successfully."
-    );
-
-  }
-
-}
-
-
-/* =========================================================
-   LOAD NOTIFICATIONS
-========================================================= */
-
-async function loadNotifications(){
-
-  try{
-
-    const {
-      data:{session}
-    } =
-      await db.auth.getSession();
-
-    if(!session)return;
-
-    const {
-      data,
-      error
-    } =
-      await db
-        .from("notifications")
-        .select(
-          "id,title,message,is_read,created_at"
-        )
-        .eq(
-          "user_id",
-          session.user.id
-        )
-        .order(
-          "created_at",
-          {
-            ascending:false
-          }
-        )
-        .limit(3);
-
-    if(error){
-
-      console.error(
-        "Notification error:",
-        error
-      );
-
-      return;
-
-    }
-
-    const notifications =
-      data || [];
-
-    const unread =
-      notifications.some(
-        item => !item.is_read
-      );
-
-    notificationDot.style.display =
-      unread ? "block" : "none";
-
-    const list =
-      document.getElementById(
-        "notificationList"
-      );
-
-    if(!notifications.length){
-
-      list.innerHTML = `
-        <div class="empty">
-          No notifications yet.
-        </div>
-      `;
-
-      return;
-
-    }
-
-    list.innerHTML =
-      notifications.map(
-        item => `
-
-          <div class="notification-item">
-
-            <div class="notification-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2">
-
-                <path
-                  d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-
-                <path d="M10 21h4"/>
-
-              </svg>
-
-            </div>
-
-            <div>
-
-              <strong>
-                ${escapeHtml(item.title)}
-              </strong>
-
-              <span>
-                ${escapeHtml(item.message)}
-              </span>
-
-            </div>
-
-          </div>
-
-        `
-      ).join("");
-
-  }catch(error){
-
-    console.error(
-      "Notification load error:",
-      error
-    );
-
-  }
-
-}
-
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
-logoutBtn.addEventListener(
-  "click",
-  async function(){
-
-    const confirmed =
-      confirm(
-        "Are you sure you want to sign out?"
-      );
-
-    if(!confirmed)return;
-
-    await db.auth.signOut();
-
-    location.href =
-      "login.html";
-
-  }
-);
-
-
-/* =========================================================
-   LOAD REFERRALS
-========================================================= */
-
-async function loadReferrals(){
-
-  const page =
-    document.getElementById(
-      "page"
-    );
-
-  page.className =
-    "loading";
-
-  page.innerHTML =
-    "Loading referrals...";
-
-  try{
-
-    /* SESSION */
-
-    const {
-      data:{session},
-      error:sessionError
-    } =
-      await db.auth.getSession();
-
-    if(
-      sessionError ||
-      !session
-    ){
-
-      location.href =
-        "login.html";
-
-      return;
-
-    }
-
-    const user =
-      session.user;
-
-
-    /* PROFILE */
-
-    const {
-      data:profile,
-      error:profileError
-    } =
-      await db
-        .from("profiles")
-        .select(
-          "full_name,country,referral_code"
-        )
-        .eq(
-          "id",
-          user.id
-        )
-        .maybeSingle();
-
-    if(profileError){
-
-      console.error(
-        "Profile error:",
-        profileError
-      );
-
-    }
-
-    const fullName =
-      profile?.full_name ||
-      user.user_metadata?.full_name ||
-      user.email?.split("@")[0] ||
-      "User";
-
-    document.getElementById(
-      "sideName"
-    ).textContent =
-      fullName;
-
-    document.getElementById(
-      "sideEmail"
-    ).textContent =
-      user.email || "";
-
-
-    /* REFERRAL CODE */
-
-    const referralCode =
-      profile?.referral_code || "";
-
-    let referralLink = "";
-
-    if(referralCode){
-
-      referralLink =
-        window.location.origin +
-        window.location.pathname
-          .replace(
-            "referrals.html",
-            "signup.html"
-          ) +
-        "?ref=" +
-        encodeURIComponent(
-          referralCode
-        );
-
-    }
-
-
-    /* REFERRALS */
-
-    const {
-      data:referrals,
-      error:referralError
-    } =
-      await db
-        .from("referrals")
-        .select(
-          "id,referrer_id,referred_user_id"
-        )
-        .eq(
-          "referrer_id",
-          user.id
-        );
-
-    if(referralError){
-
-      throw referralError;
-
-    }
-
-    const referralRows =
-      referrals || [];
-
-
-    /* REFERRED USER IDS */
-
-    const referredIds =
-      referralRows
-        .map(
-          row =>
-            row.referred_user_id
-        )
-        .filter(Boolean);
-
-
-    /* REFERRED PROFILES */
-
-    let referredProfiles = [];
-
-    if(referredIds.length){
-
-      const {
-        data,
-        error
-      } =
-        await db
-          .from("profiles")
-          .select(
-            "id,full_name,country"
-          )
-          .in(
-            "id",
-            referredIds
-          );
-
-      if(error){
-
-        console.error(
-          "Referred profile error:",
-          error
-        );
-
-      }else{
-
-        referredProfiles =
-          data || [];
-
-      }
-
-    }
-
-
-    /* REFERRAL EARNINGS */
-
-    const {
-      data:rewardRows,
-      error:rewardError
-    } =
-      await db
-        .from("wallet_transactions")
-        .select(
-          "id,amount,description,created_at"
-        )
-        .eq(
-          "user_id",
-          user.id
-        )
-        .eq(
-          "type",
-          "referral_reward"
-        )
-        .order(
-          "created_at",
-          {
-            ascending:false
-          }
-        );
-
-    if(rewardError){
-
-      console.error(
-        "Referral reward error:",
-        rewardError
-      );
-
-    }
-
-    const rewards =
-      rewardRows || [];
-
-
-    /* TOTALS */
-
-    const totalReferrals =
-      referralRows.length;
-
-    const totalReferralEarnings =
-      rewards.reduce(
-        function(total,row){
-
-          return total +
-            Number(
-              row.amount || 0
-            );
-
-        },
-        0
-      );
-
-    const qualifiedReferrals =
-      Math.min(
-        rewards.length,
-        totalReferrals
-      );
-
-    const pendingReferrals =
-      Math.max(
-        totalReferrals -
-        qualifiedReferrals,
-        0
-      );
-
-
-    /* RENDER */
-
-    page.className = "";
-
-    page.innerHTML = `
-
-      <div class="page-heading">
-
-        <h2>
-          Referrals
-        </h2>
-
-        <p>
-          Invite people to TallyBuck and earn referral rewards.
-        </p>
-
+  const list = [
+    { icon:TROPHY, title:"First Survey",     text:"Complete your first survey", done:(approved || 0) >= 1 },
+    { icon:CASH,   title:"First $5 Cashout", text:"Cash out your first $5",     done:paid },
+    { icon:TARGET, title:"10 Surveys",       text:"Complete 10 surveys",        done:(approved || 0) >= 10 }
+  ];
+
+  $("achievements").innerHTML = list.map(a => `
+    <div class="ach tb-card ${a.done ? "" : "locked"}">
+      <div class="ach-ic">${a.icon}</div>
+      <div class="ach-info">
+        <b>${esc(a.title)}</b>
+        <span>${esc(a.text)}</span>
       </div>
-
-
-      <div class="referral-hero">
-
-        <div class="hero-icon">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2">
-
-            <circle cx="9" cy="8" r="3"/>
-            <circle cx="17" cy="10" r="3"/>
-
-            <path
-              d="M3 20c0-3 2-5 6-5s6 2 6 5"/>
-
-            <path
-              d="M14 16c4 0 6 1.5 7 4"/>
-
-          </svg>
-
-        </div>
-
-        <h3>
-          Invite friends & earn
-        </h3>
-
-        <p>
-          Share your personal referral link.
-          You earn <strong>$0.10</strong> after
-          a referred user completes at least one
-          eligible and verified task.
-        </p>
-
-
-        <div class="code-box">
-
-          <div class="code-label">
-            Your Referral Code
-          </div>
-
-          <div class="code-row">
-
-            <div class="referral-code">
-
-              ${
-                referralCode
-                  ? escapeHtml(referralCode)
-                  : "Not available"
-              }
-
-            </div>
-
-            <button
-              class="copy-btn"
-              id="copyCodeBtn">
-
-              Copy
-
-            </button>
-
-          </div>
-
-
-          <div class="link-box">
-
-            <div class="code-label">
-              Your Referral Link
-            </div>
-
-            <div class="link-input-wrap">
-
-              <input
-                class="link-input"
-                id="referralLinkInput"
-                value="${escapeHtml(referralLink)}"
-                readonly>
-
-              <button
-                class="copy-link-btn"
-                id="copyLinkBtn">
-
-                Copy Link
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div class="stats">
-
-        <div class="stat-card">
-
-          <div class="stat-icon">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-
-              <circle cx="9" cy="8" r="3"/>
-              <circle cx="17" cy="10" r="3"/>
-
-              <path
-                d="M3 20c0-3 2-5 6-5s6 2 6 5"/>
-
-              <path
-                d="M14 16c4 0 6 1.5 7 4"/>
-
-            </svg>
-
-          </div>
-
-          <div class="stat-label">
-            Total Referrals
-          </div>
-
-          <div class="stat-value">
-            ${totalReferrals}
-          </div>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <div class="stat-icon">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-
-              <path d="M20 6 9 17l-5-5"/>
-
-            </svg>
-
-          </div>
-
-          <div class="stat-label">
-            Qualified
-          </div>
-
-          <div class="stat-value">
-            ${qualifiedReferrals}
-          </div>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <div class="stat-icon">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-
-              <circle
-                cx="12"
-                cy="12"
-                r="8"/>
-
-              <path d="M12 8v8"/>
-
-              <path
-                d="M9.5 10c0-1.2 1-2 2.5-2s2.5.8 2.5 2-1 2-2.5 2-2.5.8-2.5 2 1 2 2.5 2 2.5-.8 2.5-2"/>
-
-            </svg>
-
-          </div>
-
-          <div class="stat-label">
-            Referral Earnings
-          </div>
-
-          <div class="stat-value green-text">
-            $${totalReferralEarnings.toFixed(2)}
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div class="section">
-
-        <div class="section-title">
-
-          <h3>
-            Your Referrals
-          </h3>
-
-          <span>
-            ${totalReferrals} total
-          </span>
-
-        </div>
-
-        <div class="referral-list">
-
-          ${
-            referralRows.length
-            ? referralRows.map(
-                function(row,index){
-
-                  const referred =
-                    referredProfiles.find(
-                      profile =>
-                        profile.id ===
-                        row.referred_user_id
-                    );
-
-                  const name =
-                    referred?.full_name ||
-                    "TallyBuck User";
-
-                  const country =
-                    referred?.country ||
-                    "Country unavailable";
-
-                  const qualified =
-                    index <
-                    qualifiedReferrals;
-
-                  return `
-
-                    <div class="referral-row">
-
-                      <div class="referral-user">
-
-                        <div class="referral-avatar">
-
-                          ${escapeHtml(
-                            getInitials(name)
-                          )}
-
-                        </div>
-
-                        <div>
-
-                          <div class="referral-name">
-
-                            ${escapeHtml(name)}
-
-                          </div>
-
-                          <div class="referral-country">
-
-                            ${escapeHtml(country)}
-
-                          </div>
-
-                        </div>
-
-                      </div>
-
-
-                      <div
-                        class="referral-status ${
-                          qualified
-                            ? "status-qualified"
-                            : "status-pending"
-                        }">
-
-                        ${
-                          qualified
-                            ? "Qualified"
-                            : "Pending"
-                        }
-
-                      </div>
-
-                    </div>
-
-                  `;
-
-                }
-              ).join("")
-            : `
-
-              <div class="empty">
-
-                You don't have any referrals yet.
-
-                <br><br>
-
-                Share your referral link above
-                to start earning.
-
-              </div>
-
-            `
-          }
-
-        </div>
-
-      </div>
-
-
-      <div class="section">
-
-        <div class="section-title">
-
-          <h3>
-            Referral Progress
-          </h3>
-
-          <span>
-            ${pendingReferrals} pending
-          </span>
-
-        </div>
-
-
-        <div class="steps">
-
-          <div class="step">
-
-            <div class="step-number">
-              1
-            </div>
-
-            <div>
-
-              <strong>
-                Share your referral link
-              </strong>
-
-              <span>
-                Send your personal link to friends
-                and other people.
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="step">
-
-            <div class="step-number">
-              2
-            </div>
-
-            <div>
-
-              <strong>
-                They create an account
-              </strong>
-
-              <span>
-                Their account is connected to your
-                referral automatically.
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="step">
-
-            <div class="step-number">
-              3
-            </div>
-
-            <div>
-
-              <strong>
-                They complete an eligible task
-              </strong>
-
-              <span>
-                The task must be eligible and
-                verified before the referral reward
-                is credited.
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="step">
-
-            <div class="step-number">
-              4
-            </div>
-
-            <div>
-
-              <strong>
-                You earn $0.10
-              </strong>
-
-              <span>
-                Your referral reward is credited
-                to your TallyBuck wallet.
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    `;
-
-
-    /* COPY CODE */
-
-    document
-      .getElementById("copyCodeBtn")
-      .addEventListener(
-        "click",
-        function(){
-
-          if(!referralCode){
-
-            alert(
-              "Referral code is not available."
-            );
-
-            return;
-
-          }
-
-          copyText(
-            referralCode
-          );
-
-        }
-      );
-
-
-    /* COPY LINK */
-
-    document
-      .getElementById("copyLinkBtn")
-      .addEventListener(
-        "click",
-        function(){
-
-          if(!referralLink){
-
-            alert(
-              "Referral link is not available."
-            );
-
-            return;
-
-          }
-
-          copyText(
-            referralLink
-          );
-
-        }
-      );
-
-  }catch(error){
-
-    console.error(
-      "Referral page error:",
-      error
-    );
-
-    page.className =
-      "error";
-
-    page.innerHTML = `
-      Unable to load referrals.
-      <br><br>
-      Please refresh the page.
-    `;
-
-  }
-
+      ${a.done
+        ? '<span class="pill">Completed</span>'
+        : '<span class="lock">' + LOCK + 'Locked</span>'}
+    </div>`).join("");
 }
 
 
-/* =========================================================
-   AUTH STATE
-========================================================= */
+/* ---------- events + start ---------- */
 
-db.auth.onAuthStateChange(
-  function(event,session){
+$("shareBtn").addEventListener("click", share);
+$("refLink").addEventListener("click", () => { if(referralLink){ copyText(referralLink, "Your link"); } });
+$("copyCode").addEventListener("click", () => { if(referralCode){ copyText(referralCode, "Your code"); } });
+$("claimBtn").addEventListener("click", claimDaily);
 
-    if(
-      event === "SIGNED_OUT" ||
-      !session
-    ){
+$("refreshBtn").addEventListener("click", async function(){
+  const b = $("refreshBtn");
+  b.classList.add("spin");
 
-      location.href =
-        "login.html";
+  await Promise.all([loadBalance(), loadReferral(), loadAchievements()]);
 
-    }
+  setTimeout(() => b.classList.remove("spin"), 700);
+});
 
-  }
-);
+(async function start(){
+  TB.shell("TallyBuck Rewards","referrals");
 
+  user = await TB.requireUser();
+  if(!user){ return; }
 
-/* =========================================================
-   START
-========================================================= */
+  TB.initNotifications(user);
 
-loadReferrals();
+  setupDaily();
 
-loadNotifications();
-
+  loadBalance();
+  loadReferral();
+  loadAchievements();
+})();
 </script>
-
 </body>
 </html>
