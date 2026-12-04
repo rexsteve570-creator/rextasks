@@ -3,2089 +3,522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TallyBuck — Make Money From Home</title>
-<meta name="description" content="Turn your free time into real cash with TallyBuck. Complete surveys, app installs and offers, then cash out your rewards.">
-
+<meta name="theme-color" content="#ffffff">
+<title>TallyBuck — Earn Real Cash For Playing Games & Taking Surveys</title>
+<meta name="description" content="Complete surveys, game offers and simple tasks on TallyBuck, then cash out your rewards. Free to join, cash out from $5.">
 <style>
-:root{
-  --bg:#06100c;
-  --bg2:#0a1711;
-  --card:#0d1f16;
-  --card2:#10271b;
-  --green:#27d17f;
-  --green2:#19a965;
-  --green3:#65e9a7;
-  --text:#f5faf7;
-  --muted:#9cafa4;
-  --line:rgba(255,255,255,.09);
-  --gold:#d7ad55;
-  --white:#fff;
-  --danger:#ff7474;
-}
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(circle at 80% 0%,rgba(39,209,127,.12),transparent 28%),
-    radial-gradient(circle at 10% 30%,rgba(39,209,127,.07),transparent 25%),
-    var(--bg);
-  color:var(--text);
-  line-height:1.6;
-  overflow-x:hidden;
-}
-
-body.modal-open{
-  overflow:hidden;
-}
-
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-button{
-  font:inherit;
-}
-
-.container{
-  width:min(1160px,calc(100% - 32px));
-  margin:auto;
-}
-
-/* HEADER */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(6,16,12,.84);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav{
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-}
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:21px;
-  font-weight:850;
-  letter-spacing:-.5px;
-}
-
-.logo-mark{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  color:#03130b;
-  background:linear-gradient(145deg,#35e58e,#0d8f55);
-  box-shadow:0 8px 28px rgba(39,209,127,.22);
-}
-
-.logo-mark svg{
-  width:21px;
-  height:21px;
-}
-
-.nav-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.btn{
-  border:0;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:46px;
-  padding:0 19px;
-  border-radius:13px;
-  font-weight:750;
-  transition:.2s ease;
-}
-
-.btn:hover{
-  transform:translateY(-2px);
-}
-
-.btn-primary{
-  color:#03130b;
-  background:linear-gradient(135deg,#4ae99a,#19b86c);
-  box-shadow:0 10px 30px rgba(39,209,127,.18);
-}
-
-.btn-dark{
-  color:var(--text);
-  background:#0d1d15;
-  border:1px solid var(--line);
-}
-
-.btn-large{
-  min-height:54px;
-  padding:0 25px;
-  border-radius:15px;
-}
-
-.btn-full{
-  width:100%;
-}
-
-/* HERO */
-
-.hero{
-  padding:78px 0 55px;
-  overflow:hidden;
-}
-
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.02fr .98fr;
-  align-items:center;
-  gap:58px;
-}
-
-.badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 14px;
-  border-radius:999px;
-  background:rgba(39,209,127,.08);
-  border:1px solid rgba(39,209,127,.24);
-  color:var(--green3);
-  font-size:13px;
-  font-weight:850;
-  margin-bottom:21px;
-  animation:badgePulse 2.4s ease-in-out infinite;
-}
-
-.badge-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 12px var(--green);
-}
-
-@keyframes badgePulse{
-  0%,100%{
-    transform:scale(1);
-  }
-  50%{
-    transform:scale(1.035);
-  }
-}
-
-.hero h1{
-  font-size:clamp(46px,6vw,76px);
-  line-height:1.01;
-  letter-spacing:-4px;
-  max-width:700px;
-}
-
-.hero h1 span{
-  color:#42df91;
-}
-
-.hero-text{
-  color:#a9bbb2;
-  font-size:18px;
-  max-width:570px;
-  margin:23px 0 29px;
-}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:11px;
-}
-
-.hero-trust{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-top:20px;
-  color:#8ea298;
-  font-size:13px;
-}
-
-.trust-stars{
-  color:#f2c95c;
-  letter-spacing:2px;
-  font-size:15px;
-}
-
-.hero-note{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.hero-note svg{
-  color:var(--green3);
-}
-
-/* HERO IMAGE */
-
-.hero-image-wrap{
-  position:relative;
-  min-height:510px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.hero-image{
-  width:min(455px,100%);
-  height:500px;
-  object-fit:cover;
-  border-radius:32px;
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:
-    0 35px 80px rgba(0,0,0,.45),
-    0 0 60px rgba(39,209,127,.08);
-  filter:saturate(.92);
-}
-
-.hero-overlay{
-  position:absolute;
-  left:-8px;
-  bottom:35px;
-  min-width:190px;
-  padding:16px 18px;
-  border-radius:18px;
-  background:rgba(10,28,19,.94);
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:0 20px 45px rgba(0,0,0,.35);
-  backdrop-filter:blur(15px);
-}
-
-.hero-overlay-top{
-  color:#83988e;
-  font-size:11px;
-}
-
-.hero-overlay-value{
-  color:#55e69b;
-  font-size:25px;
-  font-weight:850;
-  margin-top:2px;
-}
-
-.hero-floating{
-  position:absolute;
-  right:-5px;
-  top:45px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 15px;
-  border-radius:15px;
-  background:rgba(10,28,19,.94);
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:0 20px 45px rgba(0,0,0,.35);
-  backdrop-filter:blur(15px);
-}
-
-.hero-floating-icon{
-  width:36px;
-  height:36px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  background:rgba(39,209,127,.1);
-  color:var(--green3);
-}
-
-/* SECTION */
-
-section{
-  padding:88px 0;
-}
-
-.section-heading{
-  max-width:690px;
-  margin-bottom:42px;
-}
-
-.section-heading .label{
-  color:#42df91;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-weight:850;
-  margin-bottom:9px;
-}
-
-.section-heading h2{
-  font-size:clamp(32px,5vw,52px);
-  line-height:1.08;
-  letter-spacing:-2px;
-}
-
-.section-heading p{
-  color:#91a69a;
-  margin-top:14px;
-}
-
-/* TRUST */
-
-.trust-section{
-  padding-top:35px;
-  padding-bottom:70px;
-}
-
-.trust-grid{
-  display:grid;
-  grid-template-columns:1.2fr repeat(3,1fr);
-  border:1px solid var(--line);
-  border-radius:23px;
-  background:linear-gradient(145deg,#0d2016,#091710);
-  overflow:hidden;
-}
-
-.trust-item{
-  min-height:145px;
-  padding:25px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  border-right:1px solid var(--line);
-}
-
-.trust-item:last-child{
-  border-right:0;
-}
-
-.rating{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
-.rating-number{
-  font-size:31px;
-  font-weight:900;
-}
-
-.stars{
-  color:#f2c95c;
-  letter-spacing:1px;
-  font-size:14px;
-}
-
-.trust-label{
-  color:#84988e;
-  font-size:13px;
-  margin-top:3px;
-}
-
-.counter{
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-
-.counter-label{
-  color:#84988e;
-  font-size:13px;
-  margin-top:3px;
-}
-
-/* THREE STEPS */
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-
-.step{
-  position:relative;
-  padding:28px;
-  border-radius:21px;
-  border:1px solid var(--line);
-  background:#0b1b13;
-  overflow:hidden;
-}
-
-.step-number{
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  color:#03130b;
-  background:linear-gradient(145deg,#48e697,#1bb76c);
-  font-size:14px;
-  font-weight:900;
-  margin-bottom:25px;
-}
-
-.step h3{
-  font-size:19px;
-  margin-bottom:7px;
-}
-
-.step p{
-  color:#8fa298;
-  font-size:14px;
-}
-
-/* EARNING PORTALS */
-
-.earning-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-
-.earning-card{
-  overflow:hidden;
-  border-radius:22px;
-  background:#0b1b13;
-  border:1px solid var(--line);
-  transition:.25s ease;
-}
-
-.earning-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(39,209,127,.25);
-}
-
-.earning-image{
-  width:100%;
-  height:215px;
-  object-fit:cover;
-  display:block;
-  filter:saturate(.85);
-}
-
-.earning-content{
-  padding:22px;
-}
-
-.earning-icon{
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  color:#49e39a;
-  background:rgba(39,209,127,.08);
-  margin-bottom:15px;
-}
-
-.earning-card h3{
-  font-size:19px;
-  margin-bottom:7px;
-}
-
-.earning-card p{
-  color:#8fa298;
-  font-size:14px;
-}
-
-/* CASHOUT */
-
-.cashout-box{
-  padding:42px;
-  border-radius:28px;
-  border:1px solid rgba(39,209,127,.18);
-  background:
-    radial-gradient(circle at 85% 10%,rgba(39,209,127,.12),transparent 35%),
-    linear-gradient(135deg,#0e2418,#091710);
-}
-
-.cashout-head{
-  max-width:670px;
-  margin-bottom:30px;
-}
-
-.cashout-head h2{
-  font-size:clamp(32px,5vw,52px);
-  line-height:1.08;
-  letter-spacing:-2px;
-}
-
-.cashout-head p{
-  color:#91a69a;
-  margin-top:12px;
-}
-
-.cashout-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-}
-
-.cashout-card{
-  padding:27px;
-  border-radius:21px;
-  background:rgba(4,16,10,.5);
-  border:1px solid var(--line);
-}
-
-.cashout-icon{
-  width:49px;
-  height:49px;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:rgba(39,209,127,.09);
-  color:var(--green3);
-  margin-bottom:17px;
-}
-
-.cashout-card h3{
-  font-size:20px;
-}
-
-.cashout-card p{
-  color:#8fa298;
-  font-size:14px;
-  margin-top:6px;
-}
-
-.method-logos{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:20px;
-}
-
-.method{
-  height:38px;
-  padding:0 11px;
-  border-radius:9px;
-  display:flex;
-  align-items:center;
-  gap:7px;
-  background:#10251a;
-  border:1px solid var(--line);
-  color:#dcebe3;
-  font-size:11px;
-  font-weight:750;
-}
-
-.method-symbol{
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#173c29;
-  color:#5eeaa2;
-  font-size:10px;
-  font-weight:900;
-}
-
-.minimum{
-  display:inline-flex;
-  margin-top:19px;
-  padding:7px 10px;
-  border-radius:8px;
-  color:#65e9a7;
-  background:rgba(39,209,127,.07);
-  font-size:12px;
-  font-weight:800;
-}
-
-/* LIVE FEED */
-
-.feed-section{
-  padding-top:35px;
-  padding-bottom:40px;
-}
-
-.feed{
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:#0b1b13;
-  overflow:hidden;
-  white-space:nowrap;
-}
-
-.feed-track{
-  display:inline-flex;
-  min-width:100%;
-  animation:feedMove 25s linear infinite;
-}
-
-.feed-item{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:15px 28px;
-  color:#9aada4;
-  font-size:13px;
-}
-
-.feed-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 10px rgba(39,209,127,.7);
-}
-
-.feed strong{
-  color:#f1faf5;
-}
-
-@keyframes feedMove{
-  from{
-    transform:translateX(0);
-  }
-  to{
-    transform:translateX(-35%);
-  }
-}
-
-/* REVIEWS */
-
-.review-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-
-.review{
-  padding:23px;
-  border-radius:20px;
-  background:#0b1b13;
-  border:1px solid var(--line);
-}
-
-.review-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.review-photo{
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  object-fit:cover;
-}
-
-.review-name{
-  font-weight:800;
-  font-size:14px;
-}
-
-.review-earned{
-  color:#58e49b;
-  font-size:12px;
-  margin-top:1px;
-}
-
-.review-stars{
-  color:#f2c95c;
-  letter-spacing:1px;
-  font-size:12px;
-  margin-top:17px;
-}
-
-.review-text{
-  color:#94a79e;
-  font-size:13px;
-  margin-top:10px;
-}
-
-/* REFERRAL */
-
-.referral{
-  padding:50px;
-  border-radius:28px;
-  border:1px solid rgba(39,209,127,.18);
-  background:
-    radial-gradient(circle at 80% 20%,rgba(39,209,127,.12),transparent 35%),
-    linear-gradient(135deg,#0e2418,#091710);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-}
-
-.referral h2{
-  font-size:clamp(30px,4vw,46px);
-  letter-spacing:-2px;
-  line-height:1.1;
-}
-
-.referral p{
-  color:#91a69a;
-  margin-top:11px;
-  max-width:580px;
-}
-
-.referral-amount{
-  font-size:48px;
-  font-weight:900;
-  color:#50e39a;
-  white-space:nowrap;
-}
-
-/* FAQ */
-
-.faq{
-  max-width:820px;
-}
-
-details{
-  border-bottom:1px solid var(--line);
-  padding:20px 0;
-}
-
-summary{
-  cursor:pointer;
-  list-style:none;
-  font-weight:750;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-summary::-webkit-details-marker{
-  display:none;
-}
-
-summary:after{
-  content:"+";
-  color:#48df94;
-  font-size:23px;
-  font-weight:400;
-}
-
-details[open] summary:after{
-  content:"−";
-}
-
-details p{
-  color:#8fa298;
-  padding-top:12px;
-  font-size:14px;
-  max-width:720px;
-}
-
-/* FINAL CTA */
-
-.final{
-  padding:85px 0 110px;
-}
-
-.final-box{
-  text-align:center;
-  padding:72px 25px;
-  border-radius:30px;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(39,209,127,.16),transparent 45%),
-    #0b1b13;
-  border:1px solid var(--line);
-}
-
-.final-box h2{
-  font-size:clamp(37px,6vw,61px);
-  letter-spacing:-2.5px;
-  line-height:1.05;
-}
-
-.final-box p{
-  color:#91a69a;
-  max-width:600px;
-  margin:16px auto 28px;
-}
-
-.final-actions{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-/* FOOTER */
-
-footer{
-  border-top:1px solid var(--line);
-  padding:35px 0;
-}
-
-.footer-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.footer-links{
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-  color:#879a91;
-  font-size:13px;
-}
-
-.footer-links button{
-  background:none;
-  border:0;
-  color:inherit;
-  cursor:pointer;
-}
-
-.footer-bottom{
-  color:#5f7469;
-  font-size:12px;
-  margin-top:25px;
-}
-
-/* MODALS */
-
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:500;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:rgba(0,0,0,.72);
-  backdrop-filter:blur(10px);
-}
-
-.modal.active{
-  display:flex;
-}
-
-.modal-box{
-  width:min(720px,100%);
-  max-height:88vh;
-  overflow:auto;
-  background:#0c1d14;
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:28px;
-  box-shadow:0 30px 80px rgba(0,0,0,.5);
-}
-
-.modal-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:22px;
-}
-
-.modal-head h2{
-  font-size:25px;
-}
-
-.close{
-  width:38px;
-  height:38px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#10251a;
-  color:#fff;
-  cursor:pointer;
-  font-size:20px;
-}
-
-.modal-box h3{
-  font-size:16px;
-  margin:22px 0 7px;
-}
-
-.modal-box p{
-  color:#91a69a;
-  font-size:14px;
-}
-
-/* MOBILE */
+:root{--g:#0a8f3e;--g2:#0d9f48;--ink:#0b3d22;--mint:#dff3e2;--soft:#eef8ee;--line:#d6e2d9;--muted:#5c6b61;--text:#10261b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+
+/* header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--g);font-size:30px;font-weight:800;letter-spacing:-1px}
+.logo svg{width:38px;height:38px}
+.links{display:flex;align-items:center;gap:26px;font-size:16px;font-weight:600}
+.links a:hover{color:var(--g)}
+.links .login{margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--g);border-radius:12px;padding:0 24px;min-height:52px;font-size:17px;font-weight:700;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--g);color:#fff}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--g)}
+.btn.small{min-height:44px;padding:0 20px;border-radius:99px;font-size:16px}
+.menu{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.menu svg{width:24px;height:24px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--soft),#fff);padding:64px 0 54px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.06;letter-spacing:-2.2px;color:var(--ink);font-weight:800}
+.hero p.lead{font-size:19px;color:#2d4a3a;margin:20px 0 26px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;font-size:16px}
+.ticks span{display:flex;align-items:center;gap:8px}
+.tick{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tick svg{width:15px;height:15px}
+
+/* phone card */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(330px,100%);background:#232b27;border-radius:34px;padding:14px;box-shadow:0 30px 60px rgba(11,61,34,.25)}
+.phone-top{display:flex;align-items:center;justify-content:space-between;color:#4fd17e;font-weight:800;font-size:20px;padding:4px 6px 12px}
+.phone-top .av{width:34px;height:34px;border-radius:50%;background:#e9eceb;color:#1f2a25;display:flex;align-items:center;justify-content:center}
+.phone-top .av svg{width:20px;height:20px}
+.panel{background:#fff;border-radius:22px;padding:16px}
+.panel small{color:var(--muted);font-size:13px}
+.panel .bal{font-size:32px;font-weight:800;color:#111;letter-spacing:-1px;margin:2px 0 12px}
+.panel .go{display:block;text-align:center;background:var(--g2);color:#fff;border-radius:10px;padding:12px;font-weight:700}
+.panel h4{font-size:17px;margin:18px 0 6px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef1ef}
+.item .ic{width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--g);display:flex;align-items:center;justify-content:center;flex:none}
+.item .ic svg{width:20px;height:20px}
+.item b{display:block;font-size:14px;line-height:1.2}
+.item span{font-size:12px;color:var(--muted)}
+.item em{margin-left:auto;font-style:normal;color:var(--g2);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* sections */
+section{padding:72px 0}
+.band{background:var(--mint)}
+h2.t{text-align:center;font-size:clamp(30px,4.4vw,42px);letter-spacing:-1.2px;color:var(--ink);font-weight:800;margin-bottom:10px}
+p.sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 36px;font-size:17px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 16px rgba(11,61,34,.08);display:flex;gap:14px}
+.num{width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.num svg{width:26px;height:26px}
+.num i{position:absolute;left:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--g);font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--g)}
+.step h3{font-size:19px;color:var(--ink);margin-bottom:4px}
+.step p{font-size:15px;color:#43574b}
+
+.earn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 4px 16px rgba(11,61,34,.06)}
+.card .big{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;background:var(--mint);color:var(--g);display:flex;align-items:center;justify-content:center}
+.card .big svg{width:42px;height:42px}
+.card h3{font-size:22px;color:var(--ink);margin-bottom:6px}
+.card p{font-size:15px;color:#43574b;margin-bottom:16px}
+.card .btn{min-height:42px;font-size:15px;padding:0 20px;border-radius:10px}
+
+.pay{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pm{background:#fff;border:1px solid var(--line);border-radius:14px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.pm .lg{height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:var(--ink)}
+.pm .lg img{width:38px;height:38px;object-fit:contain}
+.pm .lg svg{height:34px;width:auto;max-width:96px}
+.pm span{font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.2}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.fact{background:var(--g);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.fact b{display:block;font-size:19px}
+.fact span{font-size:14px;opacity:.95}
+
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--g);font-size:26px;font-weight:400;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:#43574b;padding-top:10px;font-size:16px}
+
+.final{text-align:center}
+.final .box{background:var(--ink);color:#fff;border-radius:26px;padding:56px 22px}
+.final h2{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin-bottom:10px}
+.final p{opacity:.9;max-width:520px;margin:0 auto 26px;font-size:17px}
+.final .btn.solid{background:#fff;color:var(--ink);border-color:#fff}
+
+footer{background:#2b3440;color:#d7dde4;padding:44px 0 26px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+footer .logo{color:#4fd17e;font-size:26px}
+footer .logo svg{width:32px;height:32px}
+footer p.tag{font-size:14px;margin-top:6px;color:#aeb8c2}
+footer h5{color:#fff;font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:7px;font-size:14px}
+footer ul button{background:none;border:0;color:inherit;font-size:14px;padding:0}
+footer a:hover,footer ul button:hover{color:#fff}
+.copy{border-top:1px solid #424c59;margin-top:28px;padding-top:18px;text-align:center;font-size:13px;color:#aeb8c2}
+
+/* modals */
+.modal{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.6)}
+.modal.on{display:flex}
+.mbox{width:min(640px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:20px;padding:24px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.mhead h2{font-size:24px;color:var(--ink)}
+.x{width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:22px}
+.mbox h3{font-size:16px;margin:16px 0 4px;color:var(--ink)}
+.mbox p{font-size:14.5px;color:#43574b}
 
 @media(max-width:900px){
-  .hero-grid{
-    grid-template-columns:1fr;
-    gap:30px;
-  }
-
-  .hero-image-wrap{
-    min-height:470px;
-  }
-
-  .hero-image{
-    width:min(520px,100%);
-  }
-
-  .trust-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .trust-item:nth-child(2){
-    border-right:0;
-  }
-
-  .trust-item:nth-child(-n+2){
-    border-bottom:1px solid var(--line);
-  }
-
-  .earning-grid{
-    grid-template-columns:1fr;
-  }
-
-  .review-grid{
-    grid-template-columns:1fr 1fr;
-  }
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .steps,.earn{grid-template-columns:1fr}
+  .pay{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .menu{display:inline-flex;align-items:center;justify-content:center}
+  .links{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px}
+  .links.open{display:flex}
+  .links a{padding:14px 4px;border-bottom:1px solid #eef1ef}
+  .links .btn{margin-top:12px;border-bottom:2px solid var(--g)}
+  .links .login{margin-left:0}
 }
-
-@media(max-width:820px){
-  .container{
-    width:min(100% - 24px,620px);
-  }
-
-  .nav{
-    height:66px;
-  }
-
-  .logo{
-    font-size:19px;
-  }
-
-  .logo-mark{
-    width:35px;
-    height:35px;
-  }
-
-  .nav-actions{
-    gap:6px;
-  }
-
-  .nav-actions .btn{
-    min-height:39px;
-    padding:0 11px;
-    font-size:12px;
-    border-radius:10px;
-  }
-
-  .hero{
-    padding:55px 0 35px;
-  }
-
-  .hero h1{
-    font-size:48px;
-    letter-spacing:-3px;
-  }
-
-  .hero-text{
-    font-size:16px;
-  }
-
-  .hero-image{
-    height:460px;
-  }
-
-  section{
-    padding:65px 0;
-  }
-
-  .steps{
-    grid-template-columns:1fr;
-  }
-
-  .cashout-grid{
-    grid-template-columns:1fr;
-  }
-
-  .cashout-box{
-    padding:30px 22px;
-  }
-
-  .referral{
-    padding:32px 22px;
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .footer-top{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-}
-
-@media(max-width:600px){
-  .trust-grid{
-    grid-template-columns:1fr;
-  }
-
-  .trust-item{
-    border-right:0;
-    border-bottom:1px solid var(--line);
-  }
-
-  .trust-item:last-child{
-    border-bottom:0;
-  }
-
-  .review-grid{
-    grid-template-columns:1fr;
-  }
-
-  .hero-image-wrap{
-    min-height:390px;
-  }
-
-  .hero-image{
-    height:390px;
-    border-radius:25px;
-  }
-
-  .hero-overlay{
-    left:-2px;
-    bottom:20px;
-  }
-
-  .hero-floating{
-    right:-2px;
-    top:18px;
-  }
-}
-
-@media(max-width:430px){
-  .nav-actions .start-btn{
-    display:none;
-  }
-
-  .hero h1{
-    font-size:42px;
-    letter-spacing:-2.5px;
-  }
-
-  .hero-actions{
-    display:grid;
-    grid-template-columns:1fr;
-  }
-
-  .hero-actions .btn{
-    width:100%;
-  }
-
-  .hero-image{
-    height:350px;
-  }
-
-  .hero-overlay{
-    transform:scale(.9);
-    transform-origin:left bottom;
-  }
-
-  .hero-floating{
-    transform:scale(.88);
-    transform-origin:right top;
-  }
-
-  .cashout-card{
-    padding:22px;
-  }
-
-  .final-box{
-    padding:55px 20px;
-  }
+@media(max-width:520px){
+  .logo{font-size:26px}
+  .hero{padding:40px 0 36px}
+  section{padding:54px 0}
+  .pay{grid-template-columns:repeat(2,1fr)}
+  .cta .btn{width:100%}
+  .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="container nav">
-
-    <a href="index.html" class="logo">
-      <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M7 8.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/>
-          <path d="M8 8.5V7a4 4 0 0 1 8 0v1.5"/>
-          <path d="M9 13h6"/>
-        </svg>
-      </span>
-      TallyBuck
+  <div class="wrap nav">
+    <a class="logo" href="index">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M24 8h16l-3 9H27z" fill="#0a8f3e"/><path d="M27 17c-9 4-17 13-17 25 0 9 6 14 22 14s22-5 22-14c0-12-8-21-17-25z" fill="#0a8f3e"/><text x="32" y="46" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="26" fill="#fff">T</text></svg>
+      <span>TallyBuck</span>
     </a>
 
-    <div class="nav-actions">
-      <a href="login.html" class="btn btn-dark">Log In</a>
-      <a href="signup.html" class="btn btn-primary start-btn">Start Earning</a>
-    </div>
+    <nav class="links" id="links">
+      <a href="#earn">Offers</a>
+      <a href="#how">How it works</a>
+      <a href="#payouts">Payouts</a>
+      <a href="#faq">FAQ</a>
+      <a class="login" href="login">Log In</a>
+      <a class="btn solid small" href="signup">Sign Up</a>
+    </nav>
 
+    <button class="menu" id="menuBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main>
 
 <!-- HERO -->
-
 <section class="hero">
-  <div class="container hero-grid">
+  <div class="wrap hero-grid">
 
     <div>
+      <h1>Earn Real Cash For Playing Games &amp; Taking Surveys</h1>
+      <p class="lead">Play games, complete surveys, get paid via PayPal, Amazon, Crypto and more.</p>
 
-      <div class="badge" id="bonusBadge">
-        <span class="badge-dot"></span>
-        $10 Sign-Up Bonus
-      </div>
-
-      <h1>
-        Make Money<br>
-        <span>From Home.</span>
-      </h1>
-
-      <p class="hero-text">
-        Turn your free time into real cash. Complete surveys,
-        install apps, finish simple offers and build your TallyBuck
-        rewards balance.
-      </p>
-
-      <div class="hero-actions">
-        <a href="signup.html" class="btn btn-primary btn-large">
-          Start Earning Now
-        </a>
-
-        <a href="#how-it-works" class="btn btn-dark btn-large">
-          How It Works
+      <div class="cta">
+        <a class="btn solid" href="signup">Get Started Free &rarr;</a>
+        <a class="btn line" id="appBtn" href="#" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download App
         </a>
       </div>
 
-      <div class="hero-trust">
-        <div class="rating">
-          <span class="rating-number">4.6</span>
-          <span class="trust-stars">★★★★★</span>
-        </div>
-
-        <span>Thousands of Reviews</span>
-
-        <span class="hero-note">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3 5 6v5c0 4.6 2.9 8.7 7 10 4.1-1.3 7-5.4 7-10V6l-7-3Z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-          Free to join
-        </span>
+      <div class="ticks">
+        <span><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></i> 100% Free</span>
+        <span>&bull; No purchase required</span>
+        <span>&bull; Cash out from $5</span>
       </div>
-
     </div>
 
-    <div class="hero-image-wrap">
-
-      <img
-        class="hero-image"
-        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85"
-        alt="Person using a smartphone and viewing online earnings"
-      >
-
-      <div class="hero-overlay">
-        <div class="hero-overlay-top">Available rewards</div>
-        <div class="hero-overlay-value">$24.50</div>
-      </div>
-
-      <div class="hero-floating">
-        <div class="hero-floating-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v18"/>
-            <path d="M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/>
-          </svg>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-top">
+          <span>TallyBuck</span>
+          <span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg></span>
         </div>
-        <div>
-          <div style="font-weight:800;font-size:13px;">Reward received</div>
-          <div style="color:#84988e;font-size:11px;">Just now</div>
-        </div>
-      </div>
+        <div class="panel">
+          <small>Your Balance</small>
+          <div class="bal">$0.00</div>
+          <a class="go" href="signup">Start Earning &rarr;</a>
 
-    </div>
+          <h4>Available Now</h4>
 
-  </div>
-</section>
+          <div class="item">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg></span>
+            <div><b>Paid Surveys</b><span>Share your opinion</span></div>
+            <em>Earn Bucks</em>
+          </div>
 
-<!-- TRUST -->
+          <div class="item">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><path d="M16 12h.01M18 14h.01"/></svg></span>
+            <div><b>Game Offers</b><span>Play and reach levels</span></div>
+            <em>Earn Bucks</em>
+          </div>
 
-<section class="trust-section">
-  <div class="container">
-
-    <div class="trust-grid">
-
-      <div class="trust-item">
-        <div class="rating">
-          <div class="rating-number">4.6</div>
-          <div>
-            <div class="stars">★★★★★</div>
-            <div class="trust-label">Thousands of Reviews</div>
+          <div class="item">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span>
+            <div><b>App Offers</b><span>Try new apps</span></div>
+            <em>Earn Bucks</em>
           </div>
         </div>
       </div>
-
-      <div class="trust-item">
-        <div class="counter" data-target="300000000">$0</div>
-        <div class="counter-label">Earned by Users</div>
-      </div>
-
-      <div class="trust-item">
-        <div class="counter">$24</div>
-        <div class="counter-label">Avg Cashout</div>
-      </div>
-
-      <div class="trust-item">
-        <div class="counter">17 Mins</div>
-        <div class="counter-label">Avg Time to First Cashout</div>
-      </div>
-
     </div>
 
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-
-<section id="how-it-works">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="label">How it works</div>
-      <h2>Three simple steps to get started.</h2>
-      <p>
-        Create your account, choose activities you like and
-        receive eligible rewards.
-      </p>
-    </div>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2 class="t">How it works</h2>
+    <p class="sub">Three simple steps to start earning.</p>
 
     <div class="steps">
-
       <div class="step">
-        <div class="step-number">01</div>
-        <h3>Sign Up</h3>
-        <p>
-          Create your free TallyBuck account and start exploring
-          available earning opportunities.
-        </p>
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2.500 20a7.500 7.500 0 0 1 15 0"/><path d="M19 8v6M16 11h6"/></svg><i>1</i></span>
+        <div><h3>Sign Up Free</h3><p>Create your free account in seconds. No credit card required.</p></div>
       </div>
-
       <div class="step">
-        <div class="step-number">02</div>
-        <h3>Complete Tasks</h3>
-        <p>
-          Choose tasks you like, follow their requirements and
-          complete them correctly.
-        </p>
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg><i>2</i></span>
+        <div><h3>Complete Offers &amp; Surveys</h3><p>Play games, answer surveys, and finish tasks to earn Bucks.</p></div>
       </div>
-
       <div class="step">
-        <div class="step-number">03</div>
-        <h3>Cash Out</h3>
-        <p>
-          Build your eligible balance and request a withdrawal
-          when you reach the required minimum.
-        </p>
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/></svg><i>3</i></span>
+        <div><h3>Cash Out $5 minimum</h3><p>Redeem to PayPal, Amazon, Crypto and more once you reach $5.</p></div>
       </div>
-
     </div>
-
   </div>
 </section>
 
-<!-- EARNING PORTALS -->
+<!-- WAYS TO EARN -->
+<section id="earn">
+  <div class="wrap">
+    <h2 class="t">Popular Ways to Earn</h2>
+    <p class="sub">Available activities depend on your country, device and eligibility.</p>
 
-<section>
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="label">Ways to earn</div>
-      <h2>Choose how you want to earn.</h2>
-      <p>
-        Available activities can vary according to eligibility,
-        location and device.
-      </p>
+    <div class="earn">
+      <div class="card">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg></div>
+        <h3>Paid Surveys</h3>
+        <p>Share your opinion in short surveys and earn Bucks.</p>
+        <a class="btn line" href="signup">Start Now &rarr;</a>
+      </div>
+      <div class="card">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><path d="M16 12h.01M18 14h.01"/></svg></div>
+        <h3>Game Offers</h3>
+        <p>Play games, reach levels and complete steps to get rewarded.</p>
+        <a class="btn line" href="signup">Start Now &rarr;</a>
+      </div>
+      <div class="card">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18h2"/><path d="m9.500 9 2 2 3.500-4"/></svg></div>
+        <h3>App Offers</h3>
+        <p>Try new apps and finish simple requirements for rewards.</p>
+        <a class="btn line" href="signup">Start Now &rarr;</a>
+      </div>
     </div>
-
-    <div class="earning-grid">
-
-      <div class="earning-card">
-
-        <img
-          class="earning-image"
-          src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80"
-          alt="Person answering questions on a smartphone"
-          loading="lazy"
-        >
-
-        <div class="earning-content">
-
-          <div class="earning-icon">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 4h14v16H5z"/>
-              <path d="M8 8h8M8 12h6M8 16h4"/>
-            </svg>
-          </div>
-
-          <h3>PAID SURVEYS</h3>
-
-          <p>
-            Answer quick surveys in 5–30 minutes and earn.
-          </p>
-
-        </div>
-
-      </div>
-
-      <div class="earning-card">
-
-        <img
-          class="earning-image"
-          src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80"
-          alt="Person holding a smartphone"
-          loading="lazy"
-        >
-
-        <div class="earning-content">
-
-          <div class="earning-icon">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="6" y="3" width="12" height="18" rx="2"/>
-              <path d="M10 18h4"/>
-              <path d="m9 9 2 2 4-4"/>
-            </svg>
-          </div>
-
-          <h3>APP INSTALLS</h3>
-
-          <p>
-            Download and test new apps and complete their requirements.
-          </p>
-
-        </div>
-
-      </div>
-
-      <div class="earning-card">
-
-        <img
-          class="earning-image"
-          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80"
-          alt="Person excited while using a smartphone"
-          loading="lazy"
-        >
-
-        <div class="earning-content">
-
-          <div class="earning-icon">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 3v18"/>
-              <path d="M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/>
-            </svg>
-          </div>
-
-          <h3>OFFERS</h3>
-
-          <p>
-            Complete simple offers from our partners.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
   </div>
 </section>
 
-<!-- CASHOUT -->
+<!-- PAYOUTS -->
+<section class="band" id="payouts">
+  <div class="wrap">
+    <h2 class="t">Multiple Payout Options</h2>
+    <p class="sub">Choose how you want to get paid.</p>
 
-<section>
-  <div class="container">
+    <div class="pay" id="payGrid"></div>
 
-    <div class="cashout-box">
-
-      <div class="cashout-head">
-        <h2>Instant Cashouts</h2>
-        <p>
-          Request your eligible rewards through one of the
-          supported payout methods.
-        </p>
-      </div>
-
-      <div class="cashout-grid">
-
-        <div class="cashout-card">
-
-          <div class="cashout-icon">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 10h18"/>
-              <path d="M5 10v9M9 10v9M15 10v9M19 10v9"/>
-              <path d="M3 10 12 4l9 6"/>
-              <path d="M3 21h18"/>
-            </svg>
-          </div>
-
-          <h3>Bank Transfer</h3>
-
-          <p>
-            Direct to your bank account.
-          </p>
-
-          <div class="method-logos">
-
-            <div class="method">
-              <span class="method-symbol">O</span>
-              OPay
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">P</span>
-              PalmPay
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">K</span>
-              Kuda
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">G</span>
-              GTB
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">A</span>
-              Access
-            </div>
-
-          </div>
-
-          <span class="minimum">Min $10</span>
-
-        </div>
-
-        <div class="cashout-card">
-
-          <div class="cashout-icon">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M15 8.5c-.7-.7-1.7-1.1-3-1.1-1.7 0-3 1-3 2.2s1.2 2 3 2.4c1.8.4 3 1.1 3 2.4s-1.3 2.2-3 2.2c-1.3 0-2.4-.4-3.1-1.1"/>
-              <path d="M12 6v12"/>
-            </svg>
-          </div>
-
-          <h3>Crypto</h3>
-
-          <p>
-            Global Crypto Payout.
-          </p>
-
-          <div class="method-logos">
-
-            <div class="method">
-              <span class="method-symbol">₿</span>
-              Bitcoin
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">T</span>
-              USDT
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">Ξ</span>
-              Ethereum
-            </div>
-
-            <div class="method">
-              <span class="method-symbol">B</span>
-              BNB
-            </div>
-
-          </div>
-
-          <span class="minimum">Min $10</span>
-
-        </div>
-
-      </div>
-
+    <div class="facts">
+      <div class="fact"><b>Free to Join</b><span>No purchase required</span></div>
+      <div class="fact"><b>Cash out from $5</b><span>Low minimum payout</span></div>
+      <div class="fact"><b>Fast Payouts</b><span>Request your cash out anytime</span></div>
     </div>
-
-  </div>
-</section>
-
-<!-- LIVE FEED -->
-
-<section class="feed-section">
-  <div class="container">
-
-    <div class="feed">
-
-      <div class="feed-track">
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Alex</strong> just withdrew $24.50
-        </div>
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Michael</strong> just withdrew $18.20
-        </div>
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Sarah</strong> just withdrew $31.40
-        </div>
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Daniel</strong> just withdrew $15.75
-        </div>
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Alex</strong> just withdrew $24.50
-        </div>
-
-        <div class="feed-item">
-          <span class="feed-dot"></span>
-          <strong>Michael</strong> just withdrew $18.20
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- REVIEWS -->
-
-<section>
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="label">Reviews</div>
-      <h2>People are earning with TallyBuck.</h2>
-      <p>
-        Examples of the type of experience users can have when
-        completing eligible activities.
-      </p>
-    </div>
-
-    <div class="review-grid">
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex">
-          <div>
-            <div class="review-name">Alex Johnson</div>
-            <div class="review-earned">$84.20 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          I like how simple it is to find tasks and keep track of my rewards.
-        </p>
-      </div>
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily">
-          <div>
-            <div class="review-name">Emily Carter</div>
-            <div class="review-earned">$126.50 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          The dashboard makes it easy to see what I have completed and what I earned.
-        </p>
-      </div>
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/men/46.jpg" alt="Michael">
-          <div>
-            <div class="review-name">Michael Davis</div>
-            <div class="review-earned">$59.80 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          I started with a few activities and gradually built up my balance.
-        </p>
-      </div>
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Jessica">
-          <div>
-            <div class="review-name">Jessica Miller</div>
-            <div class="review-earned">$92.35 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          There are different ways to earn, so I can choose activities that fit my time.
-        </p>
-      </div>
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/men/68.jpg" alt="David">
-          <div>
-            <div class="review-name">David Wilson</div>
-            <div class="review-earned">$147.90 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          I appreciate having my completed activities and rewards in one place.
-        </p>
-      </div>
-
-      <div class="review">
-        <div class="review-top">
-          <img class="review-photo" src="https://randomuser.me/api/portraits/women/33.jpg" alt="Sarah">
-          <div>
-            <div class="review-name">Sarah Thompson</div>
-            <div class="review-earned">$73.60 earned</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">
-          The sign-up process was straightforward and I could start exploring quickly.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- REFERRAL -->
-
-<section>
-  <div class="container">
-
-    <div class="referral">
-
-      <div>
-        <div class="section-heading" style="margin:0">
-          <div class="label">Refer & Earn</div>
-          <h2>Invite people you know.</h2>
-          <p>
-            When an eligible referred user completes a verified task,
-            the applicable referral reward can be credited.
-          </p>
-        </div>
-      </div>
-
-      <div class="referral-amount">$0.10</div>
-
-    </div>
-
   </div>
 </section>
 
 <!-- FAQ -->
-
-<section>
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="label">FAQ</div>
-      <h2>Questions, answered.</h2>
-    </div>
+<section id="faq">
+  <div class="wrap">
+    <h2 class="t">Questions, answered</h2>
+    <p class="sub">Quick answers about TallyBuck.</p>
 
     <div class="faq">
-
       <details>
         <summary>What is TallyBuck?</summary>
-        <p>
-          TallyBuck is a rewards platform where registered users
-          can discover and complete eligible activities for rewards.
-        </p>
+        <p>TallyBuck is a rewards platform where registered users can discover and complete eligible activities, such as surveys, game offers and app offers, to earn Bucks.</p>
       </details>
-
+      <details>
+        <summary>How much is a Buck worth?</summary>
+        <p>1 Buck is worth $0.01, so 100 Bucks equals $1.00.</p>
+      </details>
       <details>
         <summary>How do I start earning?</summary>
-        <p>
-          Create a free account, sign in and open the Earn Tasks
-          section to see activities currently available to you.
-        </p>
+        <p>Create a free account, complete your profile, then open Surveys to see the activities currently available to you.</p>
       </details>
-
       <details>
-        <summary>What kind of activities can I complete?</summary>
-        <p>
-          Depending on eligibility, available activities may include
-          surveys, app installs and other partner activities.
-        </p>
+        <summary>When do I get my reward?</summary>
+        <p>Once an activity is successfully verified, the reward is added to your TallyBuck balance. Rewards are not guaranteed if an activity is not completed as required.</p>
       </details>
-
       <details>
-        <summary>How do I receive my rewards?</summary>
-        <p>
-          Once an eligible activity is successfully verified,
-          the applicable reward is added to your TallyBuck balance.
-        </p>
+        <summary>What is the minimum cash out?</summary>
+        <p>You can cash out from $5.00 (500 Bucks). Payout methods, fees and review times may apply.</p>
       </details>
-
       <details>
-        <summary>What is the minimum cashout?</summary>
-        <p>
-          The minimum cashout shown on this landing page is $5.
-          Actual withdrawal availability and requirements are subject
-          to your account and the applicable payout method.
-        </p>
+        <summary>Is it really free?</summary>
+        <p>Yes. Joining is free and no purchase is required.</p>
       </details>
-
     </div>
-
   </div>
 </section>
 
-<!-- FINAL CTA -->
-
+<!-- FINAL -->
 <section class="final">
-  <div class="container">
-
-    <div class="final-box">
-
-      <h2>Join TallyBuck<br>Today.</h2>
-
-      <p>
-        Turn your free time into real cash. Create your account
-        and start exploring available earning opportunities.
-      </p>
-
-      <div class="final-actions">
-
-        <a href="signup.html" class="btn btn-primary btn-large">
-          Start Earning Now
-        </a>
-
-        <a href="login.html" class="btn btn-dark btn-large">
-          Log In
-        </a>
-
+  <div class="wrap">
+    <div class="box">
+      <h2>Start earning with TallyBuck today</h2>
+      <p>Create your free account and see what is available for you.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn solid" href="signup">Get Started Free &rarr;</a>
       </div>
-
     </div>
-
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container">
-
-    <div class="footer-top">
-
-      <a href="index.html" class="logo">
-        <span class="logo-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M7 8.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/>
-            <path d="M8 8.5V7a4 4 0 0 1 8 0v1.5"/>
-          </svg>
-        </span>
-        TallyBuck
-      </a>
-
-      <div class="footer-links">
-        <button onclick="openModal('termsModal')">Terms</button>
-        <button onclick="openModal('privacyModal')">Privacy</button>
-        <a href="https://t.me/tallybuck" target="_blank" rel="noopener">Telegram</a>
-        <a href="mailto:support@tallybuck.com">Support</a>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="index">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M24 8h16l-3 9H27z" fill="#4fd17e"/><path d="M27 17c-9 4-17 13-17 25 0 9 6 14 22 14s22-5 22-14c0-12-8-21-17-25z" fill="#4fd17e"/><text x="32" y="46" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="26" fill="#2b3440">T</text></svg>
+          <span>TallyBuck</span>
+        </a>
+        <p class="tag">Earn cash for your time.</p>
       </div>
-
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:support@tallybuck.com">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><button type="button" onclick="openModal('termsModal')">Terms</button></li>
+          <li><button type="button" onclick="openModal('privacyModal')">Privacy</button></li>
+          <li><a href="mailto:support@tallybuck.com">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Follow Us</h5>
+        <ul>
+          <li><a href="https://t.me/tallybuck" target="_blank" rel="noopener">Telegram</a></li>
+        </ul>
+      </div>
     </div>
-
-    <div class="footer-bottom">
-      © 2026 TallyBuck. All rights reserved.
-    </div>
-
+    <div class="copy">&copy; 2026 TallyBuck. All rights reserved. Earnings vary by user and activity.</div>
   </div>
 </footer>
 
-<!-- TERMS MODAL -->
-
+<!-- TERMS -->
 <div class="modal" id="termsModal">
-
-  <div class="modal-box">
-
-    <div class="modal-head">
-      <h2>Terms of Use</h2>
-      <button class="close" onclick="closeModal('termsModal')" aria-label="Close">×</button>
-    </div>
-
-    <p>
-      By using TallyBuck, you agree to use the platform lawfully
-      and follow the requirements associated with each activity.
-    </p>
-
+  <div class="mbox">
+    <div class="mhead"><h2>Terms of Use</h2><button class="x" onclick="closeModal('termsModal')" aria-label="Close">&times;</button></div>
+    <p>By using TallyBuck, you agree to use the platform lawfully and follow the requirements associated with each activity.</p>
     <h3>Account</h3>
-    <p>
-      You are responsible for keeping your account information
-      accurate and protecting access to your account.
-    </p>
-
+    <p>You are responsible for keeping your account information accurate and protecting access to your account.</p>
     <h3>Activities</h3>
-    <p>
-      Each task may have its own eligibility and completion
-      requirements. Completing an activity does not guarantee a
-      reward if the activity is not successfully verified.
-    </p>
-
+    <p>Each task may have its own eligibility and completion requirements. Completing an activity does not guarantee a reward if the activity is not successfully verified.</p>
     <h3>Rewards</h3>
-    <p>
-      Rewards are subject to verification. TallyBuck may reject
-      submissions that do not satisfy the applicable requirements.
-    </p>
-
+    <p>Rewards are subject to verification. TallyBuck may reject submissions that do not satisfy the applicable requirements.</p>
     <h3>Withdrawals</h3>
-    <p>
-      Withdrawal requests are subject to the minimum withdrawal
-      requirement, applicable fees, account status and review.
-    </p>
-
+    <p>Withdrawal requests are subject to the minimum withdrawal requirement, applicable fees, account status and review.</p>
     <h3>Prohibited activity</h3>
-    <p>
-      Fraud, manipulation, duplicate accounts, automated abuse,
-      false information and attempts to exploit the platform are
-      prohibited.
-    </p>
-
+    <p>Fraud, manipulation, duplicate accounts, automated abuse, false information and attempts to exploit the platform are prohibited.</p>
     <h3>Changes</h3>
-    <p>
-      TallyBuck may update these terms when necessary. Continued
-      use of the platform after changes means you accept the
-      updated terms.
-    </p>
-
+    <p>TallyBuck may update these terms when necessary. Continued use of the platform after changes means you accept the updated terms.</p>
   </div>
-
 </div>
 
-<!-- PRIVACY MODAL -->
-
+<!-- PRIVACY -->
 <div class="modal" id="privacyModal">
-
-  <div class="modal-box">
-
-    <div class="modal-head">
-      <h2>Privacy Policy</h2>
-      <button class="close" onclick="closeModal('privacyModal')" aria-label="Close">×</button>
-    </div>
-
-    <p>
-      TallyBuck respects your privacy and uses information required
-      to operate accounts, provide activities and process rewards.
-    </p>
-
+  <div class="mbox">
+    <div class="mhead"><h2>Privacy Policy</h2><button class="x" onclick="closeModal('privacyModal')" aria-label="Close">&times;</button></div>
+    <p>TallyBuck respects your privacy and uses information required to operate accounts, provide activities and process rewards.</p>
     <h3>Information we collect</h3>
-    <p>
-      Depending on how you use the platform, information may include
-      your name, email address, country, account information,
-      activity information and withdrawal details.
-    </p>
-
+    <p>Depending on how you use the platform, information may include your name, email address, country, account information, activity information and withdrawal details.</p>
     <h3>How information is used</h3>
-    <p>
-      Information may be used to operate your account, provide
-      eligible activities, verify submissions, prevent abuse,
-      process withdrawals and communicate important account updates.
-    </p>
-
+    <p>Information may be used to operate your account, provide eligible activities, verify submissions, prevent abuse, process withdrawals and communicate important account updates.</p>
     <h3>Service providers</h3>
-    <p>
-      Certain activities may be provided by third-party reward,
-      survey or offer partners. Those services may process
-      information according to their own privacy policies.
-    </p>
-
+    <p>Certain activities may be provided by third-party reward, survey or offer partners. Those services may process information according to their own privacy policies.</p>
     <h3>Security</h3>
-    <p>
-      We use reasonable technical and organizational measures to
-      protect account information, although no online service can
-      guarantee absolute security.
-    </p>
-
+    <p>We use reasonable technical and organizational measures to protect account information, although no online service can guarantee absolute security.</p>
     <h3>Your choices</h3>
-    <p>
-      You may contact support regarding questions about your account
-      information or privacy.
-    </p>
-
+    <p>You may contact support regarding questions about your account information or privacy.</p>
   </div>
-
 </div>
 
 <script>
+/* Put your Google Play link here when the app is published.
+   The Download App button stays hidden while this is empty. */
+const APP_URL = "";
 
-/* BONUS BADGE */
-
-const bonusBadge = document.getElementById("bonusBadge");
-
-let showingBonus = true;
-
-setInterval(() => {
-
-  showingBonus = !showingBonus;
-
-  bonusBadge.innerHTML = showingBonus
-    ? '<span class="badge-dot"></span>$10 Sign-Up Bonus'
-    : '<span class="badge-dot"></span>Win up to $250';
-
-}, 4500);
-
-
-/* EARNINGS COUNTER */
-
-const counter = document.querySelector("[data-target]");
-
-if(counter){
-
-  const target = Number(counter.dataset.target);
-
-  let started = false;
-
-  const animateCounter = () => {
-
-    if(started) return;
-
-    started = true;
-
-    const duration = 1900;
-    const start = performance.now();
-
-    function update(now){
-
-      const progress = Math.min((now - start) / duration,1);
-
-      const eased = 1 - Math.pow(1 - progress,3);
-
-      const value = Math.floor(target * eased);
-
-      if(value >= 1000000){
-        counter.textContent =
-          "$" + Math.floor(value / 1000000) + "M+";
-      }else{
-        counter.textContent =
-          "$" + value.toLocaleString();
-      }
-
-      if(progress < 1){
-        requestAnimationFrame(update);
-      }else{
-        counter.textContent = "$300M+";
-      }
-
-    }
-
-    requestAnimationFrame(update);
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-
-    if(entries[0].isIntersecting){
-      animateCounter();
-      observer.disconnect();
-    }
-
-  },{threshold:.35});
-
-  observer.observe(counter);
+if(APP_URL){
+  const b = document.getElementById("appBtn");
+  b.href = APP_URL;
+  b.hidden = false;
 }
 
 
-/* MODALS */
+/* ---------- mobile menu ---------- */
+
+const links = document.getElementById("links");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  links.classList.toggle("open");
+});
+
+links.addEventListener("click", e => {
+  if(e.target.closest("a")){ links.classList.remove("open"); }
+});
+
+
+/* ---------- payout options ---------- */
+
+const AMAZON = '<svg viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg" aria-label="Amazon"><text x="60" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="36" letter-spacing="-1.5" fill="#232F3E">amazon</text><path d="M24 36 Q58 52 94 35" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round"/><path d="M86 31.5 L95 34.6 L88.5 41" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const WALMART = '<svg viewBox="0 0 170 50" xmlns="http://www.w3.org/2000/svg" aria-label="Walmart"><g transform="translate(25,25)" fill="#FFC220"><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(60)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(120)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(180)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(240)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(300)"/></g><text x="54" y="34" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="30" letter-spacing="-.5" fill="#0071CE">Walmart</text></svg>';
+
+const METHODS = [
+  { name:"PayPal",      glyph:"P", slug:"paypal",     color:"0070BA" },
+  { name:"Venmo",       glyph:"V", slug:"venmo",      color:"008CFF" },
+  { name:"Amazon",      glyph:"a", big:AMAZON },
+  { name:"Visa Prepaid",glyph:"VISA", slug:"visa",    color:"1A1F71" },
+  { name:"USDT",        glyph:"₮", slug:"tether",     color:"26A17B" },
+  { name:"Bitcoin",     glyph:"₿", slug:"bitcoin",    color:"F7931A" },
+  { name:"Google Play", glyph:"▶", slug:"googleplay", color:"34A853" },
+  { name:"Apple",       glyph:"A", slug:"apple",      color:"000000" },
+  { name:"Walmart",     glyph:"W", big:WALMART },
+  { name:"Starbucks",   glyph:"S", slug:"starbucks",  color:"006241" }
+];
+
+function escAttr(v){
+  return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+}
+
+document.getElementById("payGrid").innerHTML = METHODS.map(m => `
+  <div class="pm">
+    <div class="lg">${
+      m.big
+        ? m.big
+        : `<img src="https://cdn.simpleicons.org/${m.slug}/${m.color}" alt="" loading="lazy" data-fallback="${escAttr(m.glyph)}">`
+    }</div>
+    <span>${escAttr(m.name)}</span>
+  </div>
+`).join("");
+
+document.querySelectorAll("img[data-fallback]").forEach(img => {
+  img.addEventListener("error", () => {
+    img.replaceWith(document.createTextNode(img.dataset.fallback));
+  }, { once:true });
+});
+
+
+/* ---------- modals ---------- */
 
 function openModal(id){
-
-  const modal = document.getElementById(id);
-
-  if(!modal) return;
-
-  modal.classList.add("active");
-
-  document.body.classList.add("modal-open");
+  document.getElementById(id).classList.add("on");
+  document.body.classList.add("lock");
 }
-
 
 function closeModal(id){
-
-  const modal = document.getElementById(id);
-
-  if(!modal) return;
-
-  modal.classList.remove("active");
-
-  if(!document.querySelector(".modal.active")){
-    document.body.classList.remove("modal-open");
-  }
+  document.getElementById(id).classList.remove("on");
+  if(!document.querySelector(".modal.on")){ document.body.classList.remove("lock"); }
 }
 
-
-/* CLOSE WHEN CLICKING OUTSIDE */
-
-document.querySelectorAll(".modal").forEach(modal => {
-
-  modal.addEventListener("click",function(event){
-
-    if(event.target === modal){
-      closeModal(modal.id);
-    }
-
-  });
-
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", e => { if(e.target === m){ closeModal(m.id); } });
 });
 
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown",function(event){
-
-  if(event.key === "Escape"){
-
-    document.querySelectorAll(".modal.active").forEach(modal => {
-      closeModal(modal.id);
-    });
-
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    document.querySelectorAll(".modal.on").forEach(m => closeModal(m.id));
   }
-
 });
-
 </script>
-
 </body>
 </html>
