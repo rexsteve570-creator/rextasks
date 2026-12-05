@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f9f4">
-<title>TallyBuck — Earn Bucks For Games, Apps & Surveys</title>
-<meta name="description" content="Play games, try apps and answer surveys on TallyBuck. Collect Bucks and cash out from $5 with PayPal, gift cards or crypto. Free to join.">
+<title>TallyBuck — Earn Rewards for Surveys, Games and App Offers</title>
+<meta name="description" content="TallyBuck gives eligible users access to surveys, game offers and app offers. Collect Bucks and cash out from $5 with PayPal, gift cards or cryptocurrency. Free to join.">
 <style>
-:root{--g:#0d9f48;--gd:#087a35;--ink:#0b3d22;--bg:#f4f9f4;--mint:#e2f3e6;--line:#d9e6dc;--muted:#566b5d;--text:#12281a;--gold:#f6c343}
+:root{--g:#0d9f48;--gd:#087a35;--ink:#0b3d22;--bg:#f4f9f4;--mint:#e2f3e6;--line:#d9e6dc;--muted:#566b5d;--text:#12281a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
@@ -40,13 +40,13 @@ button{cursor:pointer}
 .acts .b3d{min-height:44px;font-size:16px;padding:0 18px}
 
 /* type */
-h1.hero{font-size:clamp(34px,9.2vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1.6px;color:var(--ink);text-align:center;margin:44px 0 18px}
+h1.hero{font-size:clamp(32px,8.4vw,54px);line-height:1.1;font-weight:800;letter-spacing:-1.5px;color:var(--ink);text-align:center;margin:44px 0 18px}
 h1.hero span,h2 span,h3 span{color:var(--g)}
-p.lead{font-size:clamp(17px,4.4vw,21px);color:#38523f;text-align:center;max-width:560px;margin:0 auto}
-h2{font-size:clamp(28px,6.6vw,40px);line-height:1.12;letter-spacing:-1px;color:var(--ink);font-weight:800}
+p.lead{font-size:clamp(17px,4.2vw,20px);color:#38523f;text-align:center;max-width:600px;margin:0 auto}
+h2{font-size:clamp(27px,6.2vw,38px);line-height:1.14;letter-spacing:-1px;color:var(--ink);font-weight:800}
 h2.c,.c{text-align:center}
-.sub{color:var(--muted);font-size:17px;max-width:580px;margin:10px auto 0;text-align:center}
-.sec{padding:46px 0 6px}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin:10px auto 0;text-align:center}
+.sec{padding:52px 0 6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;margin:20px 0 28px}
 .pills span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--ink)}
 .note-s{font-size:13px;color:var(--muted);margin-top:10px}
@@ -54,7 +54,7 @@ h2.c,.c{text-align:center}
 /* cards */
 .card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 6px 22px rgba(11,61,34,.07)}
 .card+.card{margin-top:18px}
-.signup h3{font-size:26px;text-align:center;color:var(--ink);margin-bottom:18px;font-weight:800}
+.signup h3{font-size:25px;text-align:center;color:var(--ink);margin-bottom:18px;font-weight:800}
 .field{display:flex;align-items:center;gap:12px;background:#eef4ef;border:1.5px solid transparent;border-radius:14px;padding:0 16px;height:58px;margin-bottom:16px}
 .field:focus-within{border-color:var(--g);background:#fff}
 .field svg{width:26px;height:26px;color:#6b7f72;flex:none}
@@ -65,28 +65,26 @@ h2.c,.c{text-align:center}
 .err{display:none;color:#be123c;font-size:14px;margin:-8px 0 12px}
 .err.on{display:block}
 
-/* hero scene */
-.scene{position:relative;height:350px;margin:34px 0 -8px}
-.glow{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#cfeed7 0,#e8f6ec 55%,transparent 72%)}
-.phone{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:176px;height:318px;background:#1f2823;border-radius:32px;padding:9px;box-shadow:0 24px 40px rgba(11,61,34,.25)}
-.screen{background:#fff;border-radius:24px;height:100%;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-.screen .brand{font-weight:800;color:var(--g);font-size:15px}
-.screen small{color:var(--muted);font-size:11px}
-.screen .amt{font-size:28px;font-weight:800;color:#111;letter-spacing:-1px;line-height:1}
-.screen .bk{font-size:11px;color:var(--g);font-weight:700}
-.screen .mini{background:var(--g);color:#fff;border-radius:9px;text-align:center;font-size:12px;font-weight:700;padding:8px}
-.screen .row{display:flex;align-items:center;gap:7px;border-top:1px solid #eef1ef;padding-top:8px;font-size:11px;font-weight:700}
-.screen .row i{width:22px;height:22px;border-radius:7px;background:var(--mint);flex:none}
-.coin{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe69a,var(--gold) 55%,#e0a21c);box-shadow:0 6px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-weight:900;color:#a86b00;font-size:22px}
-.c1{left:14%;top:6%}.c2{left:6%;top:42%;width:38px;height:38px;font-size:18px}.c3{right:12%;bottom:8%;width:40px;height:40px;font-size:19px}
-.tile{position:absolute;background:#fff;border-radius:12px;box-shadow:0 12px 24px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;width:122px;height:60px;padding:8px}
-.tile img{height:34px;max-width:96px;object-fit:contain}
-.tile.pp{right:3%;top:30%;transform:rotate(14deg)}
-.tile.vs{left:2%;bottom:14%;transform:rotate(-14deg)}
-.note{position:absolute;right:15%;top:2%;width:62px;height:34px;border-radius:7px;background:linear-gradient(135deg,#43d27a,#139c4c);transform:rotate(30deg);box-shadow:0 8px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
-.scene img.photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;object-fit:contain}
+/* photos: real picture on top, illustrated panel behind as a safe fallback */
+.ph{position:relative;overflow:hidden;background:var(--ink)}
+.ph .fi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.88)}
+.ph .fi svg{width:64px;height:64px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block}
 
-/* brand logos everywhere */
+/* hero picture */
+.heroph-wrap{position:relative;margin:34px 0 0}
+.heroph{height:340px;border-radius:28px;box-shadow:0 22px 44px rgba(11,61,34,.22)}
+.tile{position:absolute;z-index:3;background:#fff;border-radius:12px;box-shadow:0 12px 24px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;width:124px;height:60px;padding:8px}
+.tile img{height:34px;max-width:96px;object-fit:contain}
+.tile.pp{right:-6px;top:30px;transform:rotate(8deg)}
+.tile.vs{left:-6px;top:120px;transform:rotate(-8deg)}
+.balchip{position:absolute;z-index:3;left:16px;bottom:16px;background:rgba(255,255,255,.96);border-radius:16px;padding:12px 16px;box-shadow:0 12px 24px rgba(0,0,0,.2)}
+.balchip small{display:block;color:var(--muted);font-size:12px}
+.balchip b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.5px;line-height:1.15}
+.balchip em{font-style:normal;color:var(--g);font-weight:700;font-size:12px}
+.ex{position:absolute;z-index:3;right:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:99px;padding:3px 10px}
+
+/* logos */
 .lg{display:flex;align-items:center;justify-content:center}
 .lg img{object-fit:contain;display:block}
 .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
@@ -98,20 +96,23 @@ h2.c,.c{text-align:center}
 /* stats */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(11,61,34,.05)}
-.stat b{display:block;font-size:34px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-1px}
+.stat b{display:block;font-size:32px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-1px}
 .stat span{color:var(--g);font-weight:700;font-size:15px}
 
-/* earn grid */
-.grid{display:grid;gap:14px;margin-top:26px}
-.ecard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(11,61,34,.06);display:flex;gap:16px}
-.eic{width:62px;height:62px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
-.eic svg{width:32px;height:32px}
-.ecard h3{font-size:21px;color:var(--ink);margin-bottom:4px;line-height:1.2}
-.ecard p{font-size:15.5px;color:#43574b}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* photo cards */
+.pgrid{display:grid;gap:16px;margin-top:26px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(11,61,34,.08);display:flex;flex-direction:column}
+.pcard .phwrap{position:relative}
+.pcard .ph{height:200px}
+.pcard .ci{position:absolute;z-index:3;left:14px;bottom:-22px;width:48px;height:48px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.pcard .ci svg{width:26px;height:26px}
+.pcard .pb{padding:34px 20px 20px}
+.pcard h3{font-size:21px;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.pcard p{font-size:15.5px;color:#43574b}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags i{font-style:normal;font-size:12px;font-weight:700;background:var(--mint);color:var(--ink);border-radius:99px;padding:3px 10px}
 
-/* three steps */
+/* steps */
 .steps{display:grid;gap:14px;margin-top:26px}
 .stp{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;gap:16px;box-shadow:0 6px 18px rgba(11,61,34,.06)}
 .stp .n{width:50px;height:50px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -150,17 +151,11 @@ h2.c,.c{text-align:center}
 .tl-item.dash:before{border-left-style:dashed;border-color:#9bc8a9}
 .tl-item:last-child:before{display:none}
 .tl-n{width:50px;height:50px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-.tl-c h4{font-size:24px;line-height:1.2;font-weight:800;color:var(--ink);margin-bottom:10px}
+.tl-c h4{font-size:23px;line-height:1.2;font-weight:800;color:var(--ink);margin-bottom:10px}
 .tl-c h4 span{color:var(--g)}
-.tl-c p{color:#38523f;font-size:17px}
+.tl-c p{color:#38523f;font-size:16.5px}
 .tl-vis{margin-top:18px;display:flex;justify-content:center}
-.stack{position:relative;width:250px;height:230px}
-.stack i{position:absolute;width:112px;height:112px;border-radius:22px;box-shadow:0 12px 22px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
-.stack i svg{width:50px;height:50px}
-.s1{left:8px;top:40px;transform:rotate(-12deg);background:linear-gradient(135deg,#ef5350,#ff8a65)}
-.s2{left:70px;top:0;transform:rotate(4deg);background:linear-gradient(135deg,#7e57c2,#5c6bc0);z-index:2}
-.s3{right:4px;top:18px;transform:rotate(12deg);background:linear-gradient(135deg,#29b6f6,#26c6da)}
-.s4{left:78px;top:108px;transform:rotate(-6deg);background:linear-gradient(135deg,#ffa726,#ffca28);z-index:3}
+.tlph{width:100%;height:230px;border-radius:22px;box-shadow:0 12px 26px rgba(11,61,34,.16)}
 .orbit{position:relative;width:290px;height:270px}
 .ring{position:absolute;inset:18px 22px;border:2px dashed #b4d6bf;border-radius:50%}
 .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:22px;background:var(--g);color:#fff;font-weight:900;font-size:50px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(13,159,72,.35)}
@@ -177,8 +172,8 @@ h2.c,.c{text-align:center}
 .balv em{font-style:normal;color:var(--g);font-weight:700;font-size:13px}
 .balv .bar{margin:12px 0 8px}
 
-/* safety + countries */
-.checks{display:grid;gap:12px;margin-top:20px}
+/* checks + countries */
+.checks{display:grid;gap:14px;margin-top:6px}
 .chk{display:flex;gap:12px;align-items:flex-start}
 .chk .t{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .chk .t svg{width:16px;height:16px}
@@ -196,24 +191,27 @@ h2.c,.c{text-align:center}
 .faq details[open] summary:after{content:"−"}
 .faq p{padding:0 0 16px;color:#43574b;font-size:15.5px}
 
-/* final cta */
-.final{margin-top:44px;background:var(--ink);color:#fff;border-radius:28px;padding:44px 22px;text-align:center}
+/* photo backgrounds (banner, final) */
+.bgwrap{position:relative;overflow:hidden;color:#fff;text-align:center}
+.bgwrap .bgph{position:absolute;inset:0}
+.bgwrap .ov{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,rgba(11,61,34,.88),rgba(11,61,34,.72))}
+.bgwrap .chips{position:absolute;inset:0;z-index:2;opacity:.12;display:flex;flex-wrap:wrap;gap:12px;padding:10px;transform:rotate(-8deg) scale(1.3);pointer-events:none}
+.bgwrap .chips i{width:92px;height:56px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.bgwrap .chips img{height:28px;max-width:70px}
+.bgwrap .bc{position:relative;z-index:3}
+.banner{margin-top:22px;border-radius:26px;padding:40px 20px 32px}
+.banner h1{font-size:clamp(29px,7.6vw,44px);line-height:1.12;font-weight:800;letter-spacing:-1.2px}
+.banner h1 span{color:#6fe39a}
+.banner p{margin:14px auto 22px;font-size:18px;opacity:.96;max-width:540px}
+.final{margin-top:44px;border-radius:28px;padding:50px 22px}
 .final h2{color:#fff}
-.final p{opacity:.92;max-width:480px;margin:12px auto 22px;font-size:17px}
+.final p{opacity:.95;max-width:500px;margin:12px auto 22px;font-size:17px}
 .final .b3d{background:#fff;color:var(--ink);box-shadow:0 5px 0 #bcd2c3}
 
-/* cashout view */
-.banner{position:relative;margin-top:22px;border-radius:26px;overflow:hidden;padding:36px 20px 30px;text-align:center;background:linear-gradient(160deg,#0f4a2b,#0b3d22);color:#fff}
-.banner h1{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:800;letter-spacing:-1.2px}
-.banner h1 span{color:#6fe39a}
-.banner p{margin:14px auto 22px;font-size:18px;opacity:.95;max-width:520px}
-.banner .chips{position:absolute;inset:0;opacity:.14;display:flex;flex-wrap:wrap;gap:12px;padding:10px;transform:rotate(-8deg) scale(1.3);pointer-events:none}
-.banner .chips i{width:92px;height:56px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.banner .chips img{height:28px;max-width:70px}
-.banner>*:not(.chips){position:relative}
+/* cashout */
 .mh{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
 .mh svg{width:34px;height:34px;color:var(--g);flex:none}
-.mh h2{font-size:26px}
+.mh h2{font-size:25px}
 .mscroll{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .mscroll::-webkit-scrollbar{display:none}
 .mcard{flex:none;width:170px;height:214px;border-radius:20px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;box-shadow:0 8px 18px rgba(11,61,34,.12)}
@@ -221,36 +219,25 @@ h2.c,.c{text-align:center}
 .mcard .lg img{height:60px;width:60px}
 .mcard b{font-size:17px;color:var(--ink)}
 .mcard span{font-size:12.5px;color:#2b4a36;background:rgba(255,255,255,.65);border-radius:99px;padding:3px 10px}
-.tilt{height:300px;overflow:hidden;border-radius:24px;background:#e5f2e8;position:relative;margin-top:22px}
-.tilt-in{position:absolute;left:-50px;top:-36px;width:700px;display:grid;grid-template-columns:repeat(3,200px);gap:14px;transform:rotate(-13deg)}
-.oc{background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 14px rgba(11,61,34,.12)}
-.oc .ic{width:70px;height:70px;border-radius:16px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;color:#fff}
-.oc .ic svg{width:34px;height:34px}
-.oc b{display:block;font-size:14px;color:var(--ink)}
-.oc small{display:block;color:var(--muted);font-size:12px}
-.oc .pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-weight:800;font-size:14px;color:var(--ink)}
-.oc .tg{font-size:10px;font-weight:800;color:#fff;border-radius:6px;padding:2px 7px}
-.pphone{width:270px;background:#1f2823;border-radius:34px;padding:10px 10px 0;overflow:hidden;box-shadow:0 18px 34px rgba(11,61,34,.22)}
-.pscreen{background:#f3f7f4;border-radius:26px 26px 0 0;padding:14px 12px 16px}
-.pills2{display:flex;gap:8px;margin-bottom:12px}
-.pills2 span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink)}
-.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pt{height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:6px}
-.pt img{height:32px;max-width:84px}
-.step-h{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 10px}
-.step-h svg{width:44px;height:44px;color:var(--g)}
-.step-h h3{font-size:28px;font-weight:800;color:var(--ink)}
-.step-p{text-align:center;color:#38523f;font-size:18px;max-width:560px;margin:0 auto}
 .tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-top:18px;font-size:15px}
 .tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
 .tbl th{background:var(--mint);color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 .tbl tr:last-child td{border-bottom:0}
-.tbl td img{height:22px;width:22px;vertical-align:middle;margin-right:8px}
+.tbl td .lg{display:inline-flex;vertical-align:middle;margin-right:8px;width:22px;height:22px}
+.tbl td img{height:22px;width:22px}
+.psteps{display:grid;gap:22px;margin-top:26px}
+.pstep{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(11,61,34,.08)}
+.pstep .stepph{height:210px}
+.pstep .pb{padding:18px 20px 22px}
+.pstep .sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.pstep .sn{width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.pstep h3{font-size:22px;color:var(--ink)}
+.pstep p{color:#43574b;font-size:16px}
 
 /* footer */
 footer{margin-top:50px;background:#1f2a24;color:#cfd9d2;padding:36px 0 190px}
 footer .logo{color:#4fd17e;font-size:28px}
-footer p.d{margin:12px 0 18px;font-size:16px;color:#aab8af;max-width:620px}
+footer p.d{margin:12px 0 18px;font-size:16px;color:#aab8af;max-width:640px}
 .badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #666;border-radius:9px;padding:6px 16px}
 .badge svg{width:28px;height:28px}
 .badge small{display:block;font-size:10px;letter-spacing:.5px}
@@ -292,12 +279,15 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
 
 @media(min-width:760px){
   .col{width:min(720px,calc(100% - 40px))}
-  .grid.g2,.steps.s3{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .psteps{grid-template-columns:repeat(3,1fr)}
   .steps.s3{grid-template-columns:repeat(3,1fr)}
   .stats{grid-template-columns:repeat(4,1fr)}
   .conv{grid-template-columns:1fr 1fr;gap:34px}
   .strip{grid-template-columns:repeat(10,1fr)}
+  .heroph{height:400px}
 }
+@media(min-width:1000px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){
   .navl{display:flex}
   .tabs{display:none}
@@ -305,11 +295,10 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
   .cta-bar .b3d{width:auto;margin:0 0 0 auto;padding:0 34px}
   footer{padding-bottom:110px}
   .facc{grid-template-columns:repeat(4,1fr)}
-  footer details:nth-last-child(-n+2){border-bottom:0}
   footer details{border-bottom:0}
 }
-@media(max-width:560px){.strip{grid-template-columns:repeat(5,1fr)}.strip .it span{font-size:10px}.strip .it{height:70px}.strip .it img{height:26px}}
-@media(max-width:400px){.logo span{display:none}.facc{grid-template-columns:1fr}footer details:nth-last-child(2){border-bottom:1px solid #2f3c35}.mcard{width:150px}.strip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.strip .it span{font-size:10px}.strip .it{height:70px}.strip .it img{height:26px}}
+@media(max-width:400px){.logo span{display:none}.facc{grid-template-columns:1fr}footer details:nth-last-child(2){border-bottom:1px solid #2f3c35}.mcard{width:150px}.strip{grid-template-columns:repeat(4,1fr)}.tile{width:104px;height:52px}}
 </style>
 </head>
 <body>
@@ -340,15 +329,15 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
 
 <div class="col">
 
-  <h1 class="hero">Turn your free time into <span>real cash</span></h1>
-  <p class="lead">Play games, try new apps and answer surveys. Collect Bucks, then cash out from $5.</p>
+  <h1 class="hero">Earn rewards by completing surveys, games and <span>app offers</span></h1>
+  <p class="lead">TallyBuck gives eligible users access to offers from partner networks. Collect Bucks as you complete them, then cash out from $5.</p>
 
   <div class="pills">
-    <span>100% free</span><span>No purchase needed</span><span>Cash out from $5</span><span>18+ only</span>
+    <span>Free to join</span><span>No purchase required</span><span>Cash out from $5</span><span>Ages 18+</span>
   </div>
 
   <div class="card signup">
-    <h3>Sign up for <span>free</span></h3>
+    <h3>Create your <span>free account</span></h3>
     <form id="emailForm" novalidate>
       <div class="field">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -363,157 +352,96 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
       Sign Up with Google
     </a>
     <a class="b3d fb block" href="signup">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877f2" d="M16.7 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5V4.9s-1.4-.2-2.7-.2c-2.7 0-4.500 1.700-4.500 4.700V12H7v3.500h3.200V24h3.700v-8.500z" transform="translate(1.500 0)"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877f2" d="M16.7 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5V4.9s-1.4-.2-2.7-.2c-2.7 0-4.5 1.7-4.5 4.7V12H7v3.5h3.2V24h3.7v-8.5z" transform="translate(1.5 0)"/></svg>
       Sign Up with Facebook
     </a>
   </div>
 
-  <div class="scene" id="scene">
-    <div class="glow"></div>
-    <div class="coin c1">T</div><div class="coin c2">T</div><div class="coin c3">T</div>
-    <div class="note">$</div>
+  <div class="heroph-wrap">
+    <div class="heroph" data-ph="hero"></div>
     <div class="tile pp" data-m="PayPal"></div>
     <div class="tile vs" data-m="Visa"></div>
-    <div class="phone" id="scenePhone">
-      <div class="screen">
-        <div class="brand">TallyBuck</div>
-        <small>Your balance</small>
-        <div class="amt">$15.00</div>
-        <div class="bk">1,500 Bucks</div>
-        <div class="mini">Cash out</div>
-        <div class="row"><i></i>Paid surveys</div>
-        <div class="row"><i></i>Game offers</div>
-        <div class="row"><i></i>App offers</div>
-      </div>
-    </div>
+    <div class="balchip"><small>Example balance</small><b>$15.00</b><em>1,500 Bucks</em></div>
   </div>
 
 </div>
 
 <div class="wide">
 
-  <!-- payout logos -->
   <div class="sec c">
-    <h2>Get paid your way</h2>
-    <p class="sub">Choose a payout method that works for you. Options depend on your region.</p>
+    <h2>Flexible payout options</h2>
+    <p class="sub">Redeem your Bucks for cash, gift cards or cryptocurrency. Available methods depend on your region.</p>
     <div class="strip" id="strip"></div>
   </div>
 
-  <!-- stats -->
   <div class="stats">
-    <div class="stat"><b>Free</b><span>No purchase needed</span></div>
+    <div class="stat"><b>Free</b><span>To join</span></div>
     <div class="stat"><b>$5</b><span>Minimum cash out</span></div>
     <div class="stat"><b>10+</b><span>Payout options</span></div>
     <div class="stat"><b id="countryStat">Global</b><span id="countryStatLabel">Supported regions</span></div>
   </div>
 
-  <!-- ways to earn -->
   <div class="sec c" id="earn">
     <h2>Six ways to <span>earn Bucks</span></h2>
-    <p class="sub">Pick what you enjoy. Available activities depend on your country, device and eligibility.</p>
+    <p class="sub">Choose the activities that suit your schedule. Availability varies by country, device and eligibility.</p>
   </div>
+  <div class="pgrid" id="earnGrid"></div>
 
-  <div class="grid g2">
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#7e57c2,#5c6bc0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg></div>
-      <div><h3>Paid surveys</h3><p>Companies pay to hear what people think. Answer surveys that match your profile and earn Bucks for your time.</p>
-      <div class="tags"><i>5-30 min</i><i>Matched to you</i></div></div>
-    </div>
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#ef5350,#ff8a65)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><path d="M16 12h.01M18 14h.01"/></svg></div>
-      <div><h3>Game offers</h3><p>Play a game and reach the goals it sets, such as a level or a milestone. Bigger goals can pay more Bucks.</p>
-      <div class="tags"><i>Reach levels</i><i>Multi-step</i></div></div>
-    </div>
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#29b6f6,#26c6da)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></div>
-      <div><h3>App offers</h3><p>Install a new app and follow its simple steps. When the steps are completed and verified, your Bucks arrive.</p>
-      <div class="tags"><i>Android</i><i>Verified</i></div></div>
-    </div>
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#ffa726,#ffca28)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
-      <div><h3>Simple tasks</h3><p>Small partner tasks with clear instructions. Complete them exactly as described to get rewarded.</p>
-      <div class="tags"><i>Clear steps</i><i>Quick wins</i></div></div>
-    </div>
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#43a047,#66bb6a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></div>
-      <div><h3>Invite friends</h3><p>Share your personal link. When a friend joins and completes a verified task, you earn 10 Bucks ($0.10).</p>
-      <div class="tags"><i>Your own link</i><i>10 Bucks each</i></div></div>
-    </div>
-    <div class="ecard">
-      <div class="eic" style="background:linear-gradient(135deg,#8d6e63,#bcaaa4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 14v4M8 21h8M9 18h6"/></svg></div>
-      <div><h3>Levels and rewards</h3><p>The more you earn, the higher your level climbs. Your level and progress show on your dashboard.</p>
-      <div class="tags"><i>5 levels</i><i>Progress bar</i></div></div>
-    </div>
-  </div>
-
-  <!-- how it works -->
   <div class="sec c">
-    <h2>Start in <span>three steps</span></h2>
-    <p class="sub">From sign-up to your first cash out.</p>
+    <h2>Get started in <span>three steps</span></h2>
+    <p class="sub">From registration to your first payout.</p>
   </div>
-
   <div class="steps s3">
-    <div class="stp"><div class="n">1</div><div><h3>Create your account</h3><p>Sign up with your email in seconds, verify it with a 6-digit code, and add your country, age and interests.</p></div></div>
-    <div class="stp"><div class="n">2</div><div><h3>Earn Bucks</h3><p>Open Surveys, pick offers you like and complete them. Verified rewards are added to your balance.</p></div></div>
-    <div class="stp"><div class="n">3</div><div><h3>Cash out</h3><p>At 500 Bucks ($5.00) choose your payout method on the Cash Out page and send your request.</p></div></div>
+    <div class="stp"><div class="n">1</div><div><h3>Create your account</h3><p>Register with your email address, confirm it with a 6-digit code, then complete your profile.</p></div></div>
+    <div class="stp"><div class="n">2</div><div><h3>Complete offers</h3><p>Browse the offers available to you on the Surveys page and complete them according to the instructions.</p></div></div>
+    <div class="stp"><div class="n">3</div><div><h3>Request a payout</h3><p>Once your balance reaches 500 Bucks ($5.00), choose a payout method and submit your request.</p></div></div>
   </div>
 
-  <!-- bucks converter -->
   <div class="sec"></div>
   <div class="card conv">
     <div>
-      <h3>What is a <span>Buck</span> worth?</h3>
-      <p>1 Buck = $0.01. So 100 Bucks = $1.00, and 500 Bucks = $5.00, the minimum to cash out. Try it below.</p>
+      <h3>Understanding <span>Bucks</span></h3>
+      <p>Bucks are the reward unit used on TallyBuck. One Buck equals $0.01, so 100 Bucks equal $1.00. The minimum cash out is 500 Bucks ($5.00). Enter an amount to see its value.</p>
     </div>
     <div class="cbox">
-      <label for="bucksIn">Your Bucks</label>
+      <label for="bucksIn">Amount in Bucks</label>
       <div class="cin"><input id="bucksIn" type="number" inputmode="numeric" min="0" value="1500"><span>Bucks</span></div>
-      <div class="cres"><b id="usdOut">$15.00</b><small>in US dollars</small></div>
+      <div class="cres"><b id="usdOut">$15.00</b><small>US dollars</small></div>
       <div class="bar"><i id="barFill"></i></div>
       <div class="cmsg" id="convMsg"></div>
     </div>
   </div>
 
-  <!-- levels -->
   <div class="sec c">
-    <h2>Level up as you <span>earn</span></h2>
-    <p class="sub">Every 500 Bucks you earn takes you to the next level. Levels are shown on your dashboard.</p>
+    <h2>Progress through <span>five levels</span></h2>
+    <p class="sub">Your level rises with every 500 Bucks you earn. Your current level and progress are shown on your dashboard.</p>
   </div>
   <div class="lvls" id="lvls"></div>
 
-  <!-- better matches -->
   <div class="sec c">
-    <h2>A complete profile means <span>better matches</span></h2>
-    <p class="sub">Tell us your country, age, gender and interests so we can show the surveys and offers you are most likely to qualify for.</p>
+    <h2>Why a complete profile <span>matters</span></h2>
+    <p class="sub">Your country, age, gender and interests help partners match you with offers you are eligible to complete.</p>
   </div>
   <div class="card" style="margin-top:22px">
     <div class="checks">
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>More surveys that fit</b><span>Providers use basic profile details to match you with studies you can finish.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Fewer disqualifications</b><span>Accurate details reduce the chance of being screened out partway through.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>You stay in control</b><span>You can update your details any time from your profile page.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Better offer matching</b><span>Providers use basic profile details to show you surveys you are more likely to qualify for.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Fewer screen-outs</b><span>Accurate details reduce the chance of being disqualified partway through a survey.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Full control</b><span>You can review and update your details at any time from your profile page.</span></div></div>
     </div>
   </div>
 
-  <!-- how we make money -->
   <div class="col">
     <div class="tl">
-      <h2 class="c">How does TallyBuck pay you? <span>The simple answer.</span></h2>
+      <h2 class="c">How rewards are <span>funded</span></h2>
 
       <div class="tl-item">
         <div class="tl-n">01</div>
         <div class="tl-c">
           <div class="card">
-            <h4>Companies want <span>real attention</span></h4>
-            <p>Game studios, app makers and research firms pay to reach real people. Instead of only buying ads, they pay partners when people try their products.</p>
+            <h4>Advertisers invest in <span>genuine engagement</span></h4>
+            <p>Game studios, app developers and market-research firms pay to reach real people. Rather than relying only on traditional advertising, they compensate partner platforms when users complete their offers.</p>
           </div>
-          <div class="tl-vis">
-            <div class="stack">
-              <i class="s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/></svg></i>
-              <i class="s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg></i>
-              <i class="s3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></i>
-              <i class="s4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg></i>
-            </div>
-          </div>
+          <div class="tl-vis"><div class="tlph" data-ph="partners"></div></div>
         </div>
       </div>
 
@@ -521,8 +449,8 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
         <div class="tl-n">02</div>
         <div class="tl-c">
           <div class="card">
-            <h4>We connect you to <span>offers that fit</span></h4>
-            <p>Tell us your country, age and interests, and we show the offers and surveys you are more likely to qualify for.</p>
+            <h4>Offers are matched to <span>your profile</span></h4>
+            <p>Using your country, age and interests, partners present the offers and surveys you are most likely to be eligible for.</p>
           </div>
           <div class="tl-vis">
             <div class="orbit" id="orbit">
@@ -537,12 +465,12 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
         <div class="tl-n">03</div>
         <div class="tl-c">
           <div class="card">
-            <h4>You get <span>a share</span></h4>
-            <p>When an offer is completed and verified, we pay you in Bucks. Rewards follow each offer's rules and are never guaranteed.</p>
+            <h4>Rewards are <span>shared with you</span></h4>
+            <p>When an activity is completed and verified, a portion of the advertiser's payment is credited to you as Bucks. Rewards depend on each offer's requirements and are not guaranteed.</p>
           </div>
           <div class="tl-vis">
             <div class="balv">
-              <small>Your balance</small>
+              <small>Example balance</small>
               <b>1,500 Bucks</b>
               <em>= $15.00</em>
               <div class="bar"><i style="width:100%"></i></div>
@@ -554,39 +482,40 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
     </div>
   </div>
 
-  <!-- fair play -->
   <div class="sec c">
-    <h2>Fair play keeps it <span>fair for everyone</span></h2>
-    <p class="sub">Rewards are only paid when an offer is completed correctly and verified.</p>
+    <h2>Our commitment to <span>fair participation</span></h2>
+    <p class="sub">Rewards are paid only when an offer is completed correctly and successfully verified.</p>
   </div>
   <div class="card" style="margin-top:22px">
     <div class="checks">
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>One account per person</b><span>Duplicate accounts are not allowed.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Be honest in your answers</b><span>Use your real country and details. Wrong details can lead to rejected rewards.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>No VPN or proxy</b><span>Connections that hide your real location may stop a reward from being credited.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Finish every step</b><span>Complete all requirements of an offer before expecting a reward.</span></div></div>
-      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>18 or older</b><span>You must be at least 18 years old to join.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>One account per person</b><span>Duplicate accounts are not permitted.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Accurate information</b><span>Provide your real country and details. Incorrect information may result in rejected rewards.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>No VPN or proxy connections</b><span>Connections that conceal your real location may prevent a reward from being credited.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Complete every requirement</b><span>Finish all steps of an offer before expecting a reward.</span></div></div>
+      <div class="chk"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg></span><div><b>Ages 18 and over</b><span>You must be at least 18 years old to register.</span></div></div>
     </div>
   </div>
 
-  <!-- countries -->
   <div class="sec c" id="countriesBox" hidden>
     <h2>Available in <span id="cNum">0</span> countries</h2>
-    <p class="sub">We add new countries over time. Offers differ from country to country.</p>
+    <p class="sub">We continue to add new countries. Available offers differ from country to country.</p>
     <div class="cchips" id="cChips"></div>
   </div>
 
-  <!-- FAQ -->
   <div class="col">
     <div class="sec c" id="faq">
-      <h2>Questions, <span>answered</span></h2>
+      <h2>Frequently asked <span>questions</span></h2>
     </div>
     <div class="faq" id="faqList"></div>
 
-    <div class="final">
-      <h2>Ready to start earning?</h2>
-      <p>Create your free account in under a minute and see what is available for you.</p>
-      <a class="b3d" href="signup">Get started for free</a>
+    <div class="final bgwrap">
+      <div class="bgph" data-ph="final"></div>
+      <div class="ov"></div>
+      <div class="bc">
+        <h2>Create your free account today</h2>
+        <p>Registration takes less than a minute. Explore the offers available in your region.</p>
+        <a class="b3d" href="signup">Get started for free</a>
+      </div>
     </div>
   </div>
 
@@ -598,16 +527,20 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
 <div id="viewCash" hidden>
 <div class="col">
 
-  <div class="banner">
+  <div class="banner bgwrap">
+    <div class="bgph" data-ph="banner"></div>
+    <div class="ov"></div>
     <div class="chips" id="bannerChips"></div>
-    <h1>Sign up and <span>cash out</span> your earnings</h1>
-    <p>Use the Bucks you earn to get PayPal cash, gift cards or crypto, depending on your region.</p>
-    <a class="b3d white block" href="signup">Sign up</a>
+    <div class="bc">
+      <h1>Cash out your <span>earnings</span></h1>
+      <p>Redeem your Bucks for PayPal funds, gift cards or cryptocurrency, subject to availability in your region.</p>
+      <a class="b3d white block" href="signup">Create your account</a>
+    </div>
   </div>
 
   <div class="mh">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg>
-    <h2>Cashout Methods (Region Dependent)</h2>
+    <h2>Payout methods (availability varies by region)</h2>
   </div>
   <div class="mscroll" id="methodRow"></div>
 
@@ -617,37 +550,27 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
   </table>
   <p class="note-s" id="feeNote"></p>
 
-  <div class="sec c" style="padding-top:34px">
-    <h2>How it works</h2>
-    <p class="step-p" style="margin-top:12px">You are three easy steps away from your first cash out.</p>
+  <div class="sec c" style="padding-top:38px">
+    <h2>Three steps to your <span>first payout</span></h2>
+    <p class="sub">A simple process from your first offer to your first cash out.</p>
   </div>
 
-  <div class="tilt" aria-hidden="true"><div class="tilt-in" id="tiltGrid"></div></div>
-  <div class="step-h">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="m11 11 8 3-3.5 1.5L14 19z"/></svg>
-    <h3>1. Select an offer</h3>
+  <div class="psteps">
+    <div class="pstep">
+      <div class="stepph" data-ph="step1"></div>
+      <div class="pb"><div class="sh"><span class="sn">1</span><h3>Select an offer</h3></div><p>Open the Surveys page and choose from the offers available to you, including surveys, games and app offers.</p></div>
+    </div>
+    <div class="pstep">
+      <div class="stepph" data-ph="step2"></div>
+      <div class="pb"><div class="sh"><span class="sn">2</span><h3>Earn Bucks</h3></div><p>Complete the offer according to its instructions. Rewards are credited after the activity has been verified.</p></div>
+    </div>
+    <div class="pstep">
+      <div class="stepph" data-ph="step3"></div>
+      <div class="pb"><div class="sh"><span class="sn">3</span><h3>Receive your payout</h3></div><p>When your balance reaches 500 Bucks ($5.00), choose a payout method on the Cash Out page and submit your request.</p></div>
+    </div>
   </div>
-  <p class="step-p">Open the Surveys page and choose from the offers you can complete.</p>
 
-  <div class="tl-vis" style="margin:30px 0 0">
-    <div class="pphone"><div class="pscreen">
-      <div class="pills2"><span>$ 15.00</span><span>1.5k</span></div>
-      <div class="ptiles" id="phoneTiles"></div>
-    </div></div>
-  </div>
-  <div class="step-h">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-    <h3>2. Earn Bucks</h3>
-  </div>
-  <p class="step-p">Play games, answer surveys or try apps. You choose how you earn Bucks.</p>
-
-  <div class="step-h" style="margin-top:40px">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h4l3 2h6l5-3a1.5 1.5 0 0 0-2-2.5L15 13"/><path d="M2 14v6h4"/><circle cx="16" cy="6" r="4"/><path d="M16 4.5v3M15 6h2"/></svg>
-    <h3>3. Get rewarded</h3>
-  </div>
-  <p class="step-p">For every verified offer, we add Bucks to your balance. When you reach 500 Bucks ($5.00), choose your payout on the Cash Out page.</p>
-
-  <p class="step-p" style="margin:34px auto 14px">To cash out your Bucks, simply sign up.</p>
+  <p class="step-p c" style="margin:34px auto 14px;color:#38523f;font-size:18px">To cash out your Bucks, first create an account.</p>
   <a class="b3d block" href="signup" style="min-height:56px;font-size:19px">Register</a>
   <p class="note-s c" style="margin-top:18px">Payout methods, fees and review times may apply and can vary by region.</p>
 
@@ -664,7 +587,7 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
       <svg viewBox="0 0 64 64" fill="none"><path d="M24 8h16l-3 9H27z" fill="#4fd17e"/><path d="M27 17c-9 4-17 13-17 25 0 9 6 14 22 14s22-5 22-14c0-12-8-21-17-25z" fill="#4fd17e"/><text x="32" y="46" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="26" fill="#1f2a24">T</text></svg>
       <span>TallyBuck</span>
     </a>
-    <p class="d">TallyBuck is a platform where users can earn Bucks by completing surveys, games and app offers, then cash out with options like PayPal, gift cards and crypto.</p>
+    <p class="d">TallyBuck is a rewards platform that gives eligible users access to surveys, game offers and app offers from partner networks. Users collect Bucks and may redeem them for cash, gift cards or cryptocurrency, depending on their region.</p>
 
     <a class="badge" id="playBadge" href="#" hidden>
       <svg viewBox="0 0 24 24"><path fill="#00d2ff" d="M3.5 2.5 13.5 12l-10 9.5a1.5 1.5 0 0 1-.5-1.1V3.6a1.5 1.5 0 0 1 .5-1.1z"/><path fill="#00f076" d="m17 8.5-3.5 3.5L3.5 2.5A1.5 1.5 0 0 1 5.3 2.3z"/><path fill="#ff3a44" d="m17 15.5-11.7 6.2a1.5 1.5 0 0 1-1.8-.2l10-9.5z"/><path fill="#ffd500" d="m21 12-4 2.2-3.5-3.5L17 8.5 21 10.8a1.3 1.3 0 0 1 0 1.2z"/></svg>
@@ -682,12 +605,12 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
         </ul>
       </details>
       <details>
-        <summary>Ways to Make Money</summary>
+        <summary>Ways to Earn</summary>
         <ul>
           <li><a href="signup">Paid surveys</a></li>
           <li><a href="signup">Game offers</a></li>
           <li><a href="signup">App offers</a></li>
-          <li><a href="signup">Invite friends</a></li>
+          <li><a href="signup">Referral program</a></li>
         </ul>
       </details>
       <details>
@@ -702,7 +625,7 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
         <summary>Business</summary>
         <ul>
           <li><a href="mailto:support@tallybuck.com">Contact us</a></li>
-          <li><a href="mailto:support@tallybuck.com">Partner with us</a></li>
+          <li><a href="mailto:support@tallybuck.com">Partnership enquiries</a></li>
         </ul>
       </details>
     </div>
@@ -714,7 +637,7 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
       <span class="dot">&bull;</span><button type="button" onclick="openModal('useModal')">Acceptable Use</button>
       <span class="dot">&bull;</span><a href="mailto:support@tallybuck.com">Contact</a>
     </div>
-    <div class="owner">TallyBuck is operated by Rex Research LLC. Earnings vary by user and activity. Brand names and logos belong to their owners and are shown only to indicate available payout options.</div>
+    <div class="owner">TallyBuck is operated by Rex Research LLC. Earnings vary by user and activity. Photographs are for illustration only. Brand names and logos belong to their respective owners and are shown only to indicate available payout options.</div>
 
     <div class="soc" id="soc"></div>
   </div>
@@ -734,54 +657,56 @@ footer ul button,.legal button{background:none;border:0;color:inherit;font-size:
 <!-- MODALS -->
 <div class="modal" id="termsModal"><div class="mbox">
   <div class="mhead"><h2>Terms of Service</h2><button class="x" onclick="closeModal('termsModal')" aria-label="Close">&times;</button></div>
-  <p>TallyBuck is operated by Rex Research LLC. By using TallyBuck, you agree to use the platform lawfully and follow the requirements of each activity.</p>
-  <h3>Eligibility</h3><p>You must be at least 18 years old and live in a supported country to use TallyBuck.</p>
-  <h3>Account</h3><p>You are responsible for keeping your account information accurate and protecting access to your account. One account per person.</p>
+  <p>TallyBuck is operated by Rex Research LLC. By using TallyBuck, you agree to use the platform lawfully and to follow the requirements of each activity.</p>
+  <h3>Eligibility</h3><p>You must be at least 18 years old and reside in a supported country to use TallyBuck.</p>
+  <h3>Account</h3><p>You are responsible for keeping your account information accurate and for protecting access to your account. Each person may hold one account.</p>
   <h3>Activities</h3><p>Each task may have its own eligibility and completion requirements. Completing an activity does not guarantee a reward if the activity is not successfully verified.</p>
   <h3>Rewards</h3><p>Rewards are subject to verification. We may reject submissions that do not meet the applicable requirements.</p>
-  <h3>Withdrawals</h3><p>Withdrawal requests are subject to the minimum withdrawal requirement, applicable fees, account status and review.</p>
+  <h3>Withdrawals</h3><p>Withdrawal requests are subject to the minimum withdrawal amount, applicable fees, account status and review.</p>
   <h3>Prohibited activity</h3><p>Fraud, manipulation, duplicate accounts, automated abuse, false information and attempts to exploit the platform are prohibited.</p>
-  <h3>Changes</h3><p>We may update these terms when necessary. Continued use of the platform after changes means you accept the updated terms.</p>
+  <h3>Changes</h3><p>We may update these terms when necessary. Continued use of the platform after a change constitutes acceptance of the updated terms.</p>
 </div></div>
 
 <div class="modal" id="privacyModal"><div class="mbox">
   <div class="mhead"><h2>Privacy Policy</h2><button class="x" onclick="closeModal('privacyModal')" aria-label="Close">&times;</button></div>
-  <p>Rex Research LLC, the operator of TallyBuck, respects your privacy and uses information needed to operate accounts, provide activities and process rewards.</p>
+  <p>Rex Research LLC, the operator of TallyBuck, respects your privacy and uses the information needed to operate accounts, provide activities and process rewards.</p>
   <h3>Information we collect</h3><p>Depending on how you use the platform, this may include your name, email address, country, age, gender, interests, account information, activity information and withdrawal details.</p>
   <h3>How information is used</h3><p>Information may be used to operate your account, match you with eligible activities, verify submissions, prevent abuse, process withdrawals and send important account updates.</p>
-  <h3>Service providers</h3><p>Some activities are provided by third-party reward, survey or offer partners. They may process information under their own privacy policies.</p>
+  <h3>Service providers</h3><p>Some activities are provided by third-party reward, survey or offer partners, who may process information under their own privacy policies.</p>
   <h3>Security</h3><p>We use reasonable technical and organizational measures to protect account information, although no online service can guarantee absolute security.</p>
-  <h3>Your choices</h3><p>You can contact support with questions about your account information or privacy.</p>
+  <h3>Your choices</h3><p>You may contact support with questions about your account information or privacy.</p>
 </div></div>
 
 <div class="modal" id="useModal"><div class="mbox">
   <div class="mhead"><h2>Acceptable Use</h2><button class="x" onclick="closeModal('useModal')" aria-label="Close">&times;</button></div>
-  <p>To keep TallyBuck fair, please follow these rules:</p>
-  <h3>Do</h3><p>Use your real details, complete offers exactly as described, and keep your login private.</p>
-  <h3>Do not</h3><p>Create more than one account, use automation or scripts, hide your location with a VPN or proxy, submit false information, or try to exploit rewards or referrals.</p>
-  <h3>What can happen</h3><p>Rewards may be rejected, and accounts that break these rules may be restricted or closed.</p>
+  <p>To keep TallyBuck fair for everyone, please follow these rules.</p>
+  <h3>Expected conduct</h3><p>Use your real details, complete offers exactly as described and keep your login credentials private.</p>
+  <h3>Prohibited conduct</h3><p>Do not create more than one account, use automation or scripts, conceal your location with a VPN or proxy, submit false information, or attempt to exploit rewards or referrals.</p>
+  <h3>Consequences</h3><p>Rewards may be rejected, and accounts that breach these rules may be restricted or closed.</p>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---------- settings you can change ---------- */
 
-/* Put your Google Play link here when the app is published. */
+/* Your Google Play link, once the app is published. */
 const APP_URL = "";
 
-/* Optional: your own licensed photos (full links).
-   HERO_PHOTO: a cut-out PNG of a person holding a phone.
-   AVATAR_PHOTOS: four square face photos. */
-const HERO_PHOTO = "";
+/* Four photos below come from Unsplash (free to use). You can replace
+   any picture without touching this code: upload your own file to a folder
+   named "images" in your repo using the file names listed in the guide
+   (for example images/hero.jpg) and it will be used automatically. */
+
+/* Four people photos for the circles in section 02. Optional full links. */
 const AVATAR_PHOTOS = [];
 
-/* Shown under the payout table. Change it to match your real fee. */
+/* Text under the payout table. Change it to match your real fee. */
 const FEE_NOTE = "A processing fee may apply to cash outs. Payout methods, fees and review times can vary by region.";
 
 /* Social links. Leave a link empty to hide it. */
 const SOCIALS = [
   { name:"Telegram", url:"https://t.me/tallybuck",
-    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-.9.4-.9 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.800c.3-1.300-.5-1.900-1.200-1.600zM8.500 13.200l9.800-6.200c.5-.3.9-.1.5.2l-8.100 7.300-.3 3.400z"/></svg>' }
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.7 10.8c-.9.4-.9 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.2-1.6zM8.5 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg>' }
 ];
 
 const SB_URL = "https://cetsxdkoauucxwsbdktl.supabase.co";
@@ -799,27 +724,141 @@ function esc(v){
 }
 
 
-/* ---------- real brand logos ----------
+/* ---------- icons ---------- */
+
+const IC = {
+  survey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></svg>',
+  game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><path d="M16 12h.01M18 14h.01"/></svg>',
+  app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>',
+  task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
+  invite:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 14v4M8 21h8M9 18h6"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></svg>'
+};
+
+
+/* ---------- real photographs ----------
+   Each picture is tried in this order:
+   1) your own file:  images/<name>.jpg
+   2) the Unsplash photo set below
+   3) an illustrated panel (so a section never looks broken)                    */
+
+const U = id => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=1100&q=80";
+
+const P_PHONE  = U("1556742049-0cfed4f6a45d");
+const P_SURVEY = U("1556761175-b413da4baf72");
+const P_APP    = U("1551650975-87deedd944c3");
+const P_GAME   = U("1512941937669-90a1b58e7e9c");
+
+const SLOTS = {
+  hero:     { url:P_PHONE,  pos:"50% 30%", ic:"money",  g:"linear-gradient(135deg,#0d9f48,#0b3d22)" },
+  surveys:  { url:P_SURVEY, pos:"50% 35%", ic:"survey", g:"linear-gradient(135deg,#7e57c2,#5c6bc0)" },
+  games:    { url:P_GAME,   pos:"50% 30%", ic:"game",   g:"linear-gradient(135deg,#ef5350,#ff8a65)" },
+  apps:     { url:P_APP,    pos:"50% 40%", ic:"app",    g:"linear-gradient(135deg,#29b6f6,#26c6da)" },
+  tasks:    { url:P_APP,    pos:"20% 60%", ic:"task",   g:"linear-gradient(135deg,#ffa726,#ffca28)" },
+  invite:   { url:P_SURVEY, pos:"10% 30%", ic:"invite", g:"linear-gradient(135deg,#43a047,#66bb6a)" },
+  levels:   { url:P_GAME,   pos:"80% 60%", ic:"trophy", g:"linear-gradient(135deg,#8d6e63,#bcaaa4)" },
+  partners: { url:P_PHONE,  pos:"15% 50%", ic:"app",    g:"linear-gradient(135deg,#0d9f48,#0b3d22)" },
+  banner:   { url:P_PHONE,  pos:"50% 40%", ic:"money",  g:"linear-gradient(135deg,#0f4a2b,#0b3d22)" },
+  step1:    { url:P_SURVEY, pos:"50% 30%", ic:"survey", g:"linear-gradient(135deg,#7e57c2,#5c6bc0)" },
+  step2:    { url:P_GAME,   pos:"50% 35%", ic:"game",   g:"linear-gradient(135deg,#ef5350,#ff8a65)" },
+  step3:    { url:P_APP,    pos:"50% 40%", ic:"money",  g:"linear-gradient(135deg,#0d9f48,#43a047)" },
+  final:    { url:P_PHONE,  pos:"50% 50%", ic:"money",  g:"linear-gradient(135deg,#0d9f48,#0b3d22)" }
+};
+
+function fillPhoto(el){
+  const slot = el.dataset.ph;
+  const s = SLOTS[slot];
+
+  if(!s){ return; }
+
+  el.classList.add("ph");
+  el.style.background = s.g;
+
+  el.innerHTML =
+    '<div class="fi">' + IC[s.ic] + '</div>' +
+    '<img src="images/' + slot + '.jpg" alt="" loading="lazy"' +
+    ' style="object-position:' + s.pos + '"' +
+    ' data-next="' + esc(s.url) + '">';
+}
+
+function repairPhotos(root){
+  (root || document).querySelectorAll(".ph img[data-next]").forEach(img => {
+    img.addEventListener("error", () => {
+      const next = img.dataset.next;
+
+      if(next){
+        img.dataset.next = "";
+        img.src = next;
+      }else{
+        img.remove();
+      }
+    });
+  });
+}
+
+
+/* ---------- ways to earn (photo cards) ---------- */
+
+const EARN = [
+  { slot:"surveys", ic:"survey", c:"#7e57c2", t:"Paid Surveys",
+    p:"Share your opinion in market-research surveys matched to your profile. Surveys typically take between 5 and 30 minutes.",
+    tags:["5–30 minutes","Profile-matched"] },
+  { slot:"games", ic:"game", c:"#ef5350", t:"Game Offers",
+    p:"Play partner games and reach defined milestones, such as completing a level. Higher milestones generally offer higher rewards.",
+    tags:["Level goals","Multi-step"] },
+  { slot:"apps", ic:"app", c:"#29b6f6", t:"App Offers",
+    p:"Install and try new applications. Complete the listed steps and your reward is credited once the activity is verified.",
+    tags:["Android","Verified"] },
+  { slot:"tasks", ic:"task", c:"#f59e0b", t:"Partner Tasks",
+    p:"Complete short partner tasks that come with clear instructions. Follow each requirement exactly to qualify for the reward.",
+    tags:["Clear steps","Short tasks"] },
+  { slot:"invite", ic:"invite", c:"#43a047", t:"Referral Program",
+    p:"Invite others with your personal link. When a referred user completes a verified task, you receive 10 Bucks ($0.10).",
+    tags:["Personal link","10 Bucks each"] },
+  { slot:"levels", ic:"trophy", c:"#8d6e63", t:"Levels and Progress",
+    p:"Your level rises as your total earnings grow. Track your progress at any time from your dashboard.",
+    tags:["5 levels","Progress tracking"] }
+];
+
+$("earnGrid").innerHTML = EARN.map(e => `
+  <article class="pcard">
+    <div class="phwrap">
+      <div class="ph-h" data-ph="${e.slot}" style="height:200px"></div>
+      <span class="ci" style="background:${e.c}">${IC[e.ic]}</span>
+    </div>
+    <div class="pb">
+      <h3>${esc(e.t)}</h3>
+      <p>${esc(e.p)}</p>
+      <div class="tags">${e.tags.map(t => `<i>${esc(t)}</i>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+document.querySelectorAll("[data-ph]").forEach(fillPhoto);
+repairPhotos(document);
+
+
+/* ---------- brand logos ----------
    Each logo is tried in this order:
-   1) your own file in the repo folder  logos/<name>.svg   (best: use the official artwork)
+   1) your own file: logos/<name>.svg  (best: official artwork)
    2) the Simple Icons service
-   3) a drawn version, or a letter                                                      */
+   3) a drawn version, or a letter                                      */
 
 const AMAZON_DRAWN = '<svg viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg" aria-label="Amazon"><text x="60" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="36" letter-spacing="-1.5" fill="#232F3E">amazon</text><path d="M24 36 Q58 52 94 35" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round"/><path d="M86 31.5 L95 34.6 L88.5 41" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const WALMART_DRAWN = '<svg viewBox="0 0 170 50" xmlns="http://www.w3.org/2000/svg" aria-label="Walmart"><g transform="translate(25,25)" fill="#FFC220"><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(60)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(120)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(180)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(240)"/><rect x="-3.4" y="-22" width="6.8" height="16" rx="3.4" transform="rotate(300)"/></g><text x="54" y="34" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="30" letter-spacing="-.5" fill="#0071CE">Walmart</text></svg>';
 
 const METHODS = [
-  { key:"paypal",    name:"PayPal",       sub:"Cash",        type:"Cash",         glyph:"P",    slug:"paypal",     color:"0070BA", bg:"linear-gradient(160deg,#cfeaff,#a9d3f5)" },
-  { key:"visa",      name:"Visa Prepaid", sub:"Prepaid card",type:"Prepaid card", glyph:"VISA", slug:"visa",       color:"1A1F71", bg:"linear-gradient(160deg,#eef0ff,#cfd5f6)" },
-  { key:"amazon",    name:"Amazon",       sub:"Gift card",   type:"Gift card",    glyph:"a",    slug:"amazon",     color:"FF9900", drawn:AMAZON_DRAWN, bg:"linear-gradient(160deg,#ffe2b8,#ffc476)" },
-  { key:"venmo",     name:"Venmo",        sub:"Cash",        type:"Cash",         glyph:"V",    slug:"venmo",      color:"008CFF", bg:"linear-gradient(160deg,#d4ecff,#9fd2ff)" },
-  { key:"bitcoin",   name:"Bitcoin",      sub:"Crypto",      type:"Crypto",       glyph:"₿",    slug:"bitcoin",    color:"F7931A", bg:"linear-gradient(160deg,#ffecd2,#ffd29a)" },
-  { key:"tether",    name:"USDT",         sub:"Crypto",      type:"Crypto",       glyph:"₮",    slug:"tether",     color:"26A17B", bg:"linear-gradient(160deg,#d6f4ea,#a6e4cf)" },
-  { key:"googleplay",name:"Google Play",  sub:"Gift card",   type:"Gift card",    glyph:"▶",    slug:"googleplay", color:"34A853", bg:"linear-gradient(160deg,#e3f6e8,#bfe8c9)" },
-  { key:"apple",     name:"Apple",        sub:"Gift card",   type:"Gift card",    glyph:"A",    slug:"apple",      color:"000000", bg:"linear-gradient(160deg,#f1f1f1,#d9d9d9)" },
-  { key:"walmart",   name:"Walmart",      sub:"Gift card",   type:"Gift card",    glyph:"W",    slug:"walmart",    color:"0071CE", drawn:WALMART_DRAWN, bg:"linear-gradient(160deg,#dcecff,#b6d6fb)" },
-  { key:"starbucks", name:"Starbucks",    sub:"Gift card",   type:"Gift card",    glyph:"S",    slug:"starbucks",  color:"006241", bg:"linear-gradient(160deg,#d8f0e4,#aedcc4)" }
+  { key:"paypal",    name:"PayPal",       sub:"Cash",         type:"Cash",         glyph:"P",    slug:"paypal",     color:"0070BA", bg:"linear-gradient(160deg,#cfeaff,#a9d3f5)" },
+  { key:"visa",      name:"Visa Prepaid", sub:"Prepaid card", type:"Prepaid card", glyph:"VISA", slug:"visa",       color:"1A1F71", bg:"linear-gradient(160deg,#eef0ff,#cfd5f6)" },
+  { key:"amazon",    name:"Amazon",       sub:"Gift card",    type:"Gift card",    glyph:"a",    slug:"amazon",     color:"FF9900", drawn:AMAZON_DRAWN, bg:"linear-gradient(160deg,#ffe2b8,#ffc476)" },
+  { key:"venmo",     name:"Venmo",        sub:"Cash",         type:"Cash",         glyph:"V",    slug:"venmo",      color:"008CFF", bg:"linear-gradient(160deg,#d4ecff,#9fd2ff)" },
+  { key:"bitcoin",   name:"Bitcoin",      sub:"Crypto",       type:"Cryptocurrency", glyph:"₿",  slug:"bitcoin",    color:"F7931A", bg:"linear-gradient(160deg,#ffecd2,#ffd29a)" },
+  { key:"tether",    name:"USDT",         sub:"Crypto",       type:"Cryptocurrency", glyph:"₮",  slug:"tether",     color:"26A17B", bg:"linear-gradient(160deg,#d6f4ea,#a6e4cf)" },
+  { key:"googleplay",name:"Google Play",  sub:"Gift card",    type:"Gift card",    glyph:"▶",    slug:"googleplay", color:"34A853", bg:"linear-gradient(160deg,#e3f6e8,#bfe8c9)" },
+  { key:"apple",     name:"Apple",        sub:"Gift card",    type:"Gift card",    glyph:"A",    slug:"apple",      color:"000000", bg:"linear-gradient(160deg,#f1f1f1,#d9d9d9)" },
+  { key:"walmart",   name:"Walmart",      sub:"Gift card",    type:"Gift card",    glyph:"W",    slug:"walmart",    color:"0071CE", drawn:WALMART_DRAWN, bg:"linear-gradient(160deg,#dcecff,#b6d6fb)" },
+  { key:"starbucks", name:"Starbucks",    sub:"Gift card",    type:"Gift card",    glyph:"S",    slug:"starbucks",  color:"006241", bg:"linear-gradient(160deg,#d8f0e4,#aedcc4)" }
 ];
 
 function byName(n){
@@ -827,17 +866,14 @@ function byName(n){
 }
 
 function logo(m){
-  const next = [
-    "https://cdn.simpleicons.org/" + m.slug + "/" + m.color
-  ];
   return '<img src="logos/' + m.slug + '.svg" alt="' + esc(m.name) + '" loading="lazy"' +
-    ' data-next="' + esc(next.join("|")) + '"' +
+    ' data-next="' + esc("https://cdn.simpleicons.org/" + m.slug + "/" + m.color) + '"' +
     ' data-key="' + esc(m.key) + '">';
 }
 
 function repair(root){
   (root || document).querySelectorAll("img[data-key]").forEach(img => {
-    img.addEventListener("error", function onErr(){
+    img.addEventListener("error", () => {
       const list = (img.dataset.next || "").split("|").filter(Boolean);
 
       if(list.length){
@@ -864,19 +900,7 @@ function repair(root){
   });
 }
 
-
-/* ---------- hero picture ---------- */
-
 document.querySelectorAll(".tile[data-m]").forEach(t => { t.innerHTML = logo(byName(t.dataset.m)); });
-
-if(HERO_PHOTO){
-  $("scenePhone").remove();
-  const img = document.createElement("img");
-  img.className = "photo";
-  img.src = HERO_PHOTO;
-  img.alt = "";
-  $("scene").appendChild(img);
-}
 
 const PERSON = '<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#fff"/><path d="M8 64c0-14 10-22 24-22s24 8 24 22z" fill="#fff"/></svg>';
 
@@ -899,35 +923,12 @@ $("methodRow").innerHTML = METHODS.map(m => `
   </div>`).join("");
 
 $("methodTable").querySelector("tbody").innerHTML = METHODS.map(m => `
-  <tr><td><span class="lg" style="display:inline-flex;vertical-align:middle">${logo(m)}</span> ${esc(m.name)}</td><td>${esc(m.type)}</td><td>$5.00</td></tr>`
+  <tr><td><span class="lg">${logo(m)}</span>${esc(m.name)}</td><td>${esc(m.type)}</td><td>$5.00</td></tr>`
 ).join("");
 
 $("feeNote").textContent = FEE_NOTE;
 
 $("bannerChips").innerHTML = METHODS.concat(METHODS).map(m => `<i>${logo(m)}</i>`).join("");
-
-["PayPal","Amazon","Venmo","Apple","Google","Visa"].forEach(n => {
-  const m = byName(n);
-  $("phoneTiles").insertAdjacentHTML("beforeend", `<div class="pt" style="background:${m.bg}">${logo(m)}</div>`);
-});
-
-const EXAMPLES = [
-  { n:"Puzzle Quest",   c:"linear-gradient(135deg,#ef5350,#ff8a65)", p:"$10.00",  t:"GAME", tc:"#6b5bd6" },
-  { n:"Farm Valley",    c:"linear-gradient(135deg,#66bb6a,#aed581)", p:"$25.00",  t:"GAME", tc:"#6b5bd6" },
-  { n:"Battle Arena",   c:"linear-gradient(135deg,#7e57c2,#5c6bc0)", p:"$150.00", t:"GAME", tc:"#6b5bd6" },
-  { n:"Card Master",    c:"linear-gradient(135deg,#29b6f6,#26c6da)", p:"$12.00",  t:"GAME", tc:"#6b5bd6" },
-  { n:"Money App",      c:"linear-gradient(135deg,#ffa726,#ffca28)", p:"$14.90",  t:"APP",  tc:"#1e88e5" },
-  { n:"Travel Planner", c:"linear-gradient(135deg,#ec407a,#f48fb1)", p:"$25.00",  t:"APP",  tc:"#1e88e5" }
-];
-
-const ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/></svg>';
-
-$("tiltGrid").innerHTML = EXAMPLES.concat(EXAMPLES).map(e => `
-  <div class="oc">
-    <div class="ic" style="background:${e.c}">${ICON_SVG}</div>
-    <b>${esc(e.n)}</b><small>Reach level 20</small>
-    <div class="pr"><span>${esc(e.p)}</span><span class="tg" style="background:${e.tc}">${esc(e.t)}</span></div>
-  </div>`).join("");
 
 repair(document);
 
@@ -936,14 +937,13 @@ repair(document);
 
 function convert(){
   const bucks = Math.max(0, Math.floor(Number($("bucksIn").value) || 0));
-  const usd = bucks / 100;
 
-  $("usdOut").textContent = "$" + usd.toFixed(2);
+  $("usdOut").textContent = "$" + (bucks / 100).toFixed(2);
   $("barFill").style.width = Math.min(100, (bucks / 500) * 100) + "%";
 
   $("convMsg").textContent = bucks >= 500
-    ? "You have reached the $5.00 minimum to cash out."
-    : (500 - bucks).toLocaleString("en-US") + " more Bucks to reach the $5.00 minimum.";
+    ? "This amount meets the $5.00 minimum for cash out."
+    : (500 - bucks).toLocaleString("en-US") + " more Bucks are needed to reach the $5.00 minimum.";
 }
 
 $("bucksIn").addEventListener("input", convert);
@@ -953,11 +953,11 @@ convert();
 /* ---------- levels ---------- */
 
 const LEVELS = [
-  ["Beginner", "0 Bucks earned"],
-  ["Explorer", "500 Bucks earned"],
-  ["Earner",   "1,000 Bucks earned"],
-  ["Pro",      "1,500 Bucks earned"],
-  ["Elite",    "2,000 Bucks earned and up"]
+  ["Beginner", "Starting level"],
+  ["Explorer", "Reached at 500 Bucks earned"],
+  ["Earner",   "Reached at 1,000 Bucks earned"],
+  ["Pro",      "Reached at 1,500 Bucks earned"],
+  ["Elite",    "Reached at 2,000 Bucks earned"]
 ];
 
 $("lvls").innerHTML = LEVELS.map((l, i) =>
@@ -968,19 +968,19 @@ $("lvls").innerHTML = LEVELS.map((l, i) =>
 /* ---------- FAQ ---------- */
 
 const FAQ = [
-  ["What is TallyBuck?", "TallyBuck is a rewards platform where registered users can discover and complete eligible activities, such as surveys, game offers and app offers, to earn Bucks. It is operated by Rex Research LLC."],
-  ["Is it really free?", "Yes. Joining is free and no purchase is required."],
-  ["How much is a Buck worth?", "1 Buck is worth $0.01, so 100 Bucks equals $1.00."],
-  ["How do I start earning?", "Create a free account, verify your email, complete your profile, then open the Surveys page to see the activities available to you."],
-  ["When do I get my reward?", "After an activity is completed and successfully verified, the reward is added to your balance. Some partners take longer to confirm than others, and rewards are not guaranteed if an activity is not completed as required."],
-  ["What is the minimum cash out?", "You can cash out from $5.00 (500 Bucks)."],
-  ["Which payout methods can I use?", "PayPal, Venmo, Visa prepaid, Amazon, Google Play, Apple, Walmart and Starbucks gift cards, and crypto such as USDT and Bitcoin. Available methods depend on your region."],
-  ["Are there fees?", "A processing fee may apply to cash outs. The fee is shown before you submit a request."],
-  ["How long do cash outs take?", "Requests are reviewed before they are paid. Review times can vary, and you will get a message when your request is processed."],
-  ["Why was my reward not credited?", "Rewards can be rejected if an offer is not fully completed, if details are wrong, or if a VPN or proxy is used. Check the offer's requirements and try other offers."],
-  ["Who can join?", "You must be at least 18 years old and live in a supported country. Only one account per person is allowed."],
-  ["How does inviting friends work?", "Share your personal link from the Rewards page. When a friend joins and completes a verified task, you earn 10 Bucks ($0.10)."],
-  ["How do I contact support?", "Email support@tallybuck.com or tap the support icon inside the app."]
+  ["What is TallyBuck?", "TallyBuck is a rewards platform operated by Rex Research LLC. Registered users can complete eligible activities, such as surveys, game offers and app offers, to earn Bucks."],
+  ["Is there a cost to join?", "No. Registration is free and no purchase is required."],
+  ["How much is a Buck worth?", "One Buck equals $0.01, so 100 Bucks equal $1.00."],
+  ["How do I get started?", "Create a free account, confirm your email address, complete your profile and open the Surveys page to see the offers available to you."],
+  ["When is my reward credited?", "Rewards are credited after an activity has been completed and successfully verified. Some partners take longer than others to confirm a completion. Rewards are not guaranteed if an activity is not completed as required."],
+  ["What is the minimum cash out?", "The minimum cash out is $5.00 (500 Bucks)."],
+  ["Which payout methods are available?", "Payout options include PayPal, Venmo, Visa prepaid cards, gift cards from Amazon, Google Play, Apple, Walmart and Starbucks, and cryptocurrencies such as USDT and Bitcoin. Availability depends on your region."],
+  ["Are there any fees?", "A processing fee may apply to cash outs. Any fee is shown before you submit a request."],
+  ["How long do payouts take?", "Payout requests are reviewed before they are processed. Review times can vary, and you will be notified when your request has been processed."],
+  ["Why was my reward not credited?", "A reward may be rejected if an offer was not fully completed, if the information provided was inaccurate, or if a VPN or proxy was used. Please review the offer's requirements and try other available offers."],
+  ["Who is eligible to join?", "You must be at least 18 years old and live in a supported country. Each person may hold one account."],
+  ["How does the referral program work?", "Share your personal link from the Rewards page. When a referred user joins and completes a verified task, you receive 10 Bucks ($0.10)."],
+  ["How can I contact support?", "Email support@tallybuck.com or use the support icon inside the app."]
 ];
 
 $("faqList").innerHTML = FAQ.map(q =>
@@ -1003,7 +1003,6 @@ $("faqList").innerHTML = FAQ.map(q =>
 
     $("countryStat").textContent = String(data.length);
     $("countryStatLabel").textContent = data.length === 1 ? "Supported country" : "Supported countries";
-
     $("cNum").textContent = String(data.length);
 
     const show = data.slice(0, 24);
@@ -1093,7 +1092,6 @@ document.querySelectorAll("[data-view]").forEach(a => {
   a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.view); });
 });
 
-/* links that jump to a section on the Home view */
 document.querySelectorAll("[data-go]").forEach(a => {
   a.addEventListener("click", e => {
     e.preventDefault();
